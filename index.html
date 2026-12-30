@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Research articles · Tommy Goguely</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132a38;--muted:#415663;--c:#00654e;--line:#c5d5d3;--orange:#984108;--paper:#fbfbf6}
+body{margin:0 auto;padding:0 clamp(20px,5vw,68px);max-width:1180px;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+a{color:var(--c);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}a:hover{text-decoration-thickness:2px}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:5px solid var(--ink);border-bottom:1px solid var(--ink);padding:21px 0}
+h1,h2,h3,p,figure{margin:0}
+h1{font:600 1rem/1.4 system-ui}header a,footer{font-size:.92rem}
+main{padding:clamp(34px,6vw,76px) 0 42px}
+.meta{color:var(--c);font:600 .81rem/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase}
+h2{font:normal clamp(2.15rem,4.6vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.032em;margin:19px 0 23px;text-wrap:balance}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:4%;align-items:center}
+.summary{max-width:56ch;color:var(--muted);font-size:clamp(1rem,1.8vw,1.14rem)}
+figure{text-align:center}
+svg{display:block;width:100%;max-width:395px;margin:0 auto}
+figcaption{color:var(--muted);margin:8px auto 0;max-width:33ch;font-size:.92rem}
+i{font:italic 1.15em Georgia;color:var(--orange)}
+.actions{justify-content:flex-start;margin-top:27px}
+.actions a{padding:12px 18px;font-weight:600;border:1.5px solid var(--c);border-radius:4px;text-decoration:none}
+.actions a:first-child{background:var(--c);color:white}
+.actions a:hover{color:white;background:var(--ink);border-color:var(--ink)}
+aside{border-top:1px solid var(--ink);margin-top:clamp(42px,6vw,72px);padding-top:22px}
+h3{font:normal 1.6rem/1.25 Georgia,serif}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:22px 0 0}
+li{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:13px}
+li a{display:block;font-size:1rem;font-weight:600;margin-bottom:7px}
+footer{padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:760px){.intro,ul{grid-template-columns:auto;gap:23px}figure{padding-top:5px}svg{max-width:310px}header{padding:14px 0}main{padding-bottom:30px}.actions a{padding:12px 14px}footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.actions a{width:100%;text-align:center}header{font-size:.85rem}h1{font-size:.94rem}}
+</style>
+</head>
+<body>
+<header><h1>Research articles · Tommy Goguely</h1><a href="https://github.com/vlcmstone/Publications">Repository ↗</a></header>
+<main>
+<article>
+<div class="intro">
+<div>
+<p class="meta">Combinatory logic &nbsp; / &nbsp; 1.0.0</p>
+<h2>Universal Computation by Head Reduction of the S Combinator Alone</h2>
+<p class="summary">How much of a computation can you recover from a single bit per step? For every partial computable function on binary words, a fixed reader can recover the answer from the parity of the growth of a tree.</p>
+<nav class="actions" aria-label="Read and explore">
+<a href="SCombinator/1.0.0/Manuscript.pdf">Read the paper · PDF</a>
+<a href="SCombinator/">Open the Explorer →</a>
+</nav>
+</div>
+<figure>
+<svg viewBox="0 0 380 205" role="img" aria-labelledby="rule">
+<title id="rule">S f g x becomes (f x) (g x) in one contraction</title>
+<g fill="none" stroke="#718984" stroke-width="1.7" stroke-linejoin="round">
+<path d="M66 125 46 79 80 37 130 81 M46 79 22 125 M22 125 8 165 M22 125 40 165"/>
+<path d="M224 149 250 102 293 58 336 102 362 149 M250 102 276 149 M336 102 310 149"/>
+<path d="M155 103H198m-8-8 8 8-8 8" stroke="#00654e" stroke-width="2.6"/>
+</g>
+<g fill="#132a38">
+<circle cx="80" cy="37" r="5"/><circle cx="46" cy="79" r="5"/><circle cx="22" cy="125" r="5"/>
+<circle cx="293" cy="58" r="5"/><circle cx="250" cy="102" r="5"/><circle cx="336" cy="102" r="5"/>
+</g>
+<g font-family="Georgia,serif" text-anchor="middle" font-size="24" fill="#132a38">
+<text x="9" y="188">S</text>
+<g font-style="italic">
+<text x="40" y="188">f</text><text x="67" y="145">g</text><text x="224" y="171">f</text><text x="310" y="171">g</text>
+<g fill="#984108" font-weight="bold"><text x="131" y="102">x</text><text x="276" y="171">x</text><text x="362" y="171">x</text></g>
+</g></g></svg>
+<figcaption>One application of the rule copies the third argument <i>x</i>. The dots denote application.</figcaption>
+</figure>
+</div>
+<aside aria-label="Supplementary materials"><h3>Check the construction</h3>
+<ul>
+<li><a href="SCombinator/1.0.0/Guided-Notebook.zip" download>Interactive notebook ↓</a>Unzip the files together to run the examples in Wolfram Language.</li>
+<li><a href="SCombinator/1.0.0/S-Combinator-Verification.zip" download>Verification archive ↓</a>Follow the sources, inspect the experiments and repeat the checks.</li>
+<li><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/FormalCoverage.md">Formal proofs ↗</a>See the Lean statements, their scope and the separate certificate downloads.</li>
+</ul></aside>
+</article>
+</main>
+<footer><a href="https://github.com/vlcmstone/Publications/tree/main/SCombinator">Current project</a><a href="https://github.com/vlcmstone/Publications/tree/s-combinator-v1.0.0/SCombinator">Original edition · 1.0.0</a><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/Manifest.sha256">SHA-256 checksums</a></footer>
+</body></html>
