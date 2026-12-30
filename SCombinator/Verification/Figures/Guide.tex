@@ -1,0 +1,38 @@
+\clearpage
+\phantomsection\addcontentsline{toc}{subsection}{Reading the simulation}
+\section*{Reading the simulation}
+\begingroup
+\small\setlength{\fboxsep}{5pt}
+Read downwards to implement a computation. Read upwards to justify an observation. Every row describes the same run at a different scale. Head contraction is the only physical operation.
+
+\newcommand{\stagebox}[2]{\fbox{\parbox{.93\linewidth}{\strut\textbf{#1}\quad #2\strut}}}
+\begin{center}
+\stagebox{Producer (\S{}7)}{A description \(v\) acts on input \(x\). One instruction changes the tape and may send a bit. The producer cannot read its own output.}\\[2pt]
+\(\downarrow\)\quad one dispatch interval \([\tau_n,\tau_{n+1}]\) per successful move\\[2pt]
+\stagebox{Binary interpreter (Appendix E)}{One fixed file \(p\) uses eight fields per column. A send extends the represented right end. On halt the journal becomes a framed word.}\\[2pt]
+\(\downarrow\)\quad one record selection per binary move\\[2pt]
+\stagebox{Controller (\S\S{}5--6)}{Fifty rows operate on five stacks. They locate a record, update the tape and restore the file. A missing record starts the drain.}\\[2pt]
+\(\downarrow\)\quad queries and edits implemented by list operations\\[2pt]
+\stagebox{Carrier (\S\S{}2--4)}{One term answers requests on two sides. Each new layer changes the response to a later request without erasing the older representation.}\\[2pt]
+\(\downarrow\)\quad finite head derivations with the unused suffix retained\\[2pt]
+\stagebox{Pure S (\S{}1)}{The initial term is \(t_0=E(w(p,v,x))\). At time \(i\) the available observations are the tree \(t_i\) and the growth parities \(b_0,\ldots,b_{i-1}\).}
+\end{center}
+\textbf{Which clock?}\quad A binary move can require many successful controller rows. One such row can require many head contractions. Neither a change of state nor a send supplies a clock to the growth reader.
+
+\subsection*{Notation by level}
+\begin{tabular}{@{}p{.225\linewidth}p{.735\linewidth}@{}}
+\toprule
+Source & \(C_n,y_n\) are the configuration and word sent after \(n\) moves. The corresponding dispatch is at head time \(\tau_n\).\\[3pt]
+File and stacks & \(Y\) holds reversed file bits, \(X\) the unread file, \(Q\) a state or index, \(L\) the reversed left tape and \(R\) the tape from the head onwards.\\[3pt]
+Two lists & \([k,l,r]\) gives a command and two lists. \(A,B\) pop left and right respectively. \(G\) inspects the right without popping.\\[3pt]
+Tree & \(L(t)\) counts leaves. \(u\succ v\) retains a possibly nonempty suffix after reaching prefix \(v\). The relation need not be strict.\\[3pt]
+Observations & \(P_i\) is the progressive word, \(Q_i\) the provisional filtered word. \(R(t_i)\) and \(\widehat D\) read completed answers. \(\bot\) differs from \(\epsilon\).\\[3pt]
+Branching (\S{}11) & With alternative instructions, \(V\) sees direct publications and \(W\) reads after materialization. Their values are partial maps, not output words.\\
+\bottomrule
+\end{tabular}
+
+\textbf{How to follow a bit.} Start with the one-instruction producer in \S{}7. The binary write in that example is on the first absent right cell. To see why that matters, compare the presence and absence tests in Table~\ref{control}. Appendix E identifies the resulting writer by a fixed pattern in the growth trace. Figure~\ref{growth} uses different, smaller tables to illustrate the measurement.
+
+\textbf{One distinction to keep in mind.} The interpreter's journal records bits sent. The controller's history in Appendix D records successful updates, including those that send nothing.
+\endgroup
+\clearpage

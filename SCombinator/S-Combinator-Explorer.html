@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-shu4Oozli0YLfqviSmd4VLuM6botA+dU22hFU/k9s1M='; style-src 'sha256-trYN1LX47NOseVw/e5ZXKaOOi+gZI2nqe0w+FH7uGWo='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>S Combinator Explorer · Computing with S alone</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132a38;--muted:#415663;--c:#00654e;--pale:#e2f1e9;--line:#c5d5d3;--orange:#984108;--navy:#143747;--paper:#fbfbf6}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(94%,940px);margin:auto;padding:35px 20px 50px}
+header{border-top:4px solid var(--ink);padding-top:15px}
+.row,.line,.controls,nav,.law,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.line{justify-content:space-between}
+small,.eyebrow{font:bold 12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:var(--c)}
+h1,h2,.eq,.law,.value,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.13;letter-spacing:-.03em}
+h1{font-size:clamp(39px,7vw,68px);margin:26px 0 11px}h2{font-size:clamp(29px,4.6vw,41px);margin:6px 0 15px}
+h3{font-size:25px;margin:22px 0 10px}
+p{margin:10px 0 16px;max-width:76ch}
+header p{font-size:clamp(17px,2.4vw,21px);line-height:1.45;max-width:68ch}
+a,summary{color:var(--c);text-underline-offset:3px}a:hover,summary:hover{color:var(--orange)}
+nav{gap:9px 22px;margin-top:18px;font-size:15px;font-weight:600}
+section,footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.eq{font-size:clamp(25px,6.6vw,40px);background:var(--navy);color:white;padding:21px 6px;text-align:center;border-radius:4px;letter-spacing:.015em}
+.eq b{color:#95ecd0;font-weight:normal}
+.law{font-size:clamp(20px,4vw,29px);gap:8px;justify-content:center;letter-spacing:0;padding:16px 3px;border-top:1px solid var(--line)}
+.law b,b,.answer{color:var(--c)}
+em{font:normal 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;color:var(--muted)}
+.mute,footer{font-size:15px;color:var(--muted)}.caution{color:var(--orange)}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label,button,select{font:600 16px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #8eaaa4;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;color:var(--c);cursor:pointer;padding:9px 17px;touch-action:manipulation}
+label:hover,button:hover{background:var(--pale)}
+input:checked+label,.start,.again,.stop,.frame label,button.primary{color:white;background:var(--c);border-color:var(--c)}
+input:focus-visible+label,button:focus-visible,label:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.case,.only,.stop,.again,.pL,.pR,.pLR,.finished{display:none}
+#x0:checked~.x0,#x1:checked~.x1,#x2:checked~.x2{display:block}
+#t110:checked~* .i110,#t111:checked~* .i111,#t100:checked~* .i100{display:inline}
+#t100:checked~.win{display:none}
+.case,.deck,.diagram,.lab,.band{border:1px solid var(--line);border-radius:6px;margin:14px 0;background:white;overflow:hidden}
+.tree{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-size:15px;color:var(--muted);padding:16px 0 5px}
+.tree span{font-size:30px}.tree svg{width:100%;max-width:290px;display:block;margin:auto}
+.twig,.accent{fill:none;stroke-width:1.6;stroke:var(--ink)}.accent{stroke:var(--c);stroke-width:2.6}
+.copy,.leaf{font:bold 20px Georgia,serif;text-anchor:middle;fill:var(--ink)}.copy{fill:var(--c)}
+details{margin:14px 0 0;padding:10px 0;border-top:1px dashed var(--line)}
+summary{cursor:pointer;font-weight:600;padding:5px 0}
+table{width:100%;font-size:16px;border-spacing:0;font-variant-numeric:tabular-nums;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:11px 6px}th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--muted);font-weight:500}
+.controls{padding:10px 16px;background:var(--pale);gap:8px}
+.controls label:last-child{margin-left:auto}
+.show{display:grid}.frame{grid-area:1/1;visibility:hidden;padding:18px 22px;display:grid;gap:15px;align-items:center;min-width:0;font-variant-numeric:tabular-nums}
+.frame .row:first-child strong{font-size:23px}
+.value{font-size:clamp(22px,4.3vw,34px);font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+.line{padding:14px 20px;background:var(--navy);color:#fff;font-size:clamp(18px,3.8vw,27px);border-radius:4px;line-height:1.22}
+.line strong{font-weight:500}
+.token{display:inline-grid;place-items:center;min-width:42px;padding:5px;border-radius:5px;background:#a5f2d6;color:#0a4036}
+.strip{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.short{grid-template-columns:repeat(8,1fr)}
+.bit{color:var(--ink);text-align:center;padding:5px 0;border-bottom:3px solid transparent;background:#f1f3f4}
+.c1{background:var(--pale)}.hot{background:#ffdfb6;border-color:var(--orange);color:#6b2a01}
+.band,.lab{padding:16px 19px}.band{border-left:4px solid var(--c)}.band p{margin:0}
+code,samp,.pair{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+.pair{margin:3px 0;white-space:pre}.pair code{letter-spacing:.14em}.pair mark{color:#622401;background:#ffd6ab}
+samp{display:block;overflow-wrap:anywhere;letter-spacing:.04em;color:var(--ink);padding:12px;background:var(--pale);margin:8px 0}
+.diagram{display:grid;grid-template-columns:1fr 1fr;max-width:580px;text-align:center;gap:1px;background:var(--line)}
+.diagram div{padding:10px 4px;background:white;font-size:16px}
+.diagram .full{grid-column:span 2}
+#l:not(:checked)~#r:not(:checked)~.diagram .v0,#l:checked~#r:not(:checked)~.diagram .vl,#l:not(:checked)~#r:checked~.diagram .vr,#l:checked~#r:checked~.diagram .v2{background:var(--navy);color:white}
+#l:checked~.p,#r:checked~.p{display:none}
+#l:checked~#r:not(:checked)~.pL,#l:not(:checked)~#r:checked~.pR,#l:checked~#r:checked~.pLR,#l:checked~#r:checked~.finished{display:block}
+@keyframes flash{0%{visibility:visible}100%{visibility:hidden}}
+@keyframes stay{0%,100%{visibility:visible}}
+#a0:checked~.show .f0{visibility:visible}#aplay:checked~.show .f0{animation:flash 1.4s step-end 0.0s}#a1:checked~.show .f1{visibility:visible}#aplay:checked~.show .f1{animation:flash 1.4s step-end 1.4s}#a2:checked~.show .f2{visibility:visible}#aplay:checked~.show .f2{animation:flash 1.4s step-end 2.8s}#a3:checked~.show .f3{visibility:visible}#aplay:checked~.show .f3{animation:flash 1.4s step-end 4.2s}#a4:checked~.show .f4{visibility:visible}#aplay:checked~.show .f4{animation:flash 1.4s step-end 5.6s}#a5:checked~.show .f5{visibility:visible}#aplay:checked~.show .f5{animation:flash 1.4s step-end 7.0s}#a6:checked~.show .f6{visibility:visible}#aplay:checked~.show .f6{animation:flash 1.4s step-end 8.4s}#a7:checked~.show .f7{visibility:visible}#aplay:checked~.show .f7{animation:flash 1.4s step-end 9.8s}#a8:checked~.show .f8{visibility:visible}#aplay:checked~.show .f8{animation:flash 1.4s step-end 11.2s}#a9:checked~.show .f9{visibility:visible}#aplay:checked~.show .f9{animation:flash 1.4s step-end 12.6s}#a10:checked~.show .f10{visibility:visible}#aplay:checked~.show .f10{animation:flash 1.4s step-end 14.0s}#a11:checked~.show .f11{visibility:visible}#aplay:checked~.show .f11{animation:flash 1.4s step-end 15.4s}#a12:checked~.show .f12{visibility:visible}#aplay:checked~.show .f12{animation:flash 1.4s step-end 16.8s}#a13:checked~.show .f13{visibility:visible}#aplay:checked~.show .f13{animation:flash 1.4s step-end 18.2s}#a14:checked~.show .f14{visibility:visible}#aplay:checked~.show .f14{animation:flash 1.4s step-end 19.6s}#a15:checked~.show .f15{visibility:visible}#aplay:checked~.show .f15{animation:stay .1s step-end 21.0s forwards}#aplay:checked~.controls .start,#apause:checked~.controls .stop{display:none}#aplay:checked~#apause:not(:checked)~.controls .stop,#aplay:checked~#apause:checked~.controls .again{display:inline-flex}#aplay:checked~#apause:checked~.show .frame{animation-play-state:paused}#apause:checked~.controls .start{font-size:0}#apause:checked~.controls .start:after{content:"Load paused";font-size:15px}#e0:checked~.show .f0{visibility:visible}#eplay:checked~.show .f0{animation:flash 1.4s step-end 0.0s}#e1:checked~.show .f1{visibility:visible}#eplay:checked~.show .f1{animation:flash 1.4s step-end 1.4s}#e2:checked~.show .f2{visibility:visible}#eplay:checked~.show .f2{animation:flash 1.4s step-end 2.8s}#e3:checked~.show .f3{visibility:visible}#eplay:checked~.show .f3{animation:flash 1.4s step-end 4.2s}#e4:checked~.show .f4{visibility:visible}#eplay:checked~.show .f4{animation:flash 1.4s step-end 5.6s}#e5:checked~.show .f5{visibility:visible}#eplay:checked~.show .f5{animation:flash 1.4s step-end 7.0s}#e6:checked~.show .f6{visibility:visible}#eplay:checked~.show .f6{animation:flash 1.4s step-end 8.4s}#e7:checked~.show .f7{visibility:visible}#eplay:checked~.show .f7{animation:flash 1.4s step-end 9.8s}#e8:checked~.show .f8{visibility:visible}#eplay:checked~.show .f8{animation:flash 1.4s step-end 11.2s}#e9:checked~.show .f9{visibility:visible}#eplay:checked~.show .f9{animation:stay .1s step-end 12.6s forwards}#eplay:checked~.controls .start,#epause:checked~.controls .stop{display:none}#eplay:checked~#epause:not(:checked)~.controls .stop,#eplay:checked~#epause:checked~.controls .again{display:inline-flex}#eplay:checked~#epause:checked~.show .frame{animation-play-state:paused}#epause:checked~.controls .start{font-size:0}#epause:checked~.controls .start:after{content:"Load paused";font-size:15px}
+@media(min-width:740px){.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.lab{margin-top:20px}.deck{max-width:690px}.frame{gap:13px}.tree{padding:18px 26px 6px}}
+@media(max-width:570px){main{width:100%;padding:20px 15px 40px}body{font-size:16px}.mute,footer{font-size:14px}.controls{padding:9px;gap:6px}
+label,button,select{padding:9px 11px;font-size:15px}.frame{padding:14px 12px;gap:12px}.line{padding:10px 8px;gap:3px}.strip{gap:2px}.bit{font-size:14px}.tree{font-size:13px}.tree span{font-size:20px}
+table{font-size:clamp(11px,3.4vw,15px)}td,th{padding:10px 2px}thead th{font-size:12px}.pair code{letter-spacing:.055em}small{font-size:11px}.row{gap:6px}.frame .row:first-child strong{font-size:19px}.lab{padding:12px}.lab .buttons{gap:6px}nav{gap:5px 15px}.token{min-width:31px}}
+@media(max-width:364px){.frame .line{font-size:16px}.law{font-size:18px}.frame .row:first-child strong{font-size:17px}.frame small{font-size:10px}label,button,select{padding:8px}.pair{font-size:14px}}
+button:disabled{opacity:.55;cursor:default}
+.frame.now{visibility:visible}
+.frame .row:last-child{justify-content:flex-end}
+.show,.tree,.split,.diagram,.strip,.lab,.frame,.frame>*{min-width:0}
+.lab .buttons{margin:10px 0}
+#machine,#events p{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;font:15px/1.6 ui-monospace,Menlo,monospace}
+#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+#events div{padding:14px;background:var(--pale);border-left:3px solid var(--c)}
+#events p{margin:4px 0;font-size:14px}
+@media(min-width:740px){
+main{width:min(94%,1170px)}
+.diagram,.deck{max-width:none}
+.diagram div{padding:17px;font-size:19px}
+.tree svg{max-width:375px}
+.frame{padding:22px 26px;gap:18px}
+.strip{gap:7px}.bit{padding:9px 0;font-size:19px}
+.controls{padding:13px 24px}.controls button:last-child{margin-left:auto}
+.pair{font-size:clamp(16px,1.58vw,22px)}
+table{font-size:18px}
+}
+@media(max-width:425px){.controls button{font-size:14px;padding:8px}.controls button.primary{min-width:77px}#machine{font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="row"><small>S Combinator Explorer</small><span class="mute">Live calculations and recorded examples</span></div>
+<h1>Computing with S alone</h1>
+<p>Imagine watching a computation through a single light. It flashes for odd growth and stays dark for even growth. Can you recover the answer? A fixed finite reader can, one bit at a time.</p>
+<nav><a href="#rule">The rule</a><a href="#reader">One bit at a time</a><a href="#runs">Three tapes</a><a href="#square">Two paths</a></nav>
+</header>
+<section id="rule"><small>01 · A single rule</small><h2>One copy becomes two</h2>
+<div class="eq">S f g <b>x</b> → f <b>x</b> (g <b>x</b>)</div>
+<p>Each leaf is S. Each dot joins two branches by application. Here f and g are both S. The whole tree on the left contracts in one step. Choose the green subtree x.</p>
+<input type="radio" name="tree" id="x0"><label for="x0">S</label>
+<input type="radio" name="tree" id="x1" checked><label for="x1">S S</label>
+<input type="radio" name="tree" id="x2"><label for="x2">S (S S)</label>
+<article class="case x0"><div class="tree"><div>Before · 4 leaves<svg viewBox="0 0 250 130" role="img" aria-label="One copy of x"><path class="twig" d="M81.5 90 L96 64 L110.5 90"/><path class="twig" d="M96 64 L117.75 38 L139.5 64"/><path class="twig" d="M117.75 38 L143.125 12 L168.5 38"/><text x="81.5" y="96" class="leaf">S</text><text x="110.5" y="96" class="leaf">S</text><circle cx="96" cy="64" r="3.6" class="leaf"/><text x="139.5" y="70" class="leaf">S</text><circle cx="117.75" cy="38" r="3.6" class="leaf"/><text x="168.5" y="44" class="copy">S</text><circle cx="143.125" cy="12" r="3.6" class="leaf"/></svg></div><span>→</span><div>After · 4 leaves<svg viewBox="0 0 250 130" role="img" aria-label="Two copies of x"><path class="twig" d="M81.5 64 L96 38 L110.5 64"/><path class="twig" d="M139.5 64 L154 38 L168.5 64"/><path class="twig" d="M96 38 L125 12 L154 38"/><text x="81.5" y="70" class="leaf">S</text><text x="110.5" y="70" class="copy">S</text><circle cx="96" cy="38" r="3.6" class="leaf"/><text x="139.5" y="70" class="leaf">S</text><text x="168.5" y="70" class="copy">S</text><circle cx="154" cy="38" r="3.6" class="leaf"/><circle cx="125" cy="12" r="3.6" class="leaf"/></svg></div></div><div class="law">ΔL = 1 − 1 = <b>0</b> <span>→</span> parity <b>0</b></div></article><article class="case x1"><div class="tree"><div>Before · 5 leaves<svg viewBox="0 0 250 130" role="img" aria-label="One copy of x"><path class="twig" d="M67 90 L81.5 64 L96 90"/><path class="twig" d="M81.5 64 L103.25 38 L125 64"/><path class="accent" d="M154 64 L168.5 38 L183 64"/><path class="twig" d="M103.25 38 L135.875 12 L168.5 38"/><text x="67" y="96" class="leaf">S</text><text x="96" y="96" class="leaf">S</text><circle cx="81.5" cy="64" r="3.6" class="leaf"/><text x="125" y="70" class="leaf">S</text><circle cx="103.25" cy="38" r="3.6" class="leaf"/><text x="154" y="70" class="copy">S</text><text x="183" y="70" class="copy">S</text><circle cx="168.5" cy="38" r="3.6" class="copy"/><circle cx="135.875" cy="12" r="3.6" class="leaf"/></svg></div><span>→</span><div>After · 6 leaves<svg viewBox="0 0 250 130" role="img" aria-label="Two copies of x"><path class="accent" d="M81.5 90 L96 64 L110.5 90"/><path class="twig" d="M52.5 64 L74.25 38 L96 64"/><path class="accent" d="M168.5 90 L183 64 L197.5 90"/><path class="twig" d="M139.5 64 L161.25 38 L183 64"/><path class="twig" d="M74.25 38 L117.75 12 L161.25 38"/><text x="52.5" y="70" class="leaf">S</text><text x="81.5" y="96" class="copy">S</text><text x="110.5" y="96" class="copy">S</text><circle cx="96" cy="64" r="3.6" class="copy"/><circle cx="74.25" cy="38" r="3.6" class="leaf"/><text x="139.5" y="70" class="leaf">S</text><text x="168.5" y="96" class="copy">S</text><text x="197.5" y="96" class="copy">S</text><circle cx="183" cy="64" r="3.6" class="copy"/><circle cx="161.25" cy="38" r="3.6" class="leaf"/><circle cx="117.75" cy="12" r="3.6" class="leaf"/></svg></div></div><div class="law">ΔL = 2 − 1 = <b>1</b> <span>→</span> parity <b>1</b></div></article><article class="case x2"><div class="tree"><div>Before · 6 leaves<svg viewBox="0 0 250 130" role="img" aria-label="One copy of x"><path class="twig" d="M52.5 90 L67 64 L81.5 90"/><path class="twig" d="M67 64 L88.75 38 L110.5 64"/><path class="accent" d="M168.5 90 L183 64 L197.5 90"/><path class="accent" d="M139.5 64 L161.25 38 L183 64"/><path class="twig" d="M88.75 38 L125 12 L161.25 38"/><text x="52.5" y="96" class="leaf">S</text><text x="81.5" y="96" class="leaf">S</text><circle cx="67" cy="64" r="3.6" class="leaf"/><text x="110.5" y="70" class="leaf">S</text><circle cx="88.75" cy="38" r="3.6" class="leaf"/><text x="139.5" y="70" class="copy">S</text><text x="168.5" y="96" class="copy">S</text><text x="197.5" y="96" class="copy">S</text><circle cx="183" cy="64" r="3.6" class="copy"/><circle cx="161.25" cy="38" r="3.6" class="copy"/><circle cx="125" cy="12" r="3.6" class="leaf"/></svg></div><span>→</span><div>After · 8 leaves<svg viewBox="0 0 250 130" role="img" aria-label="Two copies of x"><path class="accent" d="M81.5 116 L96 90 L110.5 116"/><path class="accent" d="M52.5 90 L74.25 64 L96 90"/><path class="twig" d="M23.5 64 L48.875 38 L74.25 64"/><path class="accent" d="M197.5 116 L212 90 L226.5 116"/><path class="accent" d="M168.5 90 L190.25 64 L212 90"/><path class="twig" d="M139.5 64 L164.875 38 L190.25 64"/><path class="twig" d="M48.875 38 L106.875 12 L164.875 38"/><text x="23.5" y="70" class="leaf">S</text><text x="52.5" y="96" class="copy">S</text><text x="81.5" y="122" class="copy">S</text><text x="110.5" y="122" class="copy">S</text><circle cx="96" cy="90" r="3.6" class="copy"/><circle cx="74.25" cy="64" r="3.6" class="copy"/><circle cx="48.875" cy="38" r="3.6" class="leaf"/><text x="139.5" y="70" class="leaf">S</text><text x="168.5" y="96" class="copy">S</text><text x="197.5" y="122" class="copy">S</text><text x="226.5" y="122" class="copy">S</text><circle cx="212" cy="90" r="3.6" class="copy"/><circle cx="190.25" cy="64" r="3.6" class="copy"/><circle cx="164.875" cy="38" r="3.6" class="leaf"/><circle cx="106.875" cy="12" r="3.6" class="leaf"/></svg></div></div><div class="law">ΔL = 3 − 1 = <b>2</b> <span>→</span> parity <b>0</b></div></article>
+<p>The leading S disappears and an extra copy of x appears. The change in leaf count is <b>ΔL = L(x) − 1</b>. Compare the first and last choices. Both give bit 0, yet the last tree grows.</p>
+</section>
+<section id="reader"><small>02 · Recorded head contractions</small><h2>One bit at a time</h2>
+<p>Now start with a compiled program. A head step contracts the first saturated S on the left spine. The reader receives only the highlighted parity bit. The tree and its size stay hidden from it.</p>
+<p class="mute">Growth → parity → state transition. The strip previews all 16 bits. Follow the orange position, starting in state q1.</p>
+<form class="deck"><input id="aplay" type="radio" name="a"><input type="checkbox" id="apause"><input id="a0" type="radio" name="a" checked><input id="a1" type="radio" name="a"><input id="a2" type="radio" name="a"><input id="a3" type="radio" name="a"><input id="a4" type="radio" name="a"><input id="a5" type="radio" name="a"><input id="a6" type="radio" name="a"><input id="a7" type="radio" name="a"><input id="a8" type="radio" name="a"><input id="a9" type="radio" name="a"><input id="a10" type="radio" name="a"><input id="a11" type="radio" name="a"><input id="a12" type="radio" name="a"><input id="a13" type="radio" name="a"><input id="a14" type="radio" name="a"><input id="a15" type="radio" name="a"><div class="controls"><label for="aplay" class="start">▶ Play</label><label for="apause" class="stop">Ⅱ Pause</label><label for="apause" class="again">▶ Resume</label><button type="reset">Reset</button><label for="a15" class="">End</label></div><div class="show"><div class="frame f0"><div class="row"><small>Contraction 1</small><span class="mute">No emission</span></div>
+<div class="value">679,547 → 1,034,346 <em>leaves</em></div>
+<div class="line"><strong>+354,799</strong> → <b class="token">1</b> → <strong>q1 → q2</strong></div>
+<div class="strip"><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a1" class="">Step →</label><small>1 / 16</small></div></div><div class="frame f1"><div class="row"><small>Contraction 2</small><span class="mute">No emission</span></div>
+<div class="value">1,034,346 → 1,389,145 <em>leaves</em></div>
+<div class="line"><strong>+354,799</strong> → <b class="token">1</b> → <strong>q2 → q4</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a2" class="">Step →</label><small>2 / 16</small></div></div><div class="frame f2"><div class="row"><small>Contraction 3</small><span class="mute">No emission</span></div>
+<div class="value">1,389,145 → 2,068,651 <em>leaves</em></div>
+<div class="line"><strong>+679,506</strong> → <b class="token">0</b> → <strong>q4 → q3</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a3" class="">Step →</label><small>3 / 16</small></div></div><div class="frame f3"><div class="row"><small>Contraction 4</small><span class="mute">No emission</span></div>
+<div class="value">2,068,651 → 2,748,157 <em>leaves</em></div>
+<div class="line"><strong>+679,506</strong> → <b class="token">0</b> → <strong>q3 → q5</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a4" class="">Step →</label><small>4 / 16</small></div></div><div class="frame f4"><div class="row"><small>Contraction 5</small><span class="mute">No emission</span></div>
+<div class="value">2,748,157 → 3,427,663 <em>leaves</em></div>
+<div class="line"><strong>+679,506</strong> → <b class="token">0</b> → <strong>q5 → q7</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a5" class="">Step →</label><small>5 / 16</small></div></div><div class="frame f5"><div class="row"><small>Contraction 6</small><span class="mute">No emission</span></div>
+<div class="value">3,427,663 → 4,107,171 <em>leaves</em></div>
+<div class="line"><strong>+679,508</strong> → <b class="token">0</b> → <strong>q7 → q7</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a6" class="">Step →</label><small>6 / 16</small></div></div><div class="frame f6"><div class="row"><small>Contraction 7</small><span class="mute">No emission</span></div>
+<div class="value">4,107,171 → 4,461,970 <em>leaves</em></div>
+<div class="line"><strong>+354,799</strong> → <b class="token">1</b> → <strong>q7 → q9</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1 hot">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a7" class="">Step →</label><small>7 / 16</small></div></div><div class="frame f7"><div class="row"><small>Contraction 8</small><span class="mute">No emission</span></div>
+<div class="value">4,461,970 → 5,141,478 <em>leaves</em></div>
+<div class="line"><strong>+679,508</strong> → <b class="token">0</b> → <strong>q9 → q3</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a8" class="">Step →</label><small>8 / 16</small></div></div><div class="frame f8"><div class="row"><small>Contraction 9</small><span class="mute">No emission</span></div>
+<div class="value">5,141,478 → 5,820,986 <em>leaves</em></div>
+<div class="line"><strong>+679,508</strong> → <b class="token">0</b> → <strong>q3 → q5</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a9" class="">Step →</label><small>9 / 16</small></div></div><div class="frame f9"><div class="row"><small>Contraction 10</small><span class="mute">No emission</span></div>
+<div class="value">5,820,986 → 7,179,999 <em>leaves</em></div>
+<div class="line"><strong>+1,359,013</strong> → <b class="token">1</b> → <strong>q5 → q2</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a10" class="">Step →</label><small>10 / 16</small></div></div><div class="frame f10"><div class="row"><small>Contraction 11</small><span class="mute">No emission</span></div>
+<div class="value">7,179,999 → 8,539,012 <em>leaves</em></div>
+<div class="line"><strong>+1,359,013</strong> → <b class="token">1</b> → <strong>q2 → q4</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a11" class="">Step →</label><small>11 / 16</small></div></div><div class="frame f11"><div class="row"><small>Contraction 12</small><span class="mute">No emission</span></div>
+<div class="value">8,539,012 → 10,932,332 <em>leaves</em></div>
+<div class="line"><strong>+2,393,320</strong> → <b class="token">0</b> → <strong>q4 → q3</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a12" class="">Step →</label><small>12 / 16</small></div></div><div class="frame f12"><div class="row"><small>Contraction 13</small><span class="mute">No emission</span></div>
+<div class="value">10,932,332 → 11,611,840 <em>leaves</em></div>
+<div class="line"><strong>+679,508</strong> → <b class="token">0</b> → <strong>q3 → q5</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a13" class="">Step →</label><small>13 / 16</small></div></div><div class="frame f13"><div class="row"><small>Contraction 14</small><span class="mute">No emission</span></div>
+<div class="value">11,611,840 → 12,291,348 <em>leaves</em></div>
+<div class="line"><strong>+679,508</strong> → <b class="token">0</b> → <strong>q5 → q7</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0 hot">0</b><b class="bit c1">1</b><b class="bit c1">1</b></div><div class="row"><label for="a14" class="">Step →</label><small>14 / 16</small></div></div><div class="frame f14"><div class="row"><small>Contraction 15</small><span class="mute">No emission</span></div>
+<div class="value">12,291,348 → 12,970,857 <em>leaves</em></div>
+<div class="line"><strong>+679,509</strong> → <b class="token">1</b> → <strong>q7 → q9</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1 hot">1</b><b class="bit c1">1</b></div><div class="row"><label for="a15" class="">Step →</label><small>15 / 16</small></div></div><div class="frame f15"><div class="row"><small>Contraction 16</small><span class="mute">No emission</span></div>
+<div class="value">12,970,857 → 13,650,366 <em>leaves</em></div>
+<div class="line"><strong>+679,509</strong> → <b class="token">1</b> → <strong>q9 → q11</strong></div>
+<div class="strip"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1 hot">1</b></div><div class="row"><label for="a0" class="">Restart</label><small>16 / 16</small></div></div></div></form>
+<p class="mute">Step advances by one observation. Play advances from here. Pause holds this step. Reset returns to the start. Restart plays from the beginning. The first 16 steps are identical in the measurements below.</p>
+<details><summary>How many leaves are duplicated?</summary>
+<p>The first contraction duplicates 354,800 leaves. It adds 354,799 and sends bit 1. The third adds 679,506 and sends bit 0. No symbol has been emitted yet.</p></details>
+<div class="lab"><small>Live · Computed in this browser</small>
+<h3>Try the rule yourself</h3>
+<p>Choose x above and contract the redex. The trees use only S and application.</p>
+<button type="button" class="primary" id="literal">Contract once</button>
+<samp id="literalOut" aria-live="polite">Ready for one literal step.</samp>
+<h3>How long do the tapes look alike?</h3>
+<p>Build the three seeds and run them side by side. Find the first change in growth, the first different parity and the first different reader state for each pair.</p>
+<div class="buttons"><button type="button" id="race" class="primary">Find first differences</button><button type="button" id="halt" disabled>Stop</button></div>
+<p class="mute" id="progress" aria-live="polite">Up to 316,065 actual head steps per tape. No saved answers enter this calculation.</p>
+<div id="events"></div>
+<details><summary>How can a browser do this?</summary>
+<p>Each step builds one application and keeps the remaining arguments on a stack. Both occurrences of x point to the same immutable tree. To compare growth, subtract the counts of corresponding copies. At a paired application add the two child differences. Equal counts cancel, even when the totals have thousands of digits. If a necessary comparison cannot be justified, the run stops.</p>
+<p>The parity calculation is separate. At each application add the child parities modulo two. The reader receives only the parity of the copied argument minus one. Its state can change long before any digit is emitted.</p></details>
+<h3>Inspect one seed in detail</h3>
+<p>Build a fresh seed for the scanner. Inspect individual steps or advance to a chosen step. All leaf counts are exact integers. Long runs show the most recent 64 bits.</p>
+<div class="buttons"><select aria-label="Live tape" id="pick"><option>110</option><option>111</option><option>100</option></select>
+<button type="button" id="make" class="primary">Build / reset</button><button type="button" id="one" disabled>+1</button><button type="button" id="many" disabled>+16</button></div>
+<div class="buttons"><select aria-label="Target step" id="target"><option>64</option><option>256</option><option>1024</option><option>4096</option><option>16384</option><option>65536</option></select>
+<button type="button" id="reach" disabled>Run to step</button><button type="button" id="cancel" disabled>Stop</button></div>
+<samp id="machine" aria-live="polite">Choose a tape and build its seed.</samp>
+<p class="mute" id="observe">The structural and parity readers work independently. This short run cannot certify a final answer.</p>
+</div>
+
+</section>
+<section id="runs"><small>03 · Recorded runs</small><h2>Three tapes, one program</h2>
+<p>The same two-state scanner runs on three inputs. Its controller has the same fifty rows as the universal interpreter example. Every seed here has <b>679,547 leaves</b>, 1,359,093 nodes and height 6,357.</p>
+<table><thead><tr><th>Tape</th><th>Emission</th><th>Validation</th><th>Raw</th></tr></thead><tbody><tr><th>110</th><td>8,182,782,760</td><td>8,222,770,291</td><td>0</td></tr><tr><th>111</th><td>8,215,916,325</td><td>8,255,904,263</td><td>1</td></tr><tr><th>100</th><td>None</td><td>Diverges</td><td>—</td></tr></tbody></table>
+<p class="mute">Counts give the number of completed head contractions. Selecting a tape reads saved evidence. The two completed runs were reproduced in both Node and Wolfram Language.</p>
+<input type="radio" name="tape" id="t110" checked><label for="t110">110</label>
+<input type="radio" name="tape" id="t111"><label for="t111">111</label>
+<input type="radio" name="tape" id="t100"><label for="t100">100</label>
+<div class="band"><p><span class="only i110">At 8,182,782,760 the reader emits a provisional <b>0</b>. It takes another 39,987,531 contractions to validate that word.</span><span class="only i111">At 8,215,916,325 the reader emits a provisional <b>1</b>. It takes another 39,987,938 contractions to validate that word.</span><span class="only i100"><b>No result.</b> The recorded prefix covers 16,777,216 steps without validation. Divergence follows from the source machine. It erases the leading 1, moves left, returns across the erased cell, passes the two zeros and then moves right forever over blank zeros.</span></p></div>
+<div class="win">
+<h3>Jump to validation</h3>
+<p>Step through the last eight parity bits, then inspect the flat contraction and the final recorded check. Changing between 110 and 111 keeps the same relative position.</p>
+<form class="deck"><input id="eplay" type="radio" name="e"><input type="checkbox" id="epause"><input id="e0" type="radio" name="e" checked><input id="e1" type="radio" name="e"><input id="e2" type="radio" name="e"><input id="e3" type="radio" name="e"><input id="e4" type="radio" name="e"><input id="e5" type="radio" name="e"><input id="e6" type="radio" name="e"><input id="e7" type="radio" name="e"><input id="e8" type="radio" name="e"><input id="e9" type="radio" name="e"><div class="controls"><label for="eplay" class="start">▶ Play</label><label for="epause" class="stop">Ⅱ Pause</label><label for="epause" class="again">▶ Resume</label><button type="reset">Reset</button><label for="e9" class="">End</label></div><div class="show"><div class="frame f0"><div class="row"><strong><span class="only i110">8,222,770,284</span><span class="only i111">8,255,904,256</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q101 → q103</strong></div>
+<div class="strip short"><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e1" class="">Step →</label><small>1 / 10</small></div></div><div class="frame f1"><div class="row"><strong><span class="only i110">8,222,770,285</span><span class="only i111">8,255,904,257</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q103 → q101</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e2" class="">Step →</label><small>2 / 10</small></div></div><div class="frame f2"><div class="row"><strong><span class="only i110">8,222,770,286</span><span class="only i111">8,255,904,258</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q101 → q103</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e3" class="">Step →</label><small>3 / 10</small></div></div><div class="frame f3"><div class="row"><strong><span class="only i110">8,222,770,287</span><span class="only i111">8,255,904,259</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">0</b> → <strong>q103 → q105</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0 hot">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e4" class="">Step →</label><small>4 / 10</small></div></div><div class="frame f4"><div class="row"><strong><span class="only i110">8,222,770,288</span><span class="only i111">8,255,904,260</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q105 → q99</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e5" class="">Step →</label><small>5 / 10</small></div></div><div class="frame f5"><div class="row"><strong><span class="only i110">8,222,770,289</span><span class="only i111">8,255,904,261</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q99 → q100</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c1">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e6" class="">Step →</label><small>6 / 10</small></div></div><div class="frame f6"><div class="row"><strong><span class="only i110">8,222,770,290</span><span class="only i111">8,255,904,262</span></strong><small>Pending</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q100 → q102</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1 hot">1</b><b class="bit c1">1</b></div>
+<div>Provisional raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e7" class="">Step →</label><small>7 / 10</small></div></div><div class="frame f7"><div class="row"><strong><span class="only i110">8,222,770,291</span><span class="only i111">8,255,904,263</span></strong><small>Validate</small></div>
+<div class="line">bit <b class="token">1</b> → <strong>q102 → q104</strong></div>
+<div class="strip short"><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c0">0</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1">1</b><b class="bit c1 hot">1</b></div>
+<div>Both readers confirm <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e8" class="">Step →</label><small>8 / 10</small></div></div><div class="frame f8"><div class="row"><strong><span class="only i110">8,222,770,292</span><span class="only i111">8,255,904,264</span></strong><small>Flat step</small></div><div class="value">ΔL = 0 &nbsp;·&nbsp; parity 0</div><span>This step leaves the first validated tree.</span><div>Committed raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e9" class="">Step →</label><small>9 / 10</small></div></div><div class="frame f9"><div class="row"><strong><span class="only i110">8,222,770,419</span><span class="only i111">8,255,904,391</span></strong><small>Still valid</small></div><div class="value">128 steps past validation</div><span>This is the end of the recorded run.</span><div>Committed raw word <b><span class="only i110">0</span><span class="only i111">1</span></b></div><div class="row"><label for="e0" class="">Restart</label><small>10 / 10</small></div></div></div></form>
+<p>At time j, the structural observer reads the word directly from the tree. The parity reader commits at that same instant. The unique flat step goes <b>from j to j + 1</b>. Its parity is 0. That bit arrives too late to cause validation.</p>
+<details><summary>Why the same last 64 bits give different raw words</summary>
+<p>These are the last 64 bits through validation on both terminating tapes.</p>
+<samp>0110001100110000100010001000001000110011111100010011111111101111</samp>
+<p>The reader already emitted different symbols. Even the 64 bits ending at each emission agree.</p>
+<samp>1111111111111111111111100111111111001100000011111100111001100110</samp>
+<p>On the final 0 of that earlier window, state q62 emits 0 and state q93 emits 1. Both return to q1. The log records the emissions. It does not record the starting state of this earlier window, so the display does not replay it from an assumed state.</p>
+</details>
+<details><summary>Where does the replay start?</summary>
+<p>In the validation window we test every uncommitted state against the recorded silence before the last bit and the observed transition into q104. Eight starts remain possible. They all reach q79 after six bits. This fixes 58 transitions, including the eight shown here from q101. No output letter enters that reconstruction.</p>
+<p>Late leaf counts are unavailable. Only the early steps show exact totals. The long records check persistence at 128 further steps. Persistence for all later reductions is a theorem.</p></details>
+</div>
+<details><summary>Compare three aligned samples</summary>
+<p>All three 64-bit samples ending at step 65,536 agree. In the later sample below, orange marks departures from 110. Tapes 110 and 111 first differ <em>within this sample</em> at 16,777,155. Use Find first differences above to compare every step in the early prefix.</p>
+<p class="mute">Contractions 16,777,153 – 16,777,168</p><div class="pair">110 <code>0001110000100000</code></div><div class="pair">111 <code>00<mark>1</mark>1<mark>0</mark><mark>0</mark><mark>1</mark>00<mark>1</mark><mark>0</mark>0<mark>1</mark><mark>1</mark><mark>1</mark>0</code></div><div class="pair">100 <code><mark>1</mark><mark>1</mark><mark>1</mark>1<mark>0</mark><mark>0</mark>00<mark>1</mark><mark>1</mark>1<mark>1</mark><mark>1</mark>00<mark>1</mark></code></div><p class="mute">Contractions 16,777,169 – 16,777,184</p><div class="pair">110 <code>1001000111110011</code></div><div class="pair">111 <code><mark>0</mark>00<mark>0</mark><mark>1</mark>0<mark>1</mark>11111<mark>1</mark><mark>1</mark><mark>0</mark><mark>0</mark></code></div><div class="pair">100 <code>1<mark>1</mark><mark>1</mark><mark>0</mark>000<mark>0</mark><mark>0</mark><mark>0</mark><mark>0</mark>1<mark>1</mark><mark>1</mark>1<mark>0</mark></code></div><p class="mute">Contractions 16,777,185 – 16,777,200</p><div class="pair">110 <code>1100010000111111</code></div><div class="pair">111 <code>11<mark>1</mark><mark>1</mark>0<mark>0</mark>0<mark>1</mark>00<mark>0</mark><mark>0</mark>1111</code></div><div class="pair">100 <code><mark>0</mark><mark>0</mark><mark>1</mark><mark>1</mark><mark>1</mark>1<mark>1</mark><mark>1</mark>001111<mark>0</mark><mark>0</mark></code></div><p class="mute">Contractions 16,777,201 – 16,777,216</p><div class="pair">110 <code>0000001111110001</code></div><div class="pair">111 <code><mark>1</mark><mark>1</mark>000<mark>1</mark><mark>0</mark><mark>0</mark><mark>0</mark><mark>0</mark><mark>0</mark>10<mark>1</mark>0<mark>0</mark></code></div><div class="pair">100 <code>00<mark>1</mark><mark>1</mark><mark>1</mark><mark>1</mark>11111<mark>0</mark><mark>1</mark><mark>1</mark><mark>1</mark>1</code></div>
+</details>
+<h3>Raw words and literal answers</h3>
+<p>Raw 0 and raw 1 are distinct. Neither contains a complete literal cell. Applying the paper’s complete-cell filter to either gives the empty word ε. An empty answer is different from a run that never validates.</p>
+<details><summary>Two S runs with different literal answers</summary>
+<p>Change only square 2, counting from zero. A one-state machine writes 1 and moves right on 0, and halts on 1. Its stopping position selects the data bit. Each run supplies one complete digit. The extra bit in the second run begins an incomplete cell.</p>
+<table><thead><tr><th>Square 2</th><th>Moves</th><th>Raw bits</th><th>Commit</th><th>Literal</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>39</td><td>5,472,356,088</td><td>0</td></tr><tr><td>1</td><td>2</td><td>40</td><td>4,090,275,671</td><td>1</td></tr></tbody></table>
+<p class="mute">Recorded C++ head reductions with parity reading and complete-cell decoding, as in §12. These runs use a small program and omit the structural check.</p></details>
+<details><summary>Two programs with different literal answers</summary>
+<p>Here the 828-state binary interpreter runs on empty input. Each program sends one digit and halts. Its terminal tape contains the framed digit. These counts are binary moves. The corresponding long S evolutions have not been replayed here.</p>
+<table><thead><tr><th>Program</th><th>Send</th><th>Halt</th><th>Literal</th></tr></thead><tbody><tr><td><code>11110100001</code></td><td>20,222</td><td>21,604</td><td>0</td></tr><tr><td><code>11111100001</code></td><td>20,222</td><td>21,604</td><td>1</td></tr></tbody></table>
+</details></section>
+<section id="square"><small>04 · Branching computation</small><h2>Which side goes first?</h2>
+<p>Let u = S S S S and v = S S (S S). The two copies of u are independent. Choose one occurrence, then the other. The dark vertex marks the current tree.</p>
+<input type="checkbox" id="l"><label for="l">Left site</label>
+<input type="checkbox" id="r"><label for="r">Right site</label>
+<div class="diagram"><div class="full v0">S u u</div><div class="vl">↙ Left<br>S v u</div><div class="vr">Right ↘<br>S u v</div><div class="full v2">↘ &nbsp; S v v &nbsp; ↙</div></div>
+<samp class="p">S (S S S S) (S S S S)</samp><samp class="pL">S (S S (S S)) (S S S S)</samp><samp class="pR">S (S S S S) (S S (S S))</samp><samp class="pLR">S (S S (S S)) (S S (S S))</samp>
+<p class="finished answer">Both orders reach this exact tree.</p>
+<p class="mute">Clearing a site resets that choice. It does not reverse a contraction. This small example illustrates commutation. The paper proves the higher-dimensional result for prepared independent occurrences and does not claim progress for every possible reduction strategy.</p>
+</section>
+<footer><small>The general result</small><p>Every partial computable function on binary words admits a program whose finite S tree computes it under head reduction. A fixed finite reader recovers the answer using only successive growth parities. The examples illustrate the mechanism. The proof covers arbitrary inputs, including the empty word and trailing zeros.</p>
+<nav><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/Manuscript.pdf">Paper</a><a href="https://github.com/vlcmstone/Publications/tree/main/SCombinator">Project</a><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/Guided-Notebook.zip">Notebook</a><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/Reproduction.md">Reproduction</a><a href="https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/FormalCoverage.md">Formal proofs</a></nav></footer>
+</main><script>(()=>{
+'use strict';
+/* Program + input are compiled locally. No recorded prefix enters this machine. */
+function requireTrue(p,why) { if (!p) throw new Error(why) }
+function constructors(table) {
+  const {order,rows}=table
+  const reps=(x,n)=>Array(n).fill(x)
+  const five=[0,1,2,3,4], phases=new Set(rows.map(i=>i[0]))
+  const offsets={}
+  for (const q of phases) {
+    const v=[0]
+    for (const j of five) {
+      const push=rows.some(i=>i[2].some(([z,a])=>z===q && [0,1].includes(a[j])))
+      v.push(v[j]+(push?7:2))
+    }
+    offsets[q]=v
+  }
+  offsets.end=[0,2,4,6,8,10]
+  const S=1,L=[0,0],R=[0,0],leaf=[0n,1n],height=[0,0],hash1=[0,7],hash2=[0,11],dedup=new Map()
+  function ap(i,j){
+    requireTrue(i>0 && j>0 && i<L.length && j<L.length,'topology')
+    const key = i+':'+j
+    if(dedup.has(key)) return dedup.get(key)
+    const n=L.length
+    L.push(i); R.push(j)
+    leaf.push(leaf[i]+leaf[j]); height.push(1+Math.max(height[i],height[j]))
+    hash1.push((43+1009*hash1[i]+104729*hash1[j])%2147483647)
+    hash2.push((193+8191*hash2[i]+524287*hash2[j])%2147483629)
+    dedup.set(key,n)
+    return n
+  }
+  const dot=(...xs)=>xs.reduce(ap),U=t=>ap(S,t),delta=t=>U(U(U(t)))
+  const install=(h,l)=>l.reduceRight((t,x)=>ap(U(U(t)),x),h)
+  const S2=U(S),F=ap(S2,S),W=delta(S),A=dot(S,F,S2),base=dot(S,dot(S,S2,S),S)
+  const B=install(base,[W]),G=install(base,[U(F)])
+  const op=(h,l)=>l.reduce((t,x)=>install(t,[S,S2,delta(x)]),h)
+  function mass(x,n) {
+    if (n<2) return reps(x,n)
+    if (n%2===0) return mass(x,n-1).concat(x)
+    return [op(x,mass(x,n>>1))]
+  }
+  const aa=n=>reps(A,n),bb=n=>reps(B,n),opA=(...xs)=>op(A,xs),opB=(...xs)=>op(B,xs)
+  const zero=[opB(opB(B),G,A),...aa(3),opA(opA(opB(B)),G,A),...aa(5)]
+  const one=[opA(opB(G,B)),...aa(4),opA(opB(opB(B)),G,opA(A)),...aa(4)]
+  const digit=[zero,one],em=[op(A,[A,opA(A,A),...zero]),op(A,[opA(A,A),B,A,...one])]
+  function packets(phase,dest,edits,initial){
+    const off=offsets[dest], plan=[]
+    let gap=0
+    for (const [pos,[q,j,,rank]] of rows.entries()){
+      if(q!==dest){gap++; continue}
+      const h=rows.length-1-pos+off[j], r=[1,3,6,8][rank]
+      plan.push({gap,front:[op(B,[...mass(B,h),G,...bb(r),G,B])],pre:h+1,post:r+1,rear:0})
+      gap=0
+    }
+    for (const j of five) {
+      const move=edits[j], push=move===0||move===1
+      const pre=off[5]-off[j]+(initial?[0,18,0,0,9][j]:rows.length+offsets[phase][j])
+      const s=push?6:1,post=move===-2?11:move===-1?6:1
+      const lead=op(B,[...mass(B,pre+s),G,...bb(post),push?em[move]:opA(A)])
+      plan.push({gap,front:[lead,...bb(s)],pre,post,rear:off[j+1]-off[j]-1-s})
+      gap=0
+    }
+    return plan
+  }
+  function writer(phase,[dest,edits]){
+    const v=packets(phase,dest,edits,false),left=[],right=[]
+    for(const [i,p] of v.entries()){
+      const incoming=i?Math.min(v[i-1].pre-1,p.pre):0
+      const outgoing=Math.min(p.pre-1,v[i+1]?.pre||0)
+      const extra=Math.min(Math.max(p.gap-1,0),p.pre-incoming),n=p.pre-incoming-extra
+      left.push(...(i?aa(n):mass(A,n)),...aa(p.post))
+      right.push(...(extra?[op(A,mass(A,extra)),...aa(p.gap-1-extra)]:aa(p.gap)),
+                 ...p.front,op(A,mass(A,outgoing)),...aa(p.pre-1-outgoing+p.post+p.rear))
+    }
+    return op(A,left.concat(right))
+  }
+  function tile(h,s,k) {
+    return [op(B,[...mass(B,h+s+1),G,B,op(A,aa(s))]),...bb(s),...aa(h+1+k-s)]
+  }
+  const ending=k=>[...tile(1,1,2),...tile(2,0,3),...tile(2+k,2,3)]
+  const start=packets(null,'load',[],true)
+  const opening=start.flatMap(p=>[...aa(p.gap),...p.front,...aa(p.pre+p.post+p.rear)])
+  const front=[...opening,A,...tile(1,0,2),...tile(2,1,3),...tile(3,2,3),A,...ending(1),A]
+  const back=[...ending(0),A]
+  const key = t=>U(dot(S,dot(S,t,S),S)),flag=[key(S),key(U(S2))]
+  const marker=i=>key(aa(25+i).reduce(t=>U(t),S))
+  let p=dot(F,S,F,F,flag[0])
+  const calls=[]
+  for(let i=rows.length-1;i>=0;i--){
+    const [phase,,edges,,note,probe]=rows[i],tag=order[i]
+    const q=probe?Array.from(probe===2?'001101111':'0011011111')
+      .reduceRight((z,b)=>b==='0'?dot(S,z,S2):ap(U(U(z)),F),A):op(B,[...mass(B,i-1),G,B])
+    const w=edges.map(e=>writer(phase,e))
+    let h=w.length===0?A:w.length===1?w[0]:dot(S,...w)
+    if([8,37,38,39,40,47,48,50].includes(tag)) h=dot(S,h,marker(tag))
+    if(note!==2) h=dot(S,h,flag[note])
+    const save=dot(S,U(S2),U(U(install(p,[S2]))))
+    p=install(q,[S,save,S2,S,ap(W,U(U(h)))])
+    calls.unshift({tag,p,h,q,w})
+  }
+  const d=U(ap(W,S)),foot=ap(d,U(ap(U(ap(S2,p)),d)))
+  const fill=(cells,x)=>cells.reduceRight((t,a)=>ap(delta(a),ap(S2,U(t))),x)
+  const outer=dot(S,install(A,[ap(S2,U(p))]),marker(0))
+  const C=t=>ap(outer,ap(S2,fill(front,t))),Z=fill(back,foot)
+  const bit=(b,t)=>fill(digit[b],t)
+  const seed=w=>C(w.reduceRight((t,b)=>bit(b,t),Z))
+  // On the rightmost spine, height(context[x]) = max(side, path + height(x)).
+  function metric(t) { requireTrue(2n*leaf[t]<=9007199254740991n,"seed bound");return {leaves:Number(leaf[t]),nodes:Number(2n*leaf[t]-1n),height:height[t],hash:[hash1[t],hash2[t]]} }
+  function profile(t) {
+    let n=t,path=0,side=0
+    while(n!==S) { path++; side=Math.max(side,path+height[L[n]]); n=R[n] }
+    return {added:Number(2n*(leaf[t]-1n)),side,path}
+  }
+  return {ap,L,R,leaf,seed,metric,calls,flag,front,back,digit,marker,p,C,bit,Z,
+          constants:{lines:rows.length,writers:calls.reduce((n,a)=>n+a.w.length,0),
+            opening:opening.length,reserves:start.slice(-5).map(x=>[x.pre-1,x.rear]),
+            front:front.length,back:back.length,controller:metric(p),bottom:metric(Z),
+            C:profile(C(S)),blocks:[0,1].map(b=>profile(bit(b,S))),empty:metric(seed([]))}}
+}
+function program(machine) {
+  const u=[]
+  for (const row of machine) for (const column of row) for(const entry of column) {
+    if(entry!==null) {
+      const [q,w,d]=entry
+      requireTrue(Number.isInteger(q)&&q>=0&&q<machine.length&&[0,1].includes(w)&&[0,1].includes(d),'program')
+      u.push(0,w,0,d)
+      const digits=[]
+      for(let i=q;i;i=Math.floor(i/2)) digits.unshift(0,i%2)
+      u.push(...digits)
+    }
+    u.push(1)
+  }
+  requireTrue(machine.length>0&&machine.every(r=>r.length===2&&r.every(c=>c.length===2&&c.every(t=>t===null||t.length===3))),'arity')
+  return u
+}
+function channel(p,z){return p.flatMap(b=>[1,b]).concat(0,z)}
+const lines={"order":[0,64,66,67,51,52,11,12,13,14,15,20,21,28,29,10,17,18,6,7,8,30,31,32,62,33,63,35,36,37,38,39,40,43,44,42,45,46,47,48,50,53,54,55,56,57,58,59,60,61],"rows":[[null,0,[],0,2,3],["load",1,[["restore",[null,-1,null,null,null]]],1,2,0],["load",1,[["load",[0,-2,null,null,null]]],3,2,0],["load",1,[["load",[1,-2,null,null,null]]],0,2,0],["restore",0,[["restore",[-1,null,null,null,0]]],1,2,0],["restore",0,[["restore",[-1,null,null,null,1]]],2,2,0],["dec",3,[["dec",[0,null,null,-1,null]]],1,2,0],["dec",3,[["clear",[null,null,null,-1,null]]],2,2,0],["clear",4,[["undo",[null,null,null,0,null]]],0,2,0],["undo",0,[["undo",[-1,null,null,1,null]]],1,2,0],["undo",0,[["skip",[null,null,null,null,null]]],0,2,0],["skip",4,[["sb",[0,null,null,null,-1]]],1,2,0],["skip",4,[["dec",[1,null,null,null,-1]]],0,2,0],["sb",4,[["skip",[0,null,null,null,-1]]],1,2,0],["sb",4,[["skip",[1,null,null,null,-1]]],0,2,0],["dec",3,[["flush",[null,null,null,null,null]]],0,2,0],["flush",0,[["flush",[-1,null,null,null,null]]],1,2,0],["flush",0,[["choose",[null,null,null,null,null]]],0,2,0],["scan",1,[["fork",[null,null,null,0,null]]],1,2,0],["scan",4,[["fork",[null,null,null,1,null]]],0,2,0],["fork",4,[["dec",[null,null,null,0,null]],["dec",[null,null,null,1,null]]],0,2,0],["choose",4,[["write",[0,null,null,null,-1]]],1,2,0],["choose",4,[["more",[1,null,null,null,-1]]],0,2,0],["drop0",1,[["dir0",[0,-1,null,null,-1]]],2,2,0],["drop1",1,[["dir1",[0,-1,null,null,-1]]],2,2,0],["drop0",1,[["dir0",[0,null,null,null,-1]]],0,2,0],["drop1",1,[["dir1",[0,null,null,null,-1]]],0,2,0],["write",4,[["drop0",[0,null,null,null,-1]]],1,2,0],["write",4,[["drop1",[1,null,null,null,-1]]],0,2,0],["dir0",4,[["prev",[0,0,null,null,-1]]],1,2,0],["dir0",4,[["pairs",[1,null,0,null,-1]]],0,2,0],["dir1",4,[["prev",[0,1,null,null,-1]]],1,2,0],["dir1",4,[["pairs",[1,null,1,null,-1]]],0,2,0],["prev",2,[["pairs",[null,0,-1,null,null]]],1,2,0],["prev",2,[["pairs",[null,1,-1,null,null]]],2,2,0],["prev",2,[["pairs",[null,0,null,null,null]]],0,2,0],["pairs",4,[["bit",[0,null,null,null,-1]]],1,2,0],["pairs",4,[["restore",[1,null,null,null,-1]]],0,2,0],["bit",4,[["pairs",[0,null,null,0,-1]]],1,2,0],["bit",4,[["pairs",[1,null,null,1,-1]]],0,2,0],["restore",0,[["scan",[null,null,null,null,null]]],0,2,0],["more",1,[["end",[null,null,null,null,null]]],1,2,0],["more",4,[["emit",[null,-1,null,null,null]]],0,2,0],["emit",1,[["emit+",[null,null,null,null,null]]],2,2,0],[null,0,[],0,2,2],["emit",1,[["end",[null,null,null,null,null]]],0,0,0],["emit+",1,[["more",[null,-1,null,null,null]]],1,0,0],[null,0,[],0,2,2],["emit+",4,[["more",[null,-1,null,null,null]]],0,1,0],[null,0,[],0,2,2]]};
+const alphabet=[[[0,3],[0,2]],[[0,3],[0,4]],[[0,5],[0,2]],[[0,3],[0,6]],[[0,7],[0,2]],[[0,8],[0,6]],[[0,7],[0,9]],[[0,10],[0,2]],[[0,3],[0,11]],[[0,7],[0,12]],[[0,13],[0,6]],[[0,3],[0,14]],[[0,15],[0,2]],[[0,3],[0,16]],[[0,17],[0,2]],[[0,18],[0,6]],[[0,7],[0,19]],[[0,20],[0,2]],[[0,3],[0,21]],[[0,7],[0,22]],[[0,23],[0,6]],[[0,3],[0,24]],[[0,25],[0,2]],[[0,26],[0,16]],[[0,17],[0,27]],[[0,28],[0,2]],[[0,3],[0,29]],[[0,7],[0,30]],[[0,30],[0,6]],[[0,32],[0,31]],[[0,1],[0,33]],[[0,33],[0,1]],[[0,34],[0,35]],[[0,36],[0,33]],[[0,34],[0,37]],[[0,38],[0,33]],[[0,39],[0,37]],[[0,38],[0,40]],[[0,41],[0,33]],[[0,34],[0,42]],[[0,38],[0,43]],[[0,44],[0,37]],[[0,34],[0,45]],[[0,46],[0,33]],[[0,34],[0,47]],[[0,48],[0,33]],[[0,49],[0,37]],[[0,38],[0,50]],[[0,51],[0,33]],[[0,34],[0,52]],[[0,38],[0,53]],[[0,54],[0,37]],[[0,34],[0,55]],[[0,56],[0,33]],[[0,57],[0,47]],[[0,48],[0,58]],[[0,59],[0,33]],[[0,34],[0,60]],[[0,38],[0,61]],[[0,61],[0,37]],[[0,63],[0,62]],[[1,1],[0,64]],[[0,64],[1,1]],[[0,65],[0,66]],[[0,67],[0,64]],[[0,65],[0,68]],[[0,69],[0,64]],[[0,70],[0,68]],[[0,69],[0,71]],[[0,72],[0,64]],[[0,65],[0,73]],[[0,69],[0,74]],[[0,75],[0,68]],[[0,65],[0,76]],[[0,77],[0,64]],[[0,65],[0,78]],[[0,79],[0,64]],[[0,80],[0,68]],[[0,69],[0,81]],[[0,82],[0,64]],[[0,65],[0,83]],[[0,69],[0,84]],[[0,85],[0,68]],[[0,65],[0,86]],[[0,87],[0,64]],[[0,88],[0,78]],[[0,79],[0,89]],[[0,90],[0,64]],[[0,65],[0,91]],[[0,69],[0,92]],[[0,92],[0,68]],[[0,94],[0,93]],[[2,1],[0,95]],[[0,95],[2,1]],[[0,96],[0,95]],[[0,97],[0,95]],[[0,97],[0,98]],[[0,97],[0,99]],[[0,101],[0,100]],[[0,97],[0,102]],[[0,101],[0,103]],[[0,99],[3,104]],[[0,105],[0,101]],[[0,104],[0,104]],[[0,106],[0,99]],[[3,104],[0,103]]];
+const allowed=['110','111','100'];
+const choices=[[null,[1,0,0]],[[1,0,1],null]].map(row=>row.map(x=>[x,x]));
+function makeLive(name){
+  requireTrue(allowed.includes(name),'input');
+  const enc=program(choices), wire=channel(enc,Array.from(name,Number));
+  const alg=constructors(lines),{L,R,ap,flag,leaf}=alg;
+  const root=alg.seed(wire), metric=alg.metric(root);
+  requireTrue(L.length<100000 && metric.leaves===679547 && metric.height===6357,'seed');
+  const stack=[];
+  function spine(t){while(t!==1){stack.push(R[t]);t=L[t]}}
+  spine(root);
+  let mass=leaf[root], delta=0n, pos=0, suffix='', q=1, rough='', sealed=false;
+  const maxSteps=65536;
+  function read(){
+    let on=false,word='';
+    for(let i=0;i<stack.length;i++){
+      const u=stack[i];
+      if(i+2<stack.length && u===flag[0])on=true;
+      if(u===1)continue;
+      const b=flag.indexOf(L[u]);
+      if(b<0)continue;
+      const h=L[R[R[u]]];
+      if(h>1&&L[h]===1&&R[h]>1)word+=b;
+    }
+    return {on,word};
+  }
+  // The transducer receives one parity at a time. Never feed it a mass or a term.
+  function feed(bit){
+    if(sealed)return;
+    const [out,next]=alphabet[q-1][bit];
+    q=next;
+    if(out===3)sealed=true;
+    else if(out>0)rough+=String(out-1);
+  }
+  function tick(){
+    requireTrue(pos<maxSteps && stack.length>=3 && stack.length<131072 && L.length<200000,'limit');
+    const f=stack.pop(),g=stack.pop(),x=stack.pop();
+    stack.push(ap(g,x),x);spine(f);
+    delta=leaf[x]-1n;
+    mass+=delta;
+    const bit=Number(delta&1n);
+    feed(bit);
+    suffix=(suffix+bit).slice(-64);
+    ++pos;
+    return {delta,bit,q};
+  }
+  function view(){
+    let actual=1n;
+    for(const y of stack)actual+=leaf[y];
+    requireTrue(actual===mass,'growth law');
+    return {mass,delta,pos,bits:suffix,structural:read(),reader:q,word:rough,sealed,
+      height:metric.height,hash:metric.hash.join(' / '),wire:wire.join(''),nodes:metric.nodes,
+      next:leaf[stack[stack.length-3]],depth:stack.length,allocated:L.length-1};
+  }
+  return {tick,view,maxSteps};
+}
+const u=[[['S','S'],'S'],'S'];
+function printTerm(t,right=false){
+  if(t==='S')return 'S';
+  const s=printTerm(t[0])+' '+printTerm(t[1],true);
+  return right?'('+s+')':s;
+}
+function contract(t){
+  const [[op,g],x]=t,[s,f]=op;
+  requireTrue(s==='S','redex');
+  return [[f,x],[g,x]];
+}
+function illustrate(order){
+  requireTrue(['','L','R','LR','RL'].includes(order),'path');
+  let tree=[['S',u],u];
+  for(const side of order)tree=side==='L'?[['S',contract(tree[0][1])],tree[1]]:[tree[0],contract(tree[1])];
+  return printTerm(tree);
+}
+
+// Compare exact leaf differences, without materialising either very large integer.
+// Serial i names the new application g x made on move i, separately in each run.
+// Equal serials allow us to subtract child counts recursively. A comparison that
+// loses this alignment has no numeric claim (the parity calculation is independent).
+function race(){
+  const limit=316065, pool=constructors(lines), enc=program(choices);
+  const names=['110','111','100'];
+  const roots=names.map(n=>pool.seed(channel(enc,Array.from(n,Number))));
+  const base=pool.L.length;
+  requireTrue(base<100000 && roots.every(t=>pool.leaf[t]===679547n),'roots');
+  function turn(root){
+    const l=new Uint32Array(base+limit),r=new Uint32Array(base+limit),p=new Uint8Array(base+limit);
+    const stack=new Uint32Array(250000);
+    l.set(pool.L);r.set(pool.R);
+    for(let i=1;i<base;i++)p[i]=Number(pool.leaf[i]&1n);
+    let head=root, top=0, q=1;
+    return function(i){
+      while(head!==1){
+        requireTrue(head>1 && top<stack.length-1,'spine bound');
+        stack[top++]=r[head];head=l[head];
+      }
+      requireTrue(top>=3,'incomplete head');
+      const f=stack[--top],g=stack[--top],x=stack[--top], y=base+i-1;
+      l[y]=g;r[y]=x;p[y]=p[g]^p[x];
+      stack[top++]=y;stack[top++]=x;head=f;
+      const bit=p[x]^1;
+      const pair=alphabet[q-1][bit];
+      requireTrue(pair[0]===0,'not silent');
+      q=pair[1];
+      return {x,g,bit,q};
+    };
+  }
+  const sims=roots.map(turn);
+  function trial(a,b){
+    const known=new Uint8Array(limit);
+    const unusual=new Map();
+    const log={a:names[a],b:names[b],growth:null,parity:null,state:null};
+    function minus(left,right){
+      if(left<base && right<base)return pool.leaf[right]-pool.leaf[left];
+      if(left!==right||left<base||!known[left-base])return null;
+      return unusual.get(left-base)||0n;
+    }
+    function check(i,c){
+      const u=c[a],v=c[b];
+      if(!log.growth){
+        const d=minus(u.x,v.x);
+        requireTrue(d!==null,'unmatched argument at '+i);
+        if(d!==0n)log.growth=[i,String(d)];
+        const h=minus(u.g,v.g);
+        if(h!==null){
+          known[i-1]=1;
+          if(h+d!==0n)unusual.set(i-1,h+d);
+        }
+      }
+      if(!log.parity && u.bit!==v.bit)log.parity=[i,u.bit,v.bit];
+      if(!log.state && u.q!==v.q)log.state=[i,u.q,v.q];
+    }
+    return {log,check};
+  }
+  const tests=[trial(0,2),trial(1,2),trial(0,1)];
+  let i=0;
+  function advance(n){
+    requireTrue(Number.isInteger(n) && n>0 && n<=8192,'batch');
+    const end=Math.min(i+n,limit);
+    while(i<end){
+      i++;
+      const results=[sims[0](i),sims[1](i),sims[2](i)];
+      for(const test of tests)test.check(i,results);
+    }
+    return {i,limit,events:tests.map(t=>t.log)};
+  }
+  return {advance};
+}
+
+const el=id=>document.getElementById(id);
+function leaves(x){return x==='S'?1:leaves(x[0])+leaves(x[1])}
+function prepareLiteral(){el('literalOut').textContent='Ready for one literal step.'}
+for(const radio of document.querySelectorAll('input[name=tree]'))radio.addEventListener('change',prepareLiteral);
+el('literal').onclick=()=>{
+  const x=el('x0').checked?'S':el('x1').checked?['S','S']:['S',['S','S']];
+  const t=[[['S','S'],'S'],x],result=contract(t);
+  const a=leaves(t),b=leaves(result);
+  requireTrue(b-a===leaves(x)-1,'leaf count');
+  el('literalOut').textContent=printTerm(t)+' → '+printTerm(result)+' · '+a+' → '+b+' leaves · ΔL = '+(b-a)+' · bit '+((b-a)%2);
+};
+// A single explicit index drives the card, counter, transition and selected bit.
+// No elapsed-time catch-up. A hidden tab preserves the current frame.
+function timeline(form,name) {
+  const controls=form.querySelector('.controls'), frames=[...form.querySelectorAll('.frame')];
+  let at=0,auto=false,handle=0;
+  function button(caption,action){
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=caption; b.onclick=action; controls.append(b); return b;
+  }
+  controls.replaceChildren();
+  form.querySelectorAll('input').forEach(n=>n.remove());
+  frames.forEach(f=>f.querySelector('.row:last-child label').remove());
+  const play=button('Play',()=>go(at,!auto));
+  play.className='primary';
+  const step=button('Step →',()=>go(at+1,false));
+  button('Reset',()=>go(0,false));
+  button('End',()=>go(frames.length-1,false));
+  button('Restart',()=>go(0,true));
+  const status=document.createElement('span');
+  status.textContent='Playback is waiting for a visible tab. Step works while paused.';
+  status.setAttribute('role','status');
+  controls.after(status);
+  function schedule(){
+    clearTimeout(handle);
+    status.hidden=!(auto && document.hidden);
+    if(auto && !document.hidden)handle=setTimeout(()=>{if(!document.hidden && auto)go(at+1,true)},1100);
+  }
+  function go(i,run){
+    at=i;
+    const final=at===frames.length-1;
+    auto=run&&!final;
+    frames.forEach((f,j)=>{f.classList.toggle('now',at===j);f.setAttribute('aria-hidden',at!==j)});
+    play.textContent=auto?'Pause':at&&!final?'Resume':'Play';
+    play.disabled=step.disabled=final;
+    schedule();
+  }
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('pagehide',()=>clearTimeout(handle));
+  window.addEventListener('pageshow',schedule);
+  if(name==='e')el('t100').addEventListener('change',()=>go(0,false));
+  go(0,false);
+}
+for(const id of ['a','e'])timeline(el(id+'play').form,id);
+const count=x=>x.toLocaleString('en-US');
+let session=null,phase='',timer=0,model=null,tickAt=0;
+function ready(task=''){
+  phase=task;
+  for(const key of ['make','pick','target','race'])el(key).disabled=!!task;
+  el('cancel').disabled=task!=='count';
+  el('halt').disabled=task!=='race';
+  const off=!!task||!session;
+  el('one').disabled=off||tickAt>=session.maxSteps;
+  el('many').disabled=off||tickAt+16>session.maxSteps;
+  el('reach').disabled=off||tickAt>=Number(el('target').value);
+}
+function report(){
+  const t=session.view(),n=tickAt=t.pos;
+  let desc=el('pick').value+' · '+count(n)+(n===1?' step · ':' steps · ')+count(t.mass)+' leaves';
+  if(n)desc+='\nLast ΔL = '+count(t.delta)+'\n'+t.bits;
+  el('machine').textContent=desc;
+  el('observe').textContent='Reader q'+t.reader+' · '+(t.sealed?'committed':'uncommitted')+' · '+(t.structural.on?'structural signal':'no structural signal')+' · '+count(t.allocated)+' stored nodes · '+count(t.depth)+' spine arguments';
+  ready();
+}
+function resetLive(){
+  session=null;tickAt=0;
+  el('machine').textContent='Build a new seed for '+el('pick').value+'.';
+  el('observe').textContent='No live calculation yet.';
+  ready();
+}
+function later(action){
+  timer=setTimeout(()=>{
+    try{action()}catch(e){
+      if(phase==='race'){
+        model=null;el('events').replaceChildren();el('progress').textContent='Comparison stopped before all checks passed. No result.';ready();
+      }else{
+        resetLive();el('machine').textContent='Calculation stopped. Rebuild the seed to try again.';
+      }
+    }
+  },8);
+}
+function compute(goal){
+  ready('count');
+  function chunk(){
+    if(!goal)session=makeLive(el('pick').value);
+    const end=Math.min(tickAt+2048,goal);
+    while(tickAt<end){session.tick();tickAt++}
+    if(tickAt===goal)report();
+    else{
+      el('machine').textContent=count(tickAt)+' / '+count(goal)+' steps';
+      later(chunk);
+    }
+  }
+  el('observe').textContent='Computing…';
+  later(chunk);
+}
+el('pick').onchange=resetLive;
+el('target').onchange=()=>ready();
+el('make').onclick=()=>{resetLive();compute(0)};
+el('one').onclick=()=>compute(tickAt+1);
+el('many').onclick=()=>compute(tickAt+16);
+el('reach').onclick=()=>compute(Number(el('target').value));
+el('cancel').onclick=()=>{
+  clearTimeout(timer);
+  if(session)report();else resetLive();
+};
+function compareChunk(){
+  if(!model)model=race();
+  const t=model.advance(8192);
+  el('progress').textContent=count(t.i)+' / '+count(t.limit)+' steps per tape';
+  if(t.i<t.limit){later(compareChunk);return}
+  model=null;
+  for(const e of t.events){
+    requireTrue(e.growth&&e.parity&&e.state,'bounded comparison');
+    const card=document.createElement('div'),title=document.createElement('strong'),p=document.createElement('p');
+    title.textContent=e.a+' → '+e.b;
+    p.textContent='Step '+count(e.growth[0])+' · growth '+(Number(e.growth[1])>0?'+':'')+e.growth[1]+' leaves\nStep '+count(e.parity[0])+' · bit '+e.parity[1]+' → '+e.parity[2]+'\nStep '+count(e.state[0])+' · q'+e.state[1]+' → q'+e.state[2];
+    card.append(title,p);el('events').append(card);
+  }
+  el('progress').textContent=count(t.i)+' steps per tape · No emissions. Each card compares the second tape with the first at the same step.';
+  ready();
+}
+el('race').onclick=()=>{
+  resetLive();ready('race');el('events').replaceChildren();
+  el('progress').textContent='Building three seeds…';later(compareChunk);
+};
+el('halt').onclick=()=>{
+  clearTimeout(timer);model=null;el('progress').textContent='Stopped. No result reported.';ready();
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&phase)el(phase==='race'?'halt':'cancel').click();
+});
+ready();
+function testSquare(){
+  const path=(el('l').checked?'L':'')+(el('r').checked?'R':'');
+  requireTrue(document.querySelector('samp.p'+path).textContent===illustrate(path),'occurrence check');
+  if(path==='LR')requireTrue(illustrate('LR')===illustrate('RL'),'commutation');
+}
+for(const id of ['l','r'])el(id).addEventListener('change',testSquare);
+testSquare();
+
+})();</script></body></html>

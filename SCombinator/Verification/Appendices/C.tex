@@ -1,0 +1,397 @@
+\section*{Appendix C. Branch exposure and progress}\addcontentsline{toc}{section}{Appendix C. Branch exposure and progress}
+\subsection*{C.1. Two views of the same term}\addcontentsline{toc}{subsection}{C.1. Two views of the same term}
+Read the initial frame at the surviving outside end of the spine. Before the first step it is the marked seed and after that step it is the padded envelope around the argument. Undo the digit blocks by their two fixed patterns. The data field determines the initial tape. The file is not consulted to decide a branch. From the outside of an active spine collect positive action stamps up to the first positive fork stamp 8 encountered from the outside. The loading stamp 50 before the first fork is administrative. A positive stamp uses the successful branch of the return test, retaining the application shape in the right field. The short bit test of \S{}8 reads only output notes. Separate the two tests.
+
+More explicitly, strip the last argument of the spine. At arity three undo the T wrapper. On the subsequent envelope undo marker zero and then T. Invert a cell by matching both constructors, requiring its payload to be compound. Continue through the carrier, dropping the 355 fixed front cells. Decode whole digits to the finish pattern. Strip pairs 1b until the separating zero. This removes precisely the file. Indeed each digit and every front cell is rigid and the remaining bottom stays compound under contraction. Induction on the digits, then on the file, proves recovery even if this bottom has changed. The two cases use distinct outer patterns. In the first step \(S f g x\) becomes \((f x)(g x)\), so the surviving final argument is now \(g x\) with \(g\) the zero marker. The second copy of \(x\) has its own occurrence. Inverting the marked wrapper before the digit cells prevents counting it as a new data bit.
+
+Test long messages only for indices 8, 37 through 40, 47, 48 and 50. In the successful right field \(a((b(c d))e)\) the variable b is unrestricted for this test. Requiring it to be S belongs to the short output test. Stop at the first positive 8 when working inward. An inner flag cannot override it. Relabel states by exchanging the entry state with zero throughout the machine, including destinations. This normalization fixes the root state independently of the table.
+
+At a fork the remaining prefix is a pair of operands. It is open when the left operand has spine arity at least three. Otherwise the gate is closed. In each exposed operand read its own chronological message. The first move stamp is \(37+2b+r\), with b the written bit and r the right-move bit. Read the destination from stamps 47 and 48 for zero and one, most significant first, ending in 50. Check that the destination lies in range and that reserialization agrees. Apply this single move to the parent configuration. With no move message and no fork a terminal flag supplies the raw answer. An unfinished message supplies no new label. The root always has its initial label. Recursing at visible open forks gives V.
+
+Call an inspection clear until it sees a positive 8 or the terminal flag. Look ahead by head steps up to the first nonclear inspection. Only when this boundary is already open do we replace the inspected term by that boundary for reading. In the closed and terminal cases keep its original direct reading. Repeat on the two arms of each open boundary. This gives W. Opening a closed gate in the look-ahead itself would give a different reader.
+
+There is a subtlety about effectiveness here. The formal W chooses a successful finite poll if one exists. A timeout is distinct from a successful poll reporting absence. Increasing the fuel preserves either successful answer by induction on the search and then on the requested address. For reachable terms the termination argument below supplies a finite search at each visited node. The open case descends through a pair already in the term. The resulting finite tree admits a common fuel bound by taking a maximum over the visited calls, allowing for their depth. Thus one may increase fuel until success. There is no assumption of a total search on arbitrary syntax. This inspection is auxiliary to the branching theorem. Neither deterministic reader uses it.
+
+\subsection*{C.2. Why look-ahead is legitimate}\addcontentsline{toc}{subsection}{C.2. Why look-ahead is legitimate}
+A productive prefix has a head step at every finite head date. By the factorization in \S{}10 every reduct of it still has a head step. Thus in an application with this prefix no step can cross the boundary to an appended argument. Every reduction in the product changes exactly one factor. The same argument applies after any finite number of steps. A configuration that has already halted still has a productive terminal. This is the reason an exposed pair remains separated.
+
+A long marker in a right field initially has an owner of the form S applied to its designated body. Check this by folding one cell as in \S{}4. The hole is filled by a compound of arity two with compound last argument, excluding the rigid key and marker patterns. In a contraction \(S f g u\) the copied argument cannot be such a marker since its owner would have arity two. Nor can it be a key by the child conditions of \S{}8. The first operand cannot be a marker since its parent would be S applied to that marker. Neither new child can be a marker because its right operand would be a key. Hence a new note arises only from g equal to its designated marker. Old notes can be duplicated. For tag 8 the initial owner is exactly \(S(S w_0 w_1)m\), with fork marker \(m\) and rigid writers from \S{}5. Internal steps cannot alter this body. Copying transports the entire owner, and the key exclusion above prevents a new joint from installing \(m\) as a right child. Thus if \(gu\) is a positive 8, \(g=m\) and \(f=S w_0 w_1\). Before the opening step of \S{}8, \(fu\) has arity three, so the cut is closed. This argument concerns one occurrence, independently of its suffix or developments in other copies. A note inside an operand is not thereby a visible action. In the open identities ordinary second operands exclude a long tag by their shapes or by the key exclusion. At a designated detachment the response test distinguishes success from failure. The row schedule therefore gives exactly the messages above, even with internal development of the fields.
+
+For clarity, the transport argument for a prematurely evaluated field is as follows. Mark the application joining the two operands of a call. Keep inherited marks on copies and mark the three new applications of a contraction at a marked root. Outside the marked skeleton permit arbitrary reducts in the lower calculation. To compare a head step, expose the left column. If a head step has already been paid inside an unmarked region, advance the upper calculation there with the lower one stationary. Otherwise factor the reduction inside the region into head steps followed by field steps as in \S{}10. When no head step has been paid, the exposed fields are related separately. Contract the common redex in both calculations, duplicating the relation for the last argument. Induct on the remaining upper segment. At a marked return the two children are consequently still present, each with its own possible developments. Restart marking at the next call. This proves transport without equating a speculative reduction with a branch publication.
+
+Here are details of the two checks most susceptible to premature reduction.
+
+\textbf{Transport at the seam.} In an opaque piece the lower term is an arbitrary descendant. A positive head part of its factorization pays for the first upper step. A zero head part permits the same head contraction below. At a marked application with the redex strictly on the left, apply this comparison recursively on the left and retain the other field. At a marked root the underapplied prefixes S f and S f g cannot contract at their roots. Hence the lower term still has shape \(S f' g' u'\) with the three fields separately related. The new marked applications join the corresponding pieces in the same order on both sides. This proves the one-step comparison by structural induction. Iteration retains the two subrelations at a marked application even if a copied opaque field has undergone different reductions in its two occurrences.
+
+\textbf{Freshness test.} At the closed gate \(S w_0 w_1 u\) the writers are rigid. Internal steps change only u and the suffix. Opening supplies each writer with one descendant of u. In the return shape the left field begins with \(S(T y)\), where \(T y\) cannot be a key. The supplied call therefore has no immediate successful message. Mark its application and follow the dispatch up to the first positive fork or terminal, retaining the mark through each failed test and passing over the detached suffix. At a positive fork the marked application has left side \(S w_0 w_1\) again. Rigidity forces a closed gate in the comparison. At a terminal the lower term is a terminal descendant. Neither outcome permits an earlier open pair, since an open pair stays separated thereafter. The closed or terminal look-ahead reads the original call. This last qualification is essential. Reading the later message instead would expose a child prematurely.
+
+For a finite way to check the shape exclusions, write every open reduction with the arguments left attached. At each step compare the entire second operand with each tag, descending both branches at applications. At a hole record the required subtree and reject inconsistent repeat assignments, a forbidden leaf, key or label according to that hole's invariant. For instance the partial shape \(S(x S)\) cannot be rejected from its outer constructor alone. For every remaining match inspect the detached argument and its return shape. Track a position by prefix substitution as in C.4, retaining both copies. This gives a check on expressions with holes rather than on a sample of closed inputs. The supplementary identity script spells out the finite cases.
+
+A clear segment reaches a boundary because one dispatch, including all record skips and the bounded output scan on a finite tape, does so. Projection can shorten that segment. At a closed gate the next opening creates two calls with their own supplied arguments. Each still needs its own dispatch. In particular internal work in a stored writer cannot consume the fresh argument across the marked application. The two arms have no published child even under W at this opening. For an already open first boundary trace its pair and positive stamp backwards through the clear steps. Write the sought subterm as \((a b)t\), where a has arity at least three and t is the positive note. In \(f u(g u)\) it cannot be either new child, since that would make u a positive note already on the old spine. If it is the new root, \(g u\) is the note. Its unique owner at row 8 forces f to be the rigid two-writer pen of arity two, contradicting the arity of a. A join with a retained suffix argument is excluded because that argument too would already have been a positive note. The only remaining positions lie wholly in f, g, u or an untouched field. Each such occurrence has a preimage with both arms unchanged. The open pair therefore descends intact from an occurrence in the original term. Both arms are strictly smaller. This proves termination of the recursive inspection and separates the already prepared case from a fresh opening.
+
+The preceding argument gives effective inspection on the indicated sites. Appendix C.7 treats a narrower family of questions for which a bottom-up finite tree automaton suffices. That additional finite verification is independent of the following argument.
+
+\subsection*{C.3. Materialization and exact extension}\addcontentsline{toc}{subsection}{C.3. Materialization and exact extension}
+\textbf{Two paths to compare.} Suppose \(x\to^*z\). One can first expose the ready pairs of \(x\), or first reduce to \(z\) and then expose its ready pairs. We shall prove that the first result reduces to the second:
+\[
+\begin{array}{ccc}
+ x &\longrightarrow^*& z\\
+ \big\downarrow{\scriptstyle *} && \big\downarrow{\scriptstyle *}\\
+ M(x)&\longrightarrow^*&M(z).
+\end{array}
+\]
+Only the bottom arrow requires a transport argument. Once it is proved, persistence for the direct view along that arrow gives persistence for the anticipatory view. This order avoids assuming the persistence we seek.
+
+\textbf{Direct persistence.}
+We first prove persistence for direct reading. A recorded move is protected by its envelope. At an open cut the left arm is productive. In particular it always has another head step, so an application to the right arm cannot itself become a redex at their joint. Indeed a head-normal reduct of the left arm would, by head factorization, give a head-normal prefix of the productive run. Thus reductions in the two arms and outside fields project separately. Induction on the length of the address now proves \(V(x)\subseteq V(z)\) whenever \(x\to^*z\) above a legal seed. For the empty address use the preserved frame. At a nonempty address the exposed first choice and its label survive, and the same argument applies in its arm. At a terminal no further address can be read below it. The simulation identifies each surviving label with the target label.
+
+\textbf{Materialization.}
+For a site \(x\) follow its clear head segment to the first boundary, retaining the segment only if that boundary exposes an open pair. In the closed or terminal case set \(M(x)=x\), even if the trial took positive time. In the open case write the boundary as \(\langle a b\,;\,L\rangle\) with the distinguished cut in the outside fields and put
+\[
+ M(x)=\langle M(a)M(b)\,;\,L\rangle .
+\]
+Use the intact occurrence of C.2 for strict descent. The chosen search is deterministic. Induction gives
+\[
+ x\to^*M(x),\qquad V(M(x))=W(x),\qquad M(M(x))=M(x).
+\]
+In fact the two views at an unpromoted root use exactly its direct reading. At a promoted root the preserved exterior fields give its own message, and the child readings agree by induction. A materialized open cut is already the first boundary, and repeating the procedure on its arms does nothing. Consequently \(W(M(x))=W(x)\) as well.
+
+\textbf{Compatibility with reduction.}
+For any two such sites related by \(x\to^*z\), with their materializations defined, we claim
+\[
+                      M(x)\to^*M(z).
+\]
+Induct on the construction of \(M(x)\), allowing the lower site \(z\) to vary. If no pair was promoted at \(x\), concatenate the path to \(z\) and its materializing path. This includes a formerly closed gate that has since opened.
+
+Otherwise project the clear segment from \(x\) across the path to \(z\). To spell out the stopping rule, factor the latter path as head steps followed by developments of spine fields. If the head part has already reached the open cut, separation keeps that cut exposed, even under further head steps. If it stops earlier, its field developments cannot create a cut or flag on that clear spine by the protection tests. Take the next corresponding head contraction and factor the developed fields again. The remaining upper length strictly decreases, including when a step was paid in advance. Hence the lower search encounters no intervening closed or terminal boundary. Its first boundary is an open pair descended from the upper one. Uniqueness of the first stop identifies this with the boundary used in \(M(z)\).
+
+Write it as \(\langle a' b'\,;\,L'\rangle\). Separation and the unique position of the distinguished cut give \(a\to^*a'\), \(b\to^*b'\), and a fieldwise development \(L\to^*L'\). Apply induction to each arm, then put the resulting paths and the exterior developments in their disjoint contexts. This proves the claim without any assertion about joint publications. Applying persistence of \(V\) along this path yields
+\[
+ W(x)=V(M(x))\subseteq V(M(z))=W(z).
+\]
+Thus materialization is a closure on reachable terms ordered by reduction. Indeed it is extensive, monotone and idempotent. More precisely, if \(x\to^*z\) and \(M(z)=z\), then \(M(x)\to^*M(z)=z\). Hence \(M(x)\) is a least materialized descendant and
+\[
+ W(x)=\min_{\subseteq}\{V(z): x\to^*z,\ M(z)=z\}.
+\]
+The minimum is attained at \(M(x)\). This is a closure of terms, with no assumption that one can compute \(M(x)\) from the list of visible addresses. In particular \(W\) is constant throughout any path from \(x\) to \(M(x)\), by monotonicity and equality at the endpoints. The direct view \(V\) may grow along that path. Every promoted label is sound because it occurs at a reachable direct observation.
+
+For an enabled missing address follow its present ancestors, materializing as needed. A closed gate can be opened without adding a child. In the required fresh arm advance to just before its own report, leaving its sibling alone. If the arm has already been partly processed, use projection from its configuration to the first report. An open promotion would already have supplied the label of the site itself. The available last step is thus a direct report, with no ready grandchildren by freshness. This prepares the address without publishing it. Repeating in parent-first order realizes a requested finite prefix-closed extension. Conversely newly visible addresses have their ancestors, and monotonicity forbids removing any. Every finite target truncation is thus contained in some reachable view. For a target query a witness has finite depth, so some descendant witnesses it. Absence of such a descendant has no general finite decision procedure here.
+
+Each exact extension can be made by a nonempty path, even for an
+unchanged part. Indeed, write the seed as \(S f m c\), with \(m\)
+marker zero. Until the root fires, internal steps develop only the
+two occurrences of \(J\) in the installed controllers (\S{}5).
+Each occurrence is productive by \S{}8 and remains so by \S{}10. No step can therefore cross its boundary. Neither contains a fork key, and the rigidity argument of \S{}8 prevents one from arising inside it. The other joints below the seed redex are underapplied or protected by this productivity. Thus the direct view contains just the root. An open first stop would require an intact positive fork note already present by C.2, so the same holds for \(W\).
+Afterwards the last argument \(m c\) stays separate by C.2 since
+the open simulation makes \(f c\) productive, also after prior
+internal steps. In either case the bottom controller in the last
+argument still admits a step inside its terminal \(J\). C.1 reads
+only to the compound bottom. The marked argument is neither a flag
+nor a scanned note and remains outside every cut during head inspection.
+More explicitly, stripping the frame stops before entering the bottom. Marker zero carries no positive action index. Each step of the inspection of \(W\) has all three operands in the productive prefix, so the two inspections reach the same first stop and recurse on identical arms. Copies in the last argument and in the active prefix are distinct occurrences even if stored together. Thus this step preserves both views, also after materialization and without assuming \(V=W\). Consequently, from any reachable \(x\), for finite prefix-closed parts
+\[
+ W(x)\subseteq I_0\subseteq I_1\subseteq\cdots
+\]
+there is an infinite elementary reduction \(g\) from \(x\) with
+\(V(g(n_i))=W(g(n_i))=I_i\) at strictly increasing indices. Apply exact extension from the current term and append one such silent step. Each segment has length at least one, so the cumulative lengths \(n_i\) are unbounded. This handles stationary sequences, even at saturation. Between successive indices monotonicity only bounds the views by the two requested parts. The one-address bound at every step concerns \(W\).
+
+\subsection*{C.4. One step and disjoint families}\addcontentsline{toc}{subsection}{C.4. One step and disjoint families}
+Colour every selected occurrence by its initial position. During the clear upper head calculation erase a colour at the contracted root and transport the remaining positions by this table. An arbitrary tail of a position is carried along.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}p{0.2937\linewidth}p{0.2937\linewidth}p{0.3026\linewidth}@{}}\toprule
+Before & After & Field\\\midrule\endhead
+001 & 00 & first\\
+01 & 10 & second\\
+1 & 01 and 11 & copied\\
+outside & unchanged & context\\
+\bottomrule\end{longtable}\endgroup
+Colours can occur more than once after transport. Restricting to any subset commutes with the table. For each subset maintain the lower term obtained by contracting exactly its residuals in the current upper term. A selected head makes the lower term wait. Otherwise the lower term takes the corresponding head step, because developing fields preserves clarity. At the first upper boundary every lower term is nonclear too. A terminal persists, a closed gate remains closed or opens, and an open pair is protected. Thus this comparison finds the first boundary for every subset simultaneously.
+
+\textbf{Why the first stop agrees.}
+Write \(U_0,\ldots,U_l\) for the upper path through its first boundary. Fix a subset of the initial colours. Let \(L_i\) be \(U_i\) with all current residuals of this subset contracted simultaneously. These positions are disjoint by the transport table. If the upper head belongs to this subset, all its companions are exterior, so \(L_i=L_{i+1}\). Otherwise \(L_i\) is clear by field stability and takes one head step to \(L_{i+1}\). In particular a contraction inside the third operand must be made in \emph{both} copies on the upper successor. Delete just the waiting edges, retaining their common vertex. Every vertex before the last now has a clear outgoing head step. The last is nonclear by persistence at \(U_l\). This handles a final block of waits and even a path consisting entirely of waits. It proves first arrival without assuming equal path lengths.
+
+\textbf{Lemma (provenance of the two arms).}
+In the open case of the simultaneous comparison, fix the particular open pair inspected at the first upper boundary. Its two arms have disjoint preimages inside a \emph{single} old occurrence of that pair. The initial colours contributing residuals inside the arms belong to disjoint sets.
+
+\emph{Proof.} Track a position, not an expression up to equality. By C.2 an already open pair at this first boundary passes backwards intact through each clear head step. It lies wholly in one transported operand or in the unchanged exterior. At the step \(Sfgz\to fz(gz)\), if the pair lies inside either copy of \(z\), choose that copy once for the whole pair. Both relative arm paths are then unchanged when the copy prefix is replaced by the old prefix of \(z\). The same prefix substitution works in \(f,g\) and on the exterior, where it is injective on the chosen occurrence. No join newly formed at this step can supply the pair by the first-boundary test of C.2. For clarity, number a left edge 0 and a right edge 1 from the contracted root. For a position inside an operand the backward substitution is
+\[
+ 00s\mapsto001s,\qquad 10s\mapsto01s,\qquad
+ 01s\mapsto1s,\qquad 11s\mapsto1s .
+\]
+The last two images coincide. Thus the map on all positions would not suffice. Instead, first locate the root of the inspected pair. The exclusions in C.2 rule out the three new joints (paths empty, 0 and 1) and the joints reattaching the suffix. The root therefore selects a single row of this substitution or lies in an untouched argument. On its entire subtree the map has the form \(ps\mapsto p's\) with fixed prefixes. In particular it preserves incomparability of the arm paths. Iterating backwards gives one old pair with the two incomparable paths intact.
+
+A colour is assigned initially to one redex occurrence. Along the upper comparison a residual inside an arm therefore traces back inside the corresponding old arm. A selected head consumed on the way has no residual there. At an open cut the protected joins cannot themselves contract across the productive factors. Disjoint developments inside a factor remain there. Thus restriction to each arm commutes with the subset comparison above. Other copies of the \emph{whole} pair may carry the same colours elsewhere. They are irrelevant to this occurrence. The assertion would fail for two freely chosen copies of \(z\), and is not used for a newly opened gate. \(\square\)
+
+\[
+ \underbrace{S f g [Q]}_{\text{one occurrence in the third field}}
+ \longrightarrow
+ f[Q]_1\,(g[Q]_2),\qquad
+ [Q]_i=\bigl[\,\underbrace{a}_{\text{left}}\,
+ \underbrace{b}_{\text{right}}\,\bigr]_i .
+\]
+Here brackets identify a tracked subterm (shown as the whole field for simplicity). For either fixed \(i\) both paths are pulled back through the same copy. Comparing left in copy 1 with right in copy 2 would not justify the argument.
+
+\textbf{Provenance and atomicity.} Write \(D_B=\operatorname{dom}W(x[B])\setminus\operatorname{dom}W(x)\). The two assertions needed are
+\[
+ \forall u\in D_B\ \exists p\in B:\ u\in D_{\{p\}},
+ \qquad |D_{\{p\}}|\le 1\quad(p\in B).
+\]
+The first rules out an event that requires two disjoint steps together. The second rules out two events caused by one step, even when its colour acquires several residuals. These are logically distinct claims.
+\par
+Prove both assertions simultaneously for every selected subset \(B\) by induction on the initial leaf count at the site. At a terminal or a gate still closed below, an alteration of the direct reading requires the original head itself. Otherwise only spine fields have developed, preserving the direct reading. If the head is selected, all disjoint steps are exterior to it, so any change is already visible for the head alone. With no open pair only the site's own label can be new.
+
+If a closed gate opens below, its root has a selected residual colour. That colour alone opens it. No simultaneously selected residual lies under that occurrence, and C.2 shows that the newly supplied calls have no visible children even after promotion. Only the site's own address can change.
+
+In the open case trace the intact pair back as in C.2. Restrict the initial colours inside its two strict arms and invoke induction separately. An address inside one arm has the corresponding first bit prefixed to its witness address. The own message at this open boundary is fixed. Even if the pair has been copied, both arms of the occurrence being inspected come from disjoint subpositions of one intact preimage. Thus one initial colour, assigned to a single physical occurrence, cannot make contributions in both arms. This proves both induction assertions. Soundness identifies values at equal addresses with the unique target value. In particular
+\[
+ W(x[B])\subseteq W(x)\cup\bigcup_{p\in B} W(x[\{p\}]).
+\]
+
+\textbf{Preservation.}
+For each \(p\in B\), disjointness gives paths from \(x\) and from \(x[\{p\}]\) to \(x[B]\). Apply C.3 separately to each path. This gives the reverse inclusion, including the empty family by reflexivity. The equality excludes a publication requiring two simultaneous steps. Its singleton instance alone places no bound on the number of addresses published by one step. That bound came from the second induction assertion.
+
+\subsection*{C.5. Geometry}\addcontentsline{toc}{subsection}{C.5. Geometry}
+\textbf{A cube already present in a disjoint family.}
+Fix \(x,B\) as in Theorem~\ref{branch}. For each \(u\in D_B\) choose by \eqref{union} a physical occurrence \(p_u\in B\) that alone publishes \(u\). By atomicity these choices are distinct. Every strict ancestor of \(u\) is already in \(W(x)\) by prefix closure after that single step. Thus the new addresses are incomparable.
+
+For \(I\subseteq D_B\) contract just the chosen occurrences indexed by \(I\), in any order by disjointness. By \eqref{union}, \(W\) gains exactly \(I\) with the correct labels. Hence all \(2^{|D_B|}\) trees are distinct.
+
+The top has the same \(W\) as \(x[B]\), though the trees may differ. For \(I\subseteq J\) the remaining \(|J\setminus I|\) steps attain the directed distance, since atomicity bounds every step even outside the cube. Otherwise persistence forbids a path. This includes dimension zero. The argument concerns \(W\) alone. It also explains the information loss in \S{}11. With three independent gains two reporting steps have the same increment parity. Exchanging them preserves the trace and the final term but changes the intermediate view. The obstruction already occurs inside one physical cube.
+
+\textbf{Prescribed events.}
+For Corollary~\ref{cube} the desired occurrences need not yet be available. Prepare the enabled addresses as in C.3. After their common ancestors open, their incomparable arms are separate factors. At the prepared representative both views agree. Each final step reports just its own address in both views, independently of the other factors. Thus the subset and distance arguments apply here directly, without invoking the union law.
+
+For the ordered section start afresh at the given reduct, materialize the present finite part and choose a fixed preparation in each pending arm. Retain the preparation for a missing event. For an included event take its reporting step and recursively prepare the newly available arms, stopping at terminal labels. Use these same local choices for every finite requested shape. Independent factors commute, so enlarging the shape can leave previously prepared factors unchanged except where they are extended. This constructs comparable representatives. Reflection follows by monotonicity. The extra preparations account for the difference between this section and the distances inside one cube.
+
+The dimension is unbounded across finite preparations. For instance use a state with two self-loops for each symbol. All choices remain defined, even if the labels agree. A complete level of the binary history tree provides as many distinct pending addresses as required. This argument does not give a single finite tree infinitely many immediate redexes.
+
+For the eight-direction witness a 68-bit file gives 137 channel bits, 1,403,805 nodes and height 8,427. Start on blank tape. In states zero and one, choice i writes i and moves right to the next state for either symbol. Both choices stop at state two. Thus the eight words of length three name distinct terminal events, all with empty raw output. Use the last step of the final probe separately in the eight prepared factors. The existence of these occurrences is the preparation assertion above. The remaining counts are combinatorial. The cube has 256 vertices and 1,024 edges. Choosing two free coordinates and fixing six gives 1,792 squares. Each direction has three comparable settings for a pair of nested masks, giving 6,561 intervals including the diagonal. A local product of clocks checks the combinatorics without executing eight full physical histories.
+
+\subsection*{C.6. Dependence on the reduction strategy}\addcontentsline{toc}{subsection}{C.6. Dependence on the reduction strategy}
+On a cofinal chain \(x=x_0\to^*x_1\to^*\cdots\), every reduct of
+\(x\) reduces to some \(x_i\). Hence every persistent fact attainable
+from \(x\) eventually holds. For the branch views, apply C.3 to the union of \(W(x)\) with
+the target through any fixed depth. Both views eventually agree with
+the target there. The same reasoning applies to a structural answer
+attainable from \(x\) by \S{}10. Such chains exist. Enumerate the finite reducts and successively join each to the current term by confluence. For completeness, allow a parallel step to reduce fields recursively and optionally contract an original redex at their root. Every parallel successor reduces in one such step to the complete development of the original tree. Induct on the tree, completing both copies of a duplicated field if the root fired, or firing that root with the completed fields if it waited. At an originally nonredex root just combine the two child steps. This diamond gives confluence since parallel steps serialize and include single steps. A silent step after each join and expansion of the paths give an infinite elementary example. Convergence is depth by depth. A cofinal chain can skip a prescribed intermediate part. The index may depend on the chain
+and no assertion about the parity trace follows.
+
+A parallel outermost round contracts once each redex with no redex strictly above it. A uniform bound holds when counting these rounds with
+arbitrary finite reductions before, between and after them. For a fixed dispatch, measure the remaining distance along its finite reference head segment. Factor a detour as in \S{}10. Its head part pays for a prefix of that segment. If the boundary is still pending, the field part leaves the next head redex outermost. The next counted round therefore pays for at least one further reference step. At a closed gate include the single opening step in this budget. In a separated product a round restricts to outermost
+rounds in the active factors. Induct on the finite segment to dispatch,
+then on the requested depth, taking the larger child bound. The initial
+detour allows any reachable starting term. A segment ending at a
+descendant of the outermost result of its start counts equally, by
+substitution of paths with the same endpoints. A complete development of the initial redexes ends at a descendant of the outermost result. At a root \(S f g z\) first contract to \(f z(g z)\), then develop the fields, including both copies of \(z\). If the root fires later, earlier steps in \(z\) transport into both copies and those in \(f,g\) into their respective fields. Finish the remaining residuals by induction within each field. At a nonredex application the two developments are independent. A newly created redex at the join is not among the initial ones.
+
+In particular, let \(s(u)\) count the reference steps up to and including the opening at a requested split, or up to the required terminal observation. For the finite request tree set
+\[
+ N(u)=s(u)+\max_{v\text{ requested child of }u}N(v),\qquad \max\varnothing=0.
+\]
+Use zero for an already sufficient observation, and include loading once at the root. The maximum is essential: after separation the same round serves both factors. This counts a longest serial dependence, even when the number of addresses is exponential.
+
+Let \(N\) be the sufficient outermost count for the fixed seed and depth. Starting at turn zero, \(N\) outermost rounds or complete developments suffice, including finite intervening detours. If each disjoint block of \(b\ge1\) turns contains an entire qualifying segment, \(bN\) turns suffice. Alternating innermost and outermost rounds takes at most \(2N\) turns with innermost first and \(\max(0,2N-1)\) with outermost first. These bounds count completed turns, not individual contractions, and need not be sharp.
+
+\textbf{A conditional local progress criterion.}
+Fix a finite requested depth. Use the reference segments above, including the opening of a closed gate. An obligation is a pair \((u,k)\) of a logical branch address and the index of the next unpaid step of its segment. Start with the root. When a segment finishes, start its required child segments, stopping at terminals or at the requested depth. Charge steps already performed in a detour immediately, using the head prefix in the factorization of \S{}10. Carry this accounting forward without resetting paid indices. After a split project subsequent steps to the two factors. An obligation follows the active factor at \(u\), not a fixed position in the physical tree.
+
+This is a sufficient scheduling hypothesis relative to a fixed reference computation. It is not a characterization of convergence or a claim about ordinary redex fairness. The obligation concerns a step of a specified factor even when that step publishes nothing. Call such a tracked reduction locally fair if every pending pair is eventually paid. Payment means that some finite segment of the actual remaining path in that factor admits a factorization with the required head step first and a finite free path afterwards. A field reduction alone leaves the obligation pending by the same protection argument as above. If a factorization already crosses several steps, count all of them. The mere existence of a different path paying the step does not suffice. The test refers to individual steps of a fixed finite simulation, without testing for the target observation.
+
+\emph{Consequence.} Under this hypothesis the requested depth is reached in finite time. Each segment has finitely many indices, so successive applications of the hypothesis finish it. Induct on the remaining depth, taking the later of the two finite child times at a split. This gives no uniform deadline and assumes no fairness of arbitrary maximal rounds.
+
+In the more general schedule of [4,10], each counted round contracts an inclusion-maximal family of disjoint redexes, again with arbitrary finite intervening reductions. An outermost round is one such choice.
+
+Here is a more explicit invariant for the counterexample. In each round take all redexes with no redex strictly below them. These are disjoint, and every other redex contains one by finiteness. Call a tree busy if it contains a descendant of J, including J itself. Such a descendant is reducible by \S{}8 and head factorization. The round on the descendant leaves another descendant. At each surrounding application the busy child prevents contraction of the parent. Induction up the path proves that a busy tree stays busy.
+
+Call a left operand blocked if its spine has fewer than two arguments or it is busy. In the first case internal steps preserve this arity. In the second the preceding paragraph applies. In either case a round on the application is exactly the application of the rounds on its children. The final controller row contains J, and the saved continuation of each preceding row encloses the remainder. Thus the controller is busy by backwards induction. The three left prefixes of the seed are blocked, the first two by arity and the third by the busy property of the installed controller. The outside column retains its three places. The data in the third place cannot become the flag by rigidity.
+
+For the branch test maintain a stronger invariant. Nowhere in the tree is a marker the left child of an application. Initially the only appearances are the installed labels. Classify subtrees as rigid, free of all marker keys, or protected applications of two classified trees with blocked left side. In the first class nothing moves. In the second the key exclusion of \S{}8 persists, hence even a marker cannot occur. In the third the round splits. Apply induction to the children. The left root cannot become a marker by rigidity of the marker under inverse reduction. Its initial value was not a marker. This proves preservation at the join.
+
+Here is the classification check. Both \(S u\) and \(S u v\) preserve classification by low arity. Consequently so do repeated O and installation I. Ordinary questions and unstamped pens are rigid by expansion of the command lists. The two probe constructors and either stamping operation preserve classification by the same low-arity rule. J has no marker key by size. Thus J applied to the flag is protected by busyness. The saved continuation, the writer field and the successive installations in line use only the two low-arity constructors. Backward induction covers the whole program. The cap, each data cell and the initial installation likewise use only these constructors with rigid commands. The final join uses the busy left prefix established above.
+
+If inspection nevertheless reached an open fork, tracing the intact pair backwards as in C.2 would locate its note in the inspected tree. Thus neither the direct nor the promoted view shows a child on this sequence.
+
+The barrier excludes both first addresses at once. Since a visible nonempty address requires its first address to be visible, it excludes every nonempty address at every positive depth. For each immediate choice \(i\) there is a threshold \(k\) such that at every count \(j\ge k\) all endpoints of \(j\) outermost rounds with detours expose \(i\) in both views. The two schedule classes share an endpoint at that count, yet some maximal-round endpoint lacks \(i\) in both views and hence cannot be an outermost-round endpoint at the same count. Moreover if the first column returns, for every \(k\) some endpoint of \(k\) maximal rounds still lacks the flag. Ordinary iterated outermost rounds do eventually give the specified first-column answer. These quantifiers do not assert that every maximal schedule fails.
+
+\subsection*{C.7. Which questions about a branch are regular?}\addcontentsline{toc}{subsection}{C.7. Which questions about a branch are regular?}
+
+This additional result concerns an existential question about \(W\). Neither deterministic readout uses it. Fix \(n>0\) machine states, with the initial state renamed to zero, and an address automaton with \(m\) states, initial state \(d_0\), transition \(\delta(d,i)\) and Boolean test \(P(q,d,b)\). It asks whether some visible address leads to machine state \(q\) and automaton state \(d\) with \(P(q,d,b)\) true, where \(b\) says whether a terminal answer is present. We construct a bottom-up finite tree test. Its agreement with this interpretation is asserted on reducts of compiled seeds. No tape contents or arbitrary output word are arguments of \(P\).
+
+\textbf{A test case.}
+Does any published address ending in 1 carry a terminal answer? Use two states, start in 0, put \(\delta(d,i)=i\) and take \(P(q,d,b)\) to mean \(d=b=1\). The root alone cannot satisfy the test. At a fork the left and right searches start in states 0 and 1 respectively. Either may succeed farther down. The difficulty is that a fork counted by \(W\) need not yet be explicit in the input tree.
+
+\textbf{Why a finite radius suffices.}
+We want a bottom-up test, yet a head step can enlarge the tree. The way out is to distinguish a piece of the original input (an \emph{old occurrence}) from an application built during the search (a \emph{new joint}). A new joint can pass on an answer already computed for an old occurrence. It cannot initiate a fresh search with a full budget.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & What decreases & What may grow\\\midrule
+Project a reference step (Lemma~\ref{window}) & Remaining reference length & Exterior list\\
+Simulate a head step (Lemma~\ref{profile}) & Local budget & Simulated tree\\
+Restart (Lemmas~\ref{restart}--\ref{cert}) & Height of the old occurrence & Renewed budget\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the local budget enters the finite state. Lemma~\ref{window} transports a local calculation. Lemma~\ref{restart} locates a smaller old occurrence. Lemma~\ref{cert} restores the stopping tests. Lemma~\ref{profile} compiles these certificates into finite states. Descent alone would not suffice: the exterior list can grow without bound. What makes descent useful is that a finite summary can transport the answer across that list.
+
+We give the argument first with radius \(R=25\). A refinement below gives \(R=19\) for the same construction. Neither number is assumed optimal. The point is to restart at a smaller piece of the \emph{original} input to the search. A bound on the total number of head steps, even a linear one, would not by itself give a finite tree automaton.
+
+Write \(a[L]\) for application to a list in order. Take the least class containing all reducts of the compiled two-choice seed and closed under taking either arm of an open first stop. For the argument we also allow further reducts of these arms. This enlargement is justified below by the same individual writer origins. Here and below a first open stop means that the very first nonclear inspection is open. We never search past a closed cut. We use productivity, protection and projection from C.2 and C.3, independently of any finite-state implementation.
+
+\textbf{Two kinds of application.}
+Initially wrap the search input \(r\) as one old occurrence. To take a step read the spine of an old occurrence by exposing its actual arguments as old suboccurrences. For a new joint expose its left column and append its right operand unchanged. If this gives \(f,g,u\) and a tail, build \(fu(gu)\) and reattach the tail, using new joints for \emph{all} these applications. This convention includes the reattached tail. It commutes with forgetting the tags. After the first step every old piece is a proper suboccurrence of \(r\), since this holds of the initial fields and subsequent steps only select, open or copy pieces. Following new left edges to the first old piece gives the anchor \(a\). The right operands encountered, in application order, give the suffix \(L\). Thus the current tree is \(a[L]\). Equality of two subtrees never determines their origin.
+
+\textbf{What decreases?} Imagine that the current tree is \(a[u,v]\). A step inside \(a\) may make the whole tree larger. The useful event is that control can resume inside a proper old piece of \(a\), leaving a possibly longer list outside it. A finite test then needs to simulate only the steps up to that event. The answer for the smaller piece is already available from the bottom-up traversal.
+
+We first ignore stopping tests. A restart of a productive \(r\) means that after between one and \(R\) tagged steps its anchor is productive. We prove that such a restart exists whenever \(r\) occurs as the productive spine prefix of a site with a clear inspection and an open first stop. The suffix of the site can be arbitrary in this assertion, subject to the stated reachability and search conditions. Three quantities play different roles. The remaining reference length decreases during projection, even when the lower term stays put. The radius bounds only the lower steps of a restart. Across restarts we descend in the original subtree, without charging the size of its growing exterior list.
+
+\result{Lemma}{window}{Local projection}For a productive return within the radius, projection gives one of three alternatives below. The induction parameter is the remaining reference length. The number of steps actually taken by the lower tree can be smaller.
+A level \((y,L)\) consists of an active application \(y=y_0y_1\) and its outside list. A development of that level reduces \(y_0,y_1\) and the entries of \(L\) independently, retaining their joints. Consider a segment
+\[
+             x\longrightarrow_H^N y[L],\qquad y\ \hbox{productive}.
+\]
+Suppose \(x\to^*r[D]\) with \(r\) productive. If \(N\le R\), at least one of the following holds.
+\begin{enumerate}
+\item \(y[L]\to^*r[D]\).
+\item \(r[D]\) can reach a development of \((y,L)\).
+\item \(r\) has a restart.
+\end{enumerate}
+Only the third conclusion charges steps to the search. The second need not be obtained by a short path.
+
+To prove this, factor the reduction to \(r[D]\) by \S{}10. If the head part covers the segment we have the first conclusion. Otherwise at offset \(j<N\) the upper spine and lower spine have corresponding fields related by arbitrary reductions. Separate the last \(|D|\) fields on both sides. The remaining upper prefix reduces to \(r\) and is productive. Indeed, if its head run stopped, confluence (C.6) would join that head-normal term to \(r\). Reducts of a head-normal term preserve its arity below three, whereas every reduct of \(r\) has a head step by factorization. In particular a productive prefix cannot have arity below three. The lower prefix therefore has its own redex. Match the first step on these prefixes. This charges one lower step and never uses an exterior argument.
+
+For the remaining steps maintain a relation between the two prefixes. An opaque upper piece may reduce to the old occurrence below it. A joint above a new joint must have its children separately related. The exterior lists remain related field by field. This holds just after the first match, by the three new joints and the reattachment convention. The lower prefix stays productive, so the upper prefix is productive as well. To expose the upper column, descend left through corresponding joints. At an opaque piece factor its path to the old occurrence. A nonempty head part pays the next upper step inside that piece, retaining the same lower occurrence. With zero head part the two columns are related fieldwise, including the fields passed on the descent. In that case perform one step on both sides. Copy the third field relation separately at each occurrence and reattach the remaining fields. This proves the alternative by induction on the descent and preserves the relation by induction on the remaining upper length. In particular two developments of copies need not agree. The number of lower steps is positive and at most \(N-j\).
+
+At the end compare the split before \(L\) with the split before the exterior list. Peel matching outer fields while both lists remain. If the active root of \(y\) lies among the retained exterior joints, it is intact and both children have developed separately. Otherwise continue down the related prefixes through new joints until reaching the active root or an opaque piece. A related joint at the active root gives the second conclusion. An opaque piece encountered at or above that root has upper tree \(y[L']\) for an initial part \(L'\) of \(L\). This tree is productive, hence so is its lower reduct. The latter is exactly the old anchor, giving the third conclusion. These cases exhaust the two possible orders of the splits, including equality and an empty suffix.
+
+\result{Lemma}{restart}{Restart in a proper old subtree}For a productive prefix of a clear site with an open first stop, a restart exists within 25 steps. Its anchor is strictly smaller than the original prefix, even if its outside list has grown. We first compose the alternatives in Lemma~\ref{window}.
+Here is why the window need not grow with the number of failed tests. For consecutive levels require that every development of the first can reach a development of the second. This is precisely the marked-return property of C.2. Mark the active application, with the two fields opaque. When a marked redex contracts, mark its three new applications. An opaque reduction may pay an upper step alone. At a retained marked return the two children are still independently related. Outer fields are carried separately. Consequently the second conclusion of a window passes through every later call by this property. In the first conclusion apply the next window to the \emph{same} \(r[D]\). In the third keep the restart already found. Productivity of all intervening active calls follows backwards, since a productive return with an appended list is productive, and the intervening head steps are taken within the active call before its old list. More explicitly, the unextended call itself reaches the productive return with its newly detached arguments. This proves composition by induction on the list of calls without adding their radii.
+
+For clarity, these are the cuts of the dispatch used in this induction.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & Intervals before composition\\
+\midrule
+Initial envelope & \(1+2+3+7=13\) as a single interval\\
+Installation, request, cell & \(6;\ 3,25,22;\ 3\)\\
+List projections & individual entries of the table in \S{}2\\
+Line, cap, exits, bridge & \(10,14,11,13,13,8,7\)\\
+Probe fold and unwind & \(1\) or \(2\) per wrapper, then the ordinary calls\\
+Stamp & one step, retaining the left call\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the table check, mark the root application of each displayed input identity. At a step retain marks on copied applications, assign the redex-root mark to each of the three new joints and keep the old marks on enclosing joints. Strip exactly the detached suffix in the stated identity. The returned application has the mark. Equivalently, on a spine store one bit per application in argument order, initially only the last bit set. Pop the first three fields and bits. Attach the third bit to all three new joints, then restore the other fields with their original bits. This is a finite substitution check on the displayed terms, with every variable opaque. A stamp keeps the marked left joint and appends the note. For a probe, \(SkT\) takes one step to pass a request to \(k\), and \(D_2(k)F\) takes two to pass it wrapped by \(F\). Each \(F\) unwraps in two steps upon application. The remaining requests are the ordinary projection and return identities. The lengths 66 and 70 count whole probes. They are never used as elementary bounds.
+
+This list is closed under the simulation. A push installs a cell. A read enters one of the three requests, follows the representing list by its projection identity, then meets a cell or the stated bottom exit. A row enters by its line and leaves by one of the two returns, with the bridge projections for the saved argument. The writer induction of \S{}4 and the load and scan induction of \S{}6 use only concatenation of these operations and stamps. Repetition adds levels but no new operation. Stop before contracting the closed fork. Treat the initial envelope only as the first window, so no transport \emph{from} a development of that envelope is required. Put \(b=t(O(p_*))\), \(c=t([h;u])\) and \(m={\rm marker}(0)\) in \S{}5. After three steps the spine is \(A(bc)(c(bc))(mc)\). The last two fields persist outside the calls. At step 13 they are the last two of six trailing fields, as the next two calls detach four more fields. Neither persistent field is a flag or a positive 8, and the protected shape tests of C.2 and \S{}10 preserve these exclusions. To see explicitly that padding cannot interfere, factor any reduct of a productive padded prefix into a reduct of that prefix and independent reducts of the pad. A shorter prefix ends inside the unpadded part and the pad just extends its exterior list. A longer one includes part of the pad. In the latter case perform the restart on the entire unpadded part. The first step reattaches the extra fields with new joints, and each later step preserves them by productivity. The anchor is therefore the very same proper occurrence.
+
+\textbf{Why only a restart can help.}
+Starting at a machine dispatch or a supplied arm, the finite simulation either reaches a terminal or reaches the next closed fork. For a terminal route there is no reachable open pair. Indeed projection along the clear segment forces every nonclear descendant to descend from the terminal, which retains its flag without a fork. At the closed fork the active application is \((S w_0 w_1)u\), with the positive note outside it. Every level development still has this closed cut by rigidity and protection. Every arbitrary reduct of the fork has a cut, either still closed or permanently open by separation. In particular a clear site cannot be in the first case of the composed window. Nor can it reach a closed cut if its first stop is open. Projection of its clear search across that path, as in C.3, would give an open first stop at the closed cut. This excludes the second case. For a seed the loading route precedes this same argument. For an exposed arm, C.2 traces its origin to the supplied writer of the corresponding choice, with arbitrary internal developments. Apply the argument to that writer's finite route to the next fork or terminal, not to the subsequent source computation. To justify the origin assertion, project the path to the observed open pair across the finite route. Before the gate, fieldwise development of a clear column leaves it clear. Thus a nonclear reduct factors through the gate or terminal. The terminal case is excluded. In the gate case the two rigid writers receive a reduct of the original argument when the gate contracts. Each supplied call is therefore a reduct of the corresponding original call. Later reductions project independently by productivity, giving the same origin even when the two copies have changed differently. Induction on the number of enclosing arms therefore covers all sites and their reducts. We have proved the restart assertion with \(R=25\).
+
+\textbf{Proposition (optional radius refinement).} Under the hypotheses of Lemma~\ref{restart}, \(R=19\) also suffices. For regularity alone continue at Lemma~\ref{cert} with \(R=25\).\par\emph{Proof.}
+The following sharper bound is used in the formal version only. At an offset where the columns agree fieldwise, mark \emph{every} application of the upper spine and none inside its arguments. This is a new comparison mark, distinct from the old occurrences in the search. If the returned active root retains it, the lower tree can reach a development of the return level by the same transport argument. Indeed the marked applications form a connected skeleton above opaque regions. A step strictly within a region can be paid there or matched within its lower descendant. A step at a marked application is matched, as the two underapplied prefixes cannot have lost their roots. In the latter case its three new applications inherit the mark. Thus survival of the root gives the second conclusion, with no bound needed on the cost of reaching that development.
+
+\textbf{One address suffices.}
+We need only the ancestry of the returned application. Write 0 for left and 1 for right. At offset \(i\) let \(h_i\) count the arguments beyond the first three. The redex has address \(0^{h_i}\). Start at the return address \(0^{\rm Strip}\) and trace it backwards. Outside the redex keep the address. Inside it, remove the prefix \(0^{h_i}\), apply the following rule to the remainder, and restore the prefix:
+\[
+ \epsilon,0,1\mapsto\epsilon,\qquad
+ 00v\mapsto001v,\quad01v,11v\mapsto1v,\quad10v\mapsto01v .
+\]
+Indeed the three new joints inherit the redex mark, while the four subtrees of \((f u)(g u)\) come from \(f,u,g,u\) in \(((S f)g)u\). This traces a single occurrence even when the two copies are equal. By backward induction the bit at offset \(i\) is one exactly when the recovered address contains only zeros, including the empty address. Here are all the \(h_i\), one digit per step in forward order:
+\[
+ B:\ \mathtt{0012211222155545666567776}\qquad G:\ \mathtt{0012211232565567677898}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Input & \(N\) & Strip & Return & Offsets with bit one\\
+\midrule
+\(Bx\)&25&10&\(x\,d(x)\)&\(0,1,2,3,4,11\)\\
+\(Gx\)&22&11&\(x\,e(x)\)&\(0,1,2,3,4,10\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+No step inspects \(x\). Hence substitution preserves the test. An exterior list merely adds the same number of trailing fields to strip. This accounts for all field developments because the address test tracks survival of a joint, not equality with a particular lower substitution.
+
+\textbf{The one missing offset.}
+At a marked offset use transport. At any other offset \(j\) the unrefined projection costs at most \(N-j\). Thus the only case exceeding 19 is \(B\) at \(j=5\), by exactly one step. The backward addresses at offsets 5 and 11 are respectively \(001\) and \(00000\). The first enters an argument, the second is back on the spine.
+
+Project from 5 to 11, matching the first step. The lower cost so far is between one and six. Before paying anything more, expose the column at 11. If the columns agree fieldwise, the surviving mark at 11 gives a development by transport, preceded by the path already taken. Otherwise the left descent in Lemma~\ref{window} finds an opaque piece with positive head part. Advance that part once, keeping the lower tree and its tags fixed. The upper date is now 12. The final comparison of splits gives a development or a restart at cost at most
+\[
+ (11-5)+0+(25-12)=19 .
+\]
+Thus a single step paid only on the upper side suffices. No minimality is claimed. \(\square\)
+
+\result{Lemma}{cert}{Certificate for the first stop}On the sites specified above, the recursive certificate below exists exactly when the first nonclear inspection is open. The recursion descends through old occurrences. A single descent uses at most the radius from Lemma~\ref{restart}.
+The window ignored stopping tests. We now restore them. Call a list silent here if none of its members is a positive 8. A list is allowed at \(a\) if it is silent and either \(a\) is already open or the list contains no bare flag. For a silent list the scan of \(a[L]\) has the same cut as \(a\), with the notes of \(L\) prepended in outside-in order. For spine arity at least two the signal test on \(a[L]\) is the disjunction of the old signal and membership of the flag in \(L\). Both identities follow by appending one field at a time.
+
+An open first stop of \(a\) extends to the identical stop with an allowed suffix attached. Induct on the steps to the stop. Each clear step has arity at least three, so the two identities preserve clarity and the head rule retains the suffix. At an immediate open stop the cut takes precedence over a signal. Conversely, if \(a\) is productive, \(L\) silent and \(a[L]\) has an open first stop, the list is allowed and the stop descends to \(a\). Indeed in the zero-step case the same cut is already open. Otherwise the first clear inspection excludes a flag in the suffix, and productivity keeps each step within \(a\). Induction on the remaining search proves the assertion. This converse does not apply to a blocked anchor.
+
+For example, let a clear productive old anchor \(a\) first reach an open pair after a positive number of steps. A new joint \(aS\) has the silent suffix \([S]\), with no flag or fork stamp. It carries the same offer of an open pair, since every step up to the cut stays inside \(a\). With the bare flag instead of \(S\), the list is still silent but the signal stops this search at once. These examples test the suffix rule, without claiming both contexts occur on a compiled run. In a restart, \(a\) came from a strict old field of the input \(r\). We recurse on that occurrence of \(a\), not on the new joint. Without productivity an exterior argument might supply a missing third field and enable a step that \(a\) alone could never take.
+
+\textbf{A restart worked out.}
+The following local example illustrates the tagged calculation without assuming that this particular term occurs in a compiled run. Take the productive \(J\) of \S{}8 and any positive fork note \(N\) of tag 8. Put
+\[
+ a=(J\,J)N,\qquad h=S\,a\,S\,S,\qquad r=S\,h\,S\,S,
+ \qquad D=[S,SS].
+\]
+In \(a\) the cut exposes the two occurrences of \(J\). It is open since the left one has arity at least three. In \(h\) and \(r\) the note is inside the first argument, invisible to the spine scan. Both inspections are clear. The two steps can be read one row at a time.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Head contraction & Old anchor & Outside list in application order\\\midrule
+\(S\,h\,S\,S\to (h\,S)(S\,S)\) & \(h\) in \(r\) & \(D\)\\
+\((S\,a\,S\,S)[D]\to ((a\,S)(S\,S))[D]\) & \(a\) in \(h\) & \([S,SS,S,SS]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row, omit the inherited \(D\). The projected step is precisely \(h\to a[D]\). The first copy of the third argument becomes the first field of \(D\), and the other copy occurs inside the new joint \(SS\). Neither field is a flag or a stamp. Thus \(h[D]\) is still clear, and the final scan passes all four fields before meeting \(N\). Reading the calculation backwards, the immediate open offer at \(a\) passes first to \(h\) and then to \(r\), with the same pair and no added message. Each restart costs one local step. The two recursive calls go to strict input occurrences even though the exterior list doubles in length here.
+
+Here is the guard needed to obtain silence, even for an early stop. While starting from a protected occurrence and stepping from clear trees, after each positive step ending clear or open, \emph{every new joint} has a right operand which is not a positive 8. For the induction, the fields of the first column are old. At subsequent columns every retained new joint satisfies the induction hypothesis. For the new joints \(fu,gu\) the argument \(u\) was on the old clear spine. The reattached fields were there too. The remaining right operand is \(gu\). If positive 8, ownership forces \(f=S w_0 w_1\) by C.2. The cut before \(gu\) would then be closed and no exterior field could mask it, contradicting the assumed endpoint. This proves the guard, including copies nested in arguments. An argument from inside an old piece becomes exposed only when its column is requested. At that step the clear inspection tests the whole column, including those newly exposed fields. We used only ownership in the actual reduct, never identity of its copy histories. In particular the outside list of the current anchor is silent.
+
+We can now certify a successful search from a site by the following recursion.
+\begin{enumerate}
+\item An immediate open pair needs no step.
+\item Take \(1\le k\le R\) steps from clear trees to an old proper anchor with an allowed outside list. Certify the open search at the anchor and reattach that list.
+\end{enumerate}
+For completeness induct on the size of the current productive prefix \(r\), carrying a surrounding list \(D\) allowed at \(r\) such that \(r[D]\) is a site. Initially \(D\) is empty. Assume the search from \(r\) succeeds. If it starts clear, the extension lemma gives a clear start and open first stop for \(r[D]\), hence a restart for \(r\). Follow the unique head path only to the earlier of the restart and the first stop. If the stop comes first or ties, silence exposes the same open cut in the old anchor, so its certificate is immediate. Otherwise the restart gives a productive anchor. By the converse the search descends with its suffix \(L\) allowed. The new surrounding list \(L D\) is allowed too, since \(D\) contained no flag at the clear start. The new full tree is a reduct of the previous site. Protection passes to its prefix. Its anchor is strictly smaller than \(r\), regardless of growth of the outside list. This supplies the induction step. A closed or terminal stop earlier would contradict the assumed successful search by determinism.
+
+Soundness follows in reverse by extension and concatenation and does not require the site hypothesis. Counting edges, every recursive descent lowers height by at least one, so a successful search costs at most \(R\,{\rm ht}(r)\). This says nothing about deciding divergence. The following construction uses the bounded length of each individual segment, not a counter ranging up to this height-dependent bound.
+
+\result{Lemma}{profile}{Finite profiles and congruence}For fixed machine size, address automaton and predicate, a finite bottom-up test decides the stated query on accessible terms. We compile Lemma~\ref{cert} in two stages. The first records how a new application transports an existing offer. The second prepares an old node to serve as a future anchor.
+Put \(w=\max(1,\text{binary length of }n-1)\). A direct summary stores a top truncation sufficient for the fixed marker tests, spine arity capped at four, the signal and cut bits, up to \(w+3\) move stamps, an optional open-pair table, and a table for the two immediate children. A table has Boolean entries indexed by \((p,q,d)\) with \(p,q<n,\ d<m\). Here \(p\) fixes the normalization for decoding and \(q\) is the incoming control. Combine child answers \(A,B\) by
+\[
+  (A\oplus B)(p,q,d)=A(p,q,\delta(d,0))\lor B(p,q,\delta(d,1)).
+\]
+A leaf has arity zero, no cut, signal or message, and empty tables. At an application update the truncation by joining and clipping. The new arity is the left arity plus one, capped at four. Add a signal for a flag on the right with left arity at least two. A positive 8 on the right resets the message, sets the cut and takes the left child's immediate-children table precisely when the left arity is at least four. Otherwise this cut is closed. Without a new cut keep the left cut and its optional table, prepend the right move stamp if present and truncate. The immediate-children table is always the combination of the two child answers. These are precisely the outside-in scan rules of C.1. Clipping is exact for these tests by taking a depth exceeding the depths of the fixed keys and the response patterns, since no deeper subtree is compared.
+
+Use the same clipping for malformed inputs. A valid move has one initial stamp, at most \(w\) destination stamps and a terminator. Retaining one further stamp detects an overlong message. Thus truncating cannot turn an invalid message into a valid one.\par
+An entry consists of the observable gate data (truncation, arity, signal, cut and openness), a bit recording whether the old anchor was already open, and an optional offer \((u,K)\) of a bounded message and table. At a new joint use the operation \(f\) defined as follows. Update the gate as above, inherit the left anchor bit, and transmit the left offer only when the new right argument passes the allowed-list test. Prepend its stamp to the offered word and truncate as above. Induction along a list shows that precisely an allowed list can carry an existing offer, with the correct exterior message.
+
+\textbf{A finite profile, not a counter up to the tree height.}
+Let \(E\) be the finite entry space. Put
+\[
+ L_0=E,\qquad L_{i+1}=L_i\times
+ (1+L_i+L_i^2+L_i).
+\]
+The four alternatives in the second coordinate are empty, one argument, two arguments or a completed result. Set \(J_0=f\). To join two profiles \((a,s),(b,t)\) at level \(i+1\), return \((J_i(a,b),{\rm put}_i(s,b))\). In the empty and one-argument phases append the argument. In the two-argument phase with stored \(u,v\) and new \(b\), store as completed
+\[
+ J_i\big(J_i(u,b),J_i(v,b)\big).
+\]
+In the completed phase with value \(v\), replace it by \(J_i(v,b)\). Thus a completed phase is exactly the profile one level lower after one head step, including every argument beyond the first three. This follows by induction on the spine, with the third argument case being the S rule itself.
+
+At a leaf start with empty phases at every level. At an application use \(J_R\) on the child profiles. Now prepare the old root at either kind of node. At a cut or signal take only the immediate open offer, if any. At a clear root inspect the completed phase. If absent, fail. Otherwise read its level-zero entry, take its offer if present, stop unsuccessfully if nonclear without an offer, and continue one level lower if clear. With no level left one cannot take a further step. An offer reached on the last permitted step is still read. Replace only the bottom entry of the profile with the current gate, actual openness bit and selected offer. The higher phases are unchanged. In particular no search asks for the new root's own answer.
+
+For example, the provisional spine \(Suvw\) stores \(u,v\) before \(w\) arrives. The next join stores the lower-level representation of \((uw)(vw)\). Appending \(z\) then yields the representation of \(((uw)(vw))z\) at that same lower level. The distinction between the two operations is essential. The provisional join represents an application just constructed in a simulated step. It may transport an old offer but cannot declare itself an old anchor. Preparing a node of the input tree makes it available as an anchor to its parent. At the third argument each nested join uses level \(i\), strictly below \(i+1\). This decreases the simulation budget even if the represented spine grows. Preparation, by contrast, proceeds from children to parent in the finite input tree.
+
+\textbf{Correctness.}
+Induct on the height of the old tree with two assertions. On every tree a prepared offer witnesses a first open stop and records its exterior message and the stored tables of the two actual arms. Conversely, for completeness assume the site hypotheses of Lemma~\ref{cert}, carrying the allowed surrounding list of its restart argument. The semantic interpretation of the tables is proved separately below.
+
+For soundness an immediate offer is exact by inspection. Otherwise the phase identity gives a positive path of at most \(R\) steps through clear predecessors. A simulated joint only transmits an offer from a proper old anchor along an allowed list. Apply the unrestricted assertion there and extend along that list. Thus even an offer found before the guaranteed restart is sound. A closed or terminal stop without an offer blocks further search.
+
+For completeness take the certificate of Lemma~\ref{cert}. An open root is handled immediately. At a restart the smaller anchor satisfies the conditional hypotheses with the extended surrounding list, so induction supplies its offer. Unless the search has already succeeded it reaches that offer, even on step \(R\), since it reads the entry before testing for another step. Uniqueness of the first stop gives the same reading in either case.
+
+Finally use the offered message and table if present, otherwise the direct message and the direct open table (false when absent). With an empty message a side answer is true exactly for an uncut signal satisfying \(P(q,d,1)\). With a nonempty message reject failed decoding. For a decoded destination \(z\) use \(P(z,d,0)\lor K(p,z,d)\). This computes the answer table passed to the parent. At the root test \(P(0,d_0,0)\lor K(0,0,d_0)\), using the selected child table. For this last induction the child tables are those of the actual old subtrees. Indeed, the early-stop argument places the open cut in the old anchor, and the allowed list changes only its exterior message. Thus neither child of the reported pair is synthesized by guessing a future tree. Induction on materialization proves the interpretation. At a still site the direct test suffices. At a split the two side answers are correct by induction, and \(\oplus\) takes exactly one address transition. The complete state consists of the direct summary, the prepared entry and the level-\(R\) profile. All operations are total on the states generated from leaves. Equality of these states is a finite congruence since the join and preparation use only the two child states. Induction on one-hole contexts gives identical root decisions for equal states. The semantic interpretation only uses accessible sites. A total automaton can use just the closure of the leaf state under this binary operation. That closure is a subset of a finite product for fixed parameters. No size estimate useful for implementation is implied. This proves regular recognition of the stated queries. It supplies neither an unbounded tape inside a state nor a finite bound on the waiting time for future publications.
+
+\textbf{A bounded part of the view without head search.} Fix a depth \(h\) as well as the machine size. For each binary address of length at most \(h\), a finite automaton accepts just that address. Combine it with each test for an individual control state and terminal bit. The finite product of the preceding tree tests therefore recovers presence, state and terminal status at all these addresses in a single bottom-up pass. This uses uniqueness of the label at an address. The product depends on \(h\) and returns neither tapes nor terminal words. It need not be small.

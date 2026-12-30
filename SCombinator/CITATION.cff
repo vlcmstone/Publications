@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the article. For reproductions, include s-combinator-v1.0.0 or the full commit and the SHA-256 digest of the verification archive."
+type: software
+version: "1.0.0"
+title: "Universal Computation by Head Reduction of the S Combinator Alone"
+authors:
+  - family-names: Goguely
+    given-names: Tommy
+url: "https://github.com/vlcmstone/Publications/tree/main/SCombinator"
+preferred-citation:
+  type: unpublished
+  title: "Universal Computation by Head Reduction of the S Combinator Alone"
+  authors:
+    - family-names: Goguely
+      given-names: Tommy
+  year: 2026
+  url: "https://github.com/vlcmstone/Publications/blob/s-combinator-v1.0.0/SCombinator/Manuscript.pdf"

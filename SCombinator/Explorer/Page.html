@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @SCRIPT@; style-src @STYLE@; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>S Combinator Explorer · Computing with S alone</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132a38;--muted:#415663;--c:#00654e;--pale:#e2f1e9;--line:#c5d5d3;--orange:#984108;--navy:#143747;--paper:#fbfbf6}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(94%,940px);margin:auto;padding:35px 20px 50px}
+header{border-top:4px solid var(--ink);padding-top:15px}
+.row,.line,.controls,nav,.law,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.line{justify-content:space-between}
+small,.eyebrow{font:bold 12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:var(--c)}
+h1,h2,.eq,.law,.value,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.13;letter-spacing:-.03em}
+h1{font-size:clamp(39px,7vw,68px);margin:26px 0 11px}h2{font-size:clamp(29px,4.6vw,41px);margin:6px 0 15px}
+h3{font-size:25px;margin:22px 0 10px}
+p{margin:10px 0 16px;max-width:76ch}
+header p{font-size:clamp(17px,2.4vw,21px);line-height:1.45;max-width:68ch}
+a,summary{color:var(--c);text-underline-offset:3px}a:hover,summary:hover{color:var(--orange)}
+nav{gap:9px 22px;margin-top:18px;font-size:15px;font-weight:600}
+section,footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.eq{font-size:clamp(25px,6.6vw,40px);background:var(--navy);color:white;padding:21px 6px;text-align:center;border-radius:4px;letter-spacing:.015em}
+.eq b{color:#95ecd0;font-weight:normal}
+.law{font-size:clamp(20px,4vw,29px);gap:8px;justify-content:center;letter-spacing:0;padding:16px 3px;border-top:1px solid var(--line)}
+.law b,b,.answer{color:var(--c)}
+em{font:normal 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;color:var(--muted)}
+.mute,footer{font-size:15px;color:var(--muted)}.caution{color:var(--orange)}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label,button,select{font:600 16px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #8eaaa4;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;color:var(--c);cursor:pointer;padding:9px 17px;touch-action:manipulation}
+label:hover,button:hover{background:var(--pale)}
+input:checked+label,.start,.again,.stop,.frame label,button.primary{color:white;background:var(--c);border-color:var(--c)}
+input:focus-visible+label,button:focus-visible,label:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.case,.only,.stop,.again,.pL,.pR,.pLR,.finished{display:none}
+#x0:checked~.x0,#x1:checked~.x1,#x2:checked~.x2{display:block}
+#t110:checked~* .i110,#t111:checked~* .i111,#t100:checked~* .i100{display:inline}
+#t100:checked~.win{display:none}
+.case,.deck,.diagram,.lab,.band{border:1px solid var(--line);border-radius:6px;margin:14px 0;background:white;overflow:hidden}
+.tree{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-size:15px;color:var(--muted);padding:16px 0 5px}
+.tree span{font-size:30px}.tree svg{width:100%;max-width:290px;display:block;margin:auto}
+.twig,.accent{fill:none;stroke-width:1.6;stroke:var(--ink)}.accent{stroke:var(--c);stroke-width:2.6}
+.copy,.leaf{font:bold 20px Georgia,serif;text-anchor:middle;fill:var(--ink)}.copy{fill:var(--c)}
+details{margin:14px 0 0;padding:10px 0;border-top:1px dashed var(--line)}
+summary{cursor:pointer;font-weight:600;padding:5px 0}
+table{width:100%;font-size:16px;border-spacing:0;font-variant-numeric:tabular-nums;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:11px 6px}th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--muted);font-weight:500}
+.controls{padding:10px 16px;background:var(--pale);gap:8px}
+.controls label:last-child{margin-left:auto}
+.show{display:grid}.frame{grid-area:1/1;visibility:hidden;padding:18px 22px;display:grid;gap:15px;align-items:center;min-width:0;font-variant-numeric:tabular-nums}
+.frame .row:first-child strong{font-size:23px}
+.value{font-size:clamp(22px,4.3vw,34px);font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+.line{padding:14px 20px;background:var(--navy);color:#fff;font-size:clamp(18px,3.8vw,27px);border-radius:4px;line-height:1.22}
+.line strong{font-weight:500}
+.token{display:inline-grid;place-items:center;min-width:42px;padding:5px;border-radius:5px;background:#a5f2d6;color:#0a4036}
+.strip{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.short{grid-template-columns:repeat(8,1fr)}
+.bit{color:var(--ink);text-align:center;padding:5px 0;border-bottom:3px solid transparent;background:#f1f3f4}
+.c1{background:var(--pale)}.hot{background:#ffdfb6;border-color:var(--orange);color:#6b2a01}
+.band,.lab{padding:16px 19px}.band{border-left:4px solid var(--c)}.band p{margin:0}
+code,samp,.pair{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+.pair{margin:3px 0;white-space:pre}.pair code{letter-spacing:.14em}.pair mark{color:#622401;background:#ffd6ab}
+samp{display:block;overflow-wrap:anywhere;letter-spacing:.04em;color:var(--ink);padding:12px;background:var(--pale);margin:8px 0}
+.diagram{display:grid;grid-template-columns:1fr 1fr;max-width:580px;text-align:center;gap:1px;background:var(--line)}
+.diagram div{padding:10px 4px;background:white;font-size:16px}
+.diagram .full{grid-column:span 2}
+#l:not(:checked)~#r:not(:checked)~.diagram .v0,#l:checked~#r:not(:checked)~.diagram .vl,#l:not(:checked)~#r:checked~.diagram .vr,#l:checked~#r:checked~.diagram .v2{background:var(--navy);color:white}
+#l:checked~.p,#r:checked~.p{display:none}
+#l:checked~#r:not(:checked)~.pL,#l:not(:checked)~#r:checked~.pR,#l:checked~#r:checked~.pLR,#l:checked~#r:checked~.finished{display:block}
+@keyframes flash{0%{visibility:visible}100%{visibility:hidden}}
+@keyframes stay{0%,100%{visibility:visible}}
+@STYLES@
+@media(min-width:740px){.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.lab{margin-top:20px}.deck{max-width:690px}.frame{gap:13px}.tree{padding:18px 26px 6px}}
+@media(max-width:570px){main{width:100%;padding:20px 15px 40px}body{font-size:16px}.mute,footer{font-size:14px}.controls{padding:9px;gap:6px}
+label,button,select{padding:9px 11px;font-size:15px}.frame{padding:14px 12px;gap:12px}.line{padding:10px 8px;gap:3px}.strip{gap:2px}.bit{font-size:14px}.tree{font-size:13px}.tree span{font-size:20px}
+table{font-size:clamp(11px,3.4vw,15px)}td,th{padding:10px 2px}thead th{font-size:12px}.pair code{letter-spacing:.055em}small{font-size:11px}.row{gap:6px}.frame .row:first-child strong{font-size:19px}.lab{padding:12px}.lab .buttons{gap:6px}nav{gap:5px 15px}.token{min-width:31px}}
+@media(max-width:364px){.frame .line{font-size:16px}.law{font-size:18px}.frame .row:first-child strong{font-size:17px}.frame small{font-size:10px}label,button,select{padding:8px}.pair{font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="row"><small>S Combinator Explorer</small><span class="mute">@MODE@</span></div>
+<h1>Computing with S alone</h1>
+<p>Imagine watching a computation through a single light. It flashes for odd growth and stays dark for even growth. Can you recover the answer? A fixed finite reader can, one bit at a time.</p>
+<nav><a href="#rule">The rule</a><a href="#reader">One bit at a time</a><a href="#runs">Three tapes</a><a href="#square">Two paths</a></nav>
+</header>
+<section id="rule"><small>01 · A single rule</small><h2>One copy becomes two</h2>
+<div class="eq">S f g <b>x</b> → f <b>x</b> (g <b>x</b>)</div>
+<p>Each leaf is S. Each dot joins two branches by application. Here f and g are both S. The whole tree on the left contracts in one step. Choose the green subtree x.</p>
+<input type="radio" name="tree" id="x0"><label for="x0">S</label>
+<input type="radio" name="tree" id="x1" checked><label for="x1">S S</label>
+<input type="radio" name="tree" id="x2"><label for="x2">S (S S)</label>
+@TREES@
+<p>The leading S disappears and an extra copy of x appears. The change in leaf count is <b>ΔL = L(x) − 1</b>. Compare the first and last choices. Both give bit 0, yet the last tree grows.</p>
+</section>
+<section id="reader"><small>02 · Recorded head contractions</small><h2>One bit at a time</h2>
+<p>Now start with a compiled program. A head step contracts the first saturated S on the left spine. The reader receives only the highlighted parity bit. The tree and its size stay hidden from it.</p>
+<p class="mute">Growth → parity → state transition. The strip previews all 16 bits. Follow the orange position, starting in state q1.</p>
+@PREFIX@
+<p class="mute">Step advances by one observation. Play starts the sequence, Pause holds it and Reset goes back to the first frame. The first 16 steps are identical in the measurements below.</p>
+<details><summary>How many leaves are duplicated?</summary>
+<p>The first contraction duplicates 354,800 leaves. It adds 354,799 and sends bit 1. The third adds 679,506 and sends bit 0. No symbol has been emitted yet.</p></details>
+@LIVE@
+</section>
+<section id="runs"><small>03 · Recorded runs</small><h2>Three tapes, one program</h2>
+<p>The same two-state scanner runs on three inputs. Its controller has the same fifty rows as the universal interpreter example. Every seed here has <b>679,547 leaves</b>, 1,359,093 nodes and height 6,357.</p>
+<table><thead><tr><th>Tape</th><th>Emission</th><th>Validation</th><th>Raw</th></tr></thead><tbody>@ROWS@</tbody></table>
+<p class="mute">Counts give the number of completed head contractions. Selecting a tape reads saved evidence. The two completed runs were reproduced in both Node and Wolfram Language.</p>
+<input type="radio" name="tape" id="t110" checked><label for="t110">110</label>
+<input type="radio" name="tape" id="t111"><label for="t111">111</label>
+<input type="radio" name="tape" id="t100"><label for="t100">100</label>
+<div class="band"><p><span class="only i110">At 8,182,782,760 the reader emits a provisional <b>0</b>. It takes another 39,987,531 contractions to validate that word.</span><span class="only i111">At 8,215,916,325 the reader emits a provisional <b>1</b>. It takes another 39,987,938 contractions to validate that word.</span><span class="only i100"><b>No result.</b> The recorded prefix covers 16,777,216 steps without validation. Divergence follows from the source machine. It erases the leading 1, moves left, returns across the erased cell, passes the two zeros and then moves right forever over blank zeros.</span></p></div>
+<div class="win">
+<h3>Jump to validation</h3>
+<p>Step through the last eight parity bits, then inspect the flat contraction and the final recorded check. Changing between 110 and 111 keeps the same relative position.</p>
+@TAIL@
+<p>At time j, the structural observer reads the word directly from the tree. The parity reader commits at that same instant. The unique flat step goes <b>from j to j + 1</b>. Its parity is 0. That bit arrives too late to cause validation.</p>
+<details><summary>Why the same last 64 bits give different raw words</summary>
+<p>These are the last 64 bits through validation on both terminating tapes.</p>
+<samp>@SHARED@</samp>
+<p>The reader already emitted different symbols. Even the 64 bits ending at each emission agree.</p>
+<samp>@EMIT@</samp>
+<p>On the final 0 of that earlier window, state q62 emits 0 and state q93 emits 1. Both return to q1. The log records the emissions. It does not record the starting state of this earlier window, so the display does not replay it from an assumed state.</p>
+</details>
+<details><summary>Where does the replay start?</summary>
+<p>In the validation window we test every uncommitted state against the recorded silence before the last bit and the observed transition into q104. Eight starts remain possible. They all reach q@ENTRY@ after six bits. This fixes 58 transitions, including the eight shown here from q@LAST@. No output letter enters that reconstruction.</p>
+<p>Late leaf counts are unavailable. Only the early steps show exact totals. The long records check persistence at 128 further steps. Persistence for all later reductions is a theorem.</p></details>
+</div>
+<details><summary>Compare three aligned samples</summary>
+<p>All three 64-bit samples ending at step 65,536 agree. In the later sample below, orange marks departures from 110. Tapes 110 and 111 first differ <em>within this sample</em> at 16,777,155. The unrecorded intervals may contain earlier differences.</p>
+@ALIGNED@
+</details>
+<h3>Raw words and literal answers</h3>
+<p>Raw 0 and raw 1 are distinct. Neither contains a complete literal cell. Applying the paper’s complete-cell filter to either gives the empty word ε. An empty answer is different from a run that never validates.</p>
+<details><summary>Two S runs with different literal answers</summary>
+<p>Change only square 2, counting from zero. A one-state machine writes 1 and moves right on 0, and halts on 1. Its stopping position selects the data bit. Each run supplies one complete digit. The extra bit in the second run begins an incomplete cell.</p>
+<table><thead><tr><th>Square 2</th><th>Moves</th><th>Raw bits</th><th>Commit</th><th>Literal</th></tr></thead><tbody>@DIFFERENT@</tbody></table>
+<p class="mute">Recorded C++ head reductions with parity reading and complete-cell decoding, as in §12. These runs use a small program and omit the structural check.</p></details>
+<details><summary>Two programs with different literal answers</summary>
+<p>Here the 828-state binary interpreter runs on empty input. Each program sends one digit and halts. Its terminal tape contains the framed digit. These counts are binary moves. The corresponding long S evolutions have not been replayed here.</p>
+<table><thead><tr><th>Program</th><th>Send</th><th>Halt</th><th>Literal</th></tr></thead><tbody>@EXAMPLES@</tbody></table>
+</details></section>
+<section id="square"><small>04 · Branching computation</small><h2>Which side goes first?</h2>
+<p>Let u = S S S S and v = S S (S S). The two copies of u are independent. Choose one occurrence, then the other. The dark vertex marks the current tree.</p>
+<input type="checkbox" id="l"><label for="l">Left site</label>
+<input type="checkbox" id="r"><label for="r">Right site</label>
+<div class="diagram"><div class="full v0">S u u</div><div class="vl">↙ Left<br>S v u</div><div class="vr">Right ↘<br>S u v</div><div class="full v2">↘ &nbsp; S v v &nbsp; ↙</div></div>
+@SQUARE@
+<p class="finished answer">Both orders reach this exact tree.</p>
+<p class="mute">Clearing a site resets that choice. It does not reverse a contraction. This small example illustrates commutation. The paper proves the higher-dimensional result for prepared independent occurrences and does not claim progress for every possible reduction strategy.</p>
+</section>
+<footer><small>The general result</small><p>Every partial computable function on binary words admits a program whose finite S tree computes it under head reduction. A fixed finite reader recovers the answer using only successive growth parities. The examples illustrate the mechanism. The proof covers arbitrary inputs, including the empty word and trailing zeros.</p>
+<nav><a href="@ROOT@blob/s-combinator-v1.0.0/SCombinator/Manuscript.pdf">Paper</a><a href="@ROOT@tree/main/SCombinator">Project</a><a href="@ROOT@blob/s-combinator-v1.0.0/SCombinator/Guided-Notebook.zip">Notebook</a><a href="@ROOT@blob/s-combinator-v1.0.0/SCombinator/Reproduction.md">Reproduction</a><a href="@ROOT@blob/s-combinator-v1.0.0/SCombinator/FormalCoverage.md">Formal proofs</a></nav></footer>
+</main></body></html>

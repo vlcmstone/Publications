@@ -1,0 +1,217 @@
+{
+  "ArticleCentral": {
+    "checks": {
+      "leanchecker": {
+        "outputSHA256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "streamSHA256": "603736159c132c3fc310855f40499f126573b76c871a57a900dd60b47522b2f1"
+      },
+      "nanoda_bin": {
+        "outputSHA256": "432918bfdc8a181b9fa75e6dcf17c796e33a3b760ce95eb3988983418b98736e",
+        "streamSHA256": "603736159c132c3fc310855f40499f126573b76c871a57a900dd60b47522b2f1"
+      }
+    },
+    "generations": [
+      {
+        "bytes": 83875617,
+        "sha256": "603736159c132c3fc310855f40499f126573b76c871a57a900dd60b47522b2f1"
+      },
+      {
+        "bytes": 83875617,
+        "sha256": "603736159c132c3fc310855f40499f126573b76c871a57a900dd60b47522b2f1"
+      }
+    ],
+    "graph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "byRoot": {
+        "ArticleAfter.complete": 3790,
+        "ArticleCentral.main": 14123,
+        "ArticleShort.effective": 9209
+      },
+      "declarations": 14123,
+      "expressions": 1498776,
+      "labels": {
+        "ArticleAfter.complete": 14121,
+        "ArticleCentral.main": 14122,
+        "ArticleShort.effective": 9817
+      },
+      "transitivelyUsed": 14123
+    },
+    "gzip": {
+      "bytes": 13880639,
+      "sha256": "44a3169b25a7ae76fbbcf82333dd4079cd1eacd83b3e9704419f59dad67b4bd2"
+    },
+    "orders": {
+      "Extensions/Interpreter/Order.tsv": "cc0152b90e847efd9f8f0a11f19e27dbbeb355c8a7d0880376f00b8225ace130",
+      "Lean/Order.tsv": "27e8cb8640ef507d6f4f90285454a70bb62bc99045bd16cb76073a888622a71d"
+    },
+    "roots": [
+      "ArticleCentral.main",
+      "ArticleAfter.complete",
+      "ArticleShort.effective"
+    ],
+    "versions": {
+      "format": "3.1.0",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "nanoda_lib": "0.4.17",
+      "nanoda_revision": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+      "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "tools": {
+        "lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+        "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+        "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+        "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+        "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
+      }
+    }
+  },
+  "ArticleDirect": {
+    "checks": {
+      "leanchecker": {
+        "outputSHA256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "streamSHA256": "a39f34a89415ea8e488eb1cf2d1c80bd0854f26d7337e97e2f742e223d1213e2"
+      },
+      "nanoda_bin": {
+        "outputSHA256": "3ef72ac81ed1afb31fc2107cd44e3f09071494149c593eb30f04e6d0d864b9bb",
+        "streamSHA256": "a39f34a89415ea8e488eb1cf2d1c80bd0854f26d7337e97e2f742e223d1213e2"
+      }
+    },
+    "generations": [
+      {
+        "bytes": 51694793,
+        "sha256": "a39f34a89415ea8e488eb1cf2d1c80bd0854f26d7337e97e2f742e223d1213e2"
+      },
+      {
+        "bytes": 51694793,
+        "sha256": "a39f34a89415ea8e488eb1cf2d1c80bd0854f26d7337e97e2f742e223d1213e2"
+      }
+    ],
+    "graph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "byRoot": {
+        "ArticleDirect.concrete": 9399
+      },
+      "declarations": 9400,
+      "expressions": 934504,
+      "labels": {
+        "ArticleDirect.concrete": 9399
+      },
+      "transitivelyUsed": 9399
+    },
+    "gzip": {
+      "bytes": 8532669,
+      "sha256": "019e6fab5f738d711d2aef1ba38ef1a89a1d73f6279bf7d43823ff90a3eae694"
+    },
+    "orders": {
+      "Extensions/Reader/ArticleOrder.tsv": "5c295c62953a6e675d44b2a3fcc3102981dcc3f51267826dcd4d45c7000a4e78",
+      "Lean/Order.tsv": "27e8cb8640ef507d6f4f90285454a70bb62bc99045bd16cb76073a888622a71d"
+    },
+    "roots": [
+      "ArticleDirect.concrete"
+    ],
+    "versions": {
+      "format": "3.1.0",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "nanoda_lib": "0.4.17",
+      "nanoda_revision": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+      "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "tools": {
+        "lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+        "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+        "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+        "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+        "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
+      }
+    }
+  },
+  "F50Results": {
+    "checks": {
+      "leanchecker": {
+        "outputSHA256": "4e0a3f02dfac57eb35f3df7e48b77a560055fa76508d5da65fc868ebb3d96907",
+        "streamSHA256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d"
+      },
+      "nanoda_bin": {
+        "outputSHA256": "6e3f6909ac46be30e42d2e4e824165e12004166fb7fd71b4e06b38432881f694",
+        "streamSHA256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d"
+      }
+    },
+    "generations": [
+      {
+        "bytes": 123376593,
+        "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d"
+      },
+      {
+        "bytes": 123376593,
+        "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d"
+      }
+    ],
+    "graph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "byRoot": {
+        "Fixed50.AllTables": 9398,
+        "Fixed50.Eight.showcase": 5509,
+        "Fixed50.LiteralBoundary": 6198,
+        "Fixed50.Replay.direct": 5853,
+        "Fixed50.SourceRestriction": 5692,
+        "Fixed50.Universality": 16313,
+        "Fixed50.WindowProof.direct": 16470
+      },
+      "declarations": 16815,
+      "expressions": 2204990,
+      "labels": {
+        "Fixed50.AllTables": 16313,
+        "Fixed50.Eight.showcase": 16814,
+        "Fixed50.LiteralBoundary": 16390,
+        "Fixed50.Replay.direct": 16566,
+        "Fixed50.SourceRestriction": 16534,
+        "Fixed50.Universality": 16312,
+        "Fixed50.WindowProof.direct": 16730
+      },
+      "transitivelyUsed": 16815
+    },
+    "gzip": {
+      "bytes": 20201002,
+      "sha256": "e8b46c0ed26b8f94d5e89fdfd8c0ad5c80bc86610f20440a3bb1adcbef17271c"
+    },
+    "orders": {
+      "Lean/Order.tsv": "27e8cb8640ef507d6f4f90285454a70bb62bc99045bd16cb76073a888622a71d"
+    },
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "versions": {
+      "format": "3.1.0",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "nanoda_lib": "0.4.17",
+      "nanoda_revision": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+      "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "tools": {
+        "lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+        "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+        "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+        "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+        "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
+      }
+    }
+  }
+}

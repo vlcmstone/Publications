@@ -1,0 +1,10 @@
+Notebook[{
+Cell["Universal Computation by Head Reduction of the S Combinator Alone","Title"],
+Cell["Tommy Goguely","Subtitle"],
+Cell["Extract the entire folder first. Evaluate the next two cells in order. No initialization runs on opening. Use a fresh Wolfram 15 session.","Text"],
+Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"WolframLanguage\"",",","\"Panel.wl\""}],"}"}],"]"}],"]"}]],"Input"],
+Cell[BoxData[RowBox[{"panel","[","]"}]],"Input"],
+Cell["The scan examples return raw words. Applying the literal filter to either one-bit word gives the empty word. For a framed example take 26 header bits and one 13-bit cell. The fourth bit of that cell (index 29 from zero) is released only after bit 39 has arrived. Commitment is a separate event.", "Text"],
+Cell["Try the scan machine with 110. Build the seed and take 16 steps. Copy the bits to the parity tab. Repeat with 111 and 100. Their common early prefix does not determine the answer. The records tab reports long runs separately.","Text"],
+Cell["The two-occurrence example demonstrates the local rewrite law. Publication of a computation-tree address requires the additional hypotheses of Appendix C.","Text"]},
+WindowTitle->"Computation with S alone",Saveable->False]

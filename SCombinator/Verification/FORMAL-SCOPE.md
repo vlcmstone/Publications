@@ -1,0 +1,13 @@
+# What the proof streams establish
+
+**The completed result.** ArticleCentral.main fixes the 828-state interpreter and supplies a single primitive recursive translation. ArticleShort.effective establishes both its graph law and its effectiveness. ArticleAfter.complete establishes the initial representation after loading, positive simulation of present instructions and the closing walk on an absent instruction. ArticleDirect.concrete applies these facts to one execution and the completed readers. Its premises are discharged in the central theorem. The converse concerns completed observations. A provisional digit cannot be taken as an answer.
+
+**Earlier proofs.** The seven original roots and the separate conditional theorem retain their original types. The existential machine of Fixed50.Universality alone does not identify this file. The conditional transfer in Extensions/Producer/Transfer.lean illustrates why a word identity alone cannot prove a transition law. Its particular interface is not a premise of the central result. The three proof streams have overlapping dependencies.
+
+**Limits.** Appendix E supplies the general argument for progressive events, including the local window and the exclusion of spurious sends. A proof of completed readings does not establish this timing law. The local collision, restricted minimum, early implications about uncommitted prefixes and fourth-power event bound also require the paper. Finite path checks are useful tests of the transcription. They do not prove an invariant over all tapes.
+
+**Branching and cost.** In C.2–C.4 distinguish exclusion of new application roots at a stop from injectivity within one transported operand. The copies need not have disjoint preimages. The extraction of a cube from an available family in C.5 is a paper consequence for W. For C.6, the progress criterion has explicit schedule hypotheses. Maximality alone is insufficient. In C.7 fix the query and start with radius 25. For the amortized estimate in D, count the peeks charged to one trial, including its initial and terminal fragments, before charging links restored in the next trial. The asymptotic upper estimate is independent of the functional simulation.
+
+## Checking the evidence
+
+Read [the central theorem](Extensions/Interpreter/README.md) and [the conditional proof](Extensions/Reader/README.md). Run python3 Checks/ProofMap.py to check 1,014 module paths, hashes and direct import order. Run python3 Checks/ProofIndex.py . to check the two tables in [Claims.md](Claims.md) against the original seven-root dependency graph. These commands do not execute the proof checkers. The three compressed exports are separate downloads in the project's Certificates directory.

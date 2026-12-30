@@ -1,0 +1,31 @@
+{
+  "bits": 66552,
+  "records": 3312,
+  "states": 828,
+  "labels": 349,
+  "edges": 558,
+  "excluded": 138,
+  "stops": 2,
+  "restricted": 246,
+  "checks": 1844,
+  "uniqueReads": 1479,
+  "oldSpuriousStarts": [
+    [
+      "origin01",
+      0
+    ],
+    [
+      "origin01",
+      1
+    ],
+    [
+      "origin11",
+      0
+    ],
+    [
+      "origin11",
+      1
+    ]
+  ],
+  "binarySHA256": "7d6102c14876e5e8ba3e521a7eef3fdb4a61001958995f9e6b308e0a6b5954de"
+}

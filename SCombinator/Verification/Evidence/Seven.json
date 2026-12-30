@@ -1,0 +1,156 @@
+{
+  "axioms": {
+    "Fixed50.AllTables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.Eight.showcase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.LiteralBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.Replay.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.SourceRestriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.Universality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fixed50.WindowProof.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "at": "2026-12-27T18:09:36.117260+01:00",
+    "bytes": 123376593,
+    "fromLog": "cee0b166d8bbc2fc3fc94860a9261b5809b2dd4957e58afc266c49587a368075",
+    "leanchecker": true,
+    "log": "4e0a3f02dfac57eb35f3df7e48b77a560055fa76508d5da65fc868ebb3d96907",
+    "revision": "f831cf80f8f39a89ec8994f0f0de82ff35e3ffc9",
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d",
+    "seconds": [
+      0.38,
+      58.33,
+      0.41
+    ]
+  },
+  "nanoda": {
+    "at": "2026-12-27T17:55:57.768415+01:00",
+    "bytes": 123376593,
+    "fromLog": "cee0b166d8bbc2fc3fc94860a9261b5809b2dd4957e58afc266c49587a368075",
+    "log": "6e3f6909ac46be30e42d2e4e824165e12004166fb7fd71b4e06b38432881f694",
+    "nanoda": 16815,
+    "revision": "f831cf80f8f39a89ec8994f0f0de82ff35e3ffc9",
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d",
+    "seconds": [
+      0.39,
+      38.95,
+      0.41
+    ]
+  },
+  "export": {
+    "at": "2026-12-27T18:09:36.117260+01:00",
+    "bytes": 123376593,
+    "leanchecker": true,
+    "log": "cee0b166d8bbc2fc3fc94860a9261b5809b2dd4957e58afc266c49587a368075",
+    "nanoda": 16815,
+    "revision": "f831cf80f8f39a89ec8994f0f0de82ff35e3ffc9",
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d",
+    "seconds": [
+      11.8,
+      0.41,
+      0.39,
+      0.39,
+      38.95,
+      0.41,
+      0.38,
+      58.33,
+      0.41
+    ]
+  },
+  "freeze": {
+    "at": "2026-12-27T16:49:20.277728+01:00",
+    "bytes": 123376593,
+    "log": "cee0b166d8bbc2fc3fc94860a9261b5809b2dd4957e58afc266c49587a368075",
+    "revision": "f831cf80f8f39a89ec8994f0f0de82ff35e3ffc9",
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d",
+    "seconds": [
+      11.8,
+      0.41,
+      0.39
+    ]
+  },
+  "repeat": {
+    "at": "2026-12-27T23:41:49.950216+01:00",
+    "bytes": 123376593,
+    "log": "43e18385970f9495f7ab6cb7b3aa1072a257dba38e5d30a7f67c4f86f072ceb5",
+    "revision": "3cea859d0903d3ae8966aa5adc92f81e609412b1",
+    "roots": [
+      "Fixed50.Universality",
+      "Fixed50.AllTables",
+      "Fixed50.LiteralBoundary",
+      "Fixed50.SourceRestriction",
+      "Fixed50.Replay.direct",
+      "Fixed50.WindowProof.direct",
+      "Fixed50.Eight.showcase"
+    ],
+    "sha256": "ab4368b2d20b47b9665577f4946beaa1fe5cd95c77b8961a96a94d3b74473e3d",
+    "seconds": [
+      11.17,
+      0.39,
+      0.38
+    ]
+  }
+}

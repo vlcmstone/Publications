@@ -1,0 +1,22 @@
+\begin{center}
+\begin{minipage}{.99\linewidth}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Head date & \(0\) & \(e_1\) & \(e_2\) & \(e_3\) & \(j\) & \(j+1\) & \(j+12\)\\
+\midrule
+Local event & -- & \(0\)& \(0\)& \(1\)& -- & -- & end\\
+Sent \(P_i\) & \(\epsilon\)& \(0\)& \(00\)& \(001\)& \(001\)& \(001\)& \(001\)\\
+Tree \(R(t_i)\)& \(\bot\)&\(\bot\)&\(\bot\)&\(\bot\)&\(\mathbf{001}\)& \(001\)& \(001\)\\
+Committed \(\widehat D\)& \(\bot\)&\(\bot\)&\(\bot\)&\(\bot\)&\(\mathbf{001}\)& \(001\)& \(001\)\\
+\bottomrule
+\end{tabular*}\par\medskip
+\(e_1<e_2<e_3\quad\longrightarrow\quad
+ \underbrace{\vphantom{t_j}\cdots}_{\text{arbitrary wait}}
+\quad t_j\xrightarrow{\ \Delta L=0\ }t_{j+1}
+\longrightarrow\cdots\longrightarrow t_{j+12}\)\par\medskip
+\raggedright\plate{threeviews} One run, shown schematically. Time runs to the right. The two completed readings first agree on a word at \(j\), before the flat step. The local end event confirms it later. If the producer instead loops silently after \(001\), the sent row stays at \(001\) and both completed readings stay at \(\bot\).
+\end{minipage}
+\end{center}

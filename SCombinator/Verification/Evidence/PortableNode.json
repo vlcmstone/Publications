@@ -1,0 +1,95 @@
+{
+  "admissions": 426,
+  "jobs": [
+    {
+      "first": 65342770,
+      "intervals": 1,
+      "job": "Empty",
+      "reference": "aec7a2ba33f4d96bb29c064ad1541704bdc67d36eff73fd13af22bc81711034e",
+      "revision": "fbe7c93963cd9c9a8e24eded77e40cd303f75051",
+      "through": 65342898,
+      "word": ""
+    },
+    {
+      "first": 140685902,
+      "intervals": 1,
+      "job": "Id",
+      "reference": "587a0230d6a21a83df8c9926425ef32dcdc2be327dd7f191044ed049193f5c30",
+      "revision": "fbe7c93963cd9c9a8e24eded77e40cd303f75051",
+      "through": 140686030,
+      "word": "0"
+    },
+    {
+      "first": 599310622,
+      "intervals": 1,
+      "job": "Right",
+      "reference": "0837f2e7f79089c6c4499eb3e0216538d55b5ec4b9d4d78392b484d2f5b54c7d",
+      "revision": "fbe7c93963cd9c9a8e24eded77e40cd303f75051",
+      "through": 599310750,
+      "word": "1"
+    },
+    {
+      "emitted": 3732863114,
+      "first": 3761487184,
+      "intervals": 66,
+      "job": "Not0",
+      "reference": "0cef257199060f31f696485fb610d71f1e001dcc2b9b0822a95849ed1bf2de7d",
+      "revisions": [
+        "6201aa174bf6428a5dde7833bb729fb01b131f45",
+        "6ec63d7abd1ffa64312c8e2c668f18e70fc41d76",
+        "76c465fd14885096202df22ae18b9bcf9f0279b5",
+        "e220e54149083c775a8fa9d1de642105d725e7ea",
+        "e881b70d9c08ecfd5b36cca18e4425f11b4f3431",
+        "edc5d41a58782c9dc68738f2d9c71374aecce552"
+      ],
+      "stamp": "438d5a7a3ecc8796f3f22293014c2db1a822f023ffde8baed353dbd6b12f7094",
+      "through": 3761487312,
+      "word": "1"
+    },
+    {
+      "emitted": 4637266322,
+      "first": 4668613628,
+      "intervals": 81,
+      "job": "Not1",
+      "reference": "81799b5d336f92050ca339ccafb519bf19c3e79331f1edfe429efe34dbb161eb",
+      "revisions": [
+        "55e93f99e79f78a8dcbba7a54f4a164ca05fe99e",
+        "87b37768d71c356072dcbefcb76ebb22453af68a"
+      ],
+      "stamp": "db36b2a208757ab2f126008a4e999baeff50a06187f6a3acc0feb6ee070bffb3",
+      "through": 4668613756,
+      "word": "0"
+    },
+    {
+      "emitted": 8182782760,
+      "first": 8222770291,
+      "intervals": 136,
+      "job": "Bits110",
+      "reference": "74831330587af8e644946adc51767a952a365f91ba93fc9b21d34116161ecdf6",
+      "revisions": [
+        "f995aa6cf9c5ff03641c520e4bcf45c508602cca"
+      ],
+      "stamp": "9374aa11c775c584bd2062dd0b7e279d871ccf05877242ca078c13a509440e30",
+      "through": 8222770419,
+      "word": "0"
+    },
+    {
+      "emitted": 8215916325,
+      "first": 8255904263,
+      "intervals": 140,
+      "job": "Bits111",
+      "reference": "060b8104e6e3fe3e579f6aba6a7f1897011b47bb6578fbb8fdbcdd5c9f077f1b",
+      "revisions": [
+        "6253d56395b2246cf943244a25fc4f9495943e77"
+      ],
+      "stamp": "d03cbeea76189da709e66365475a59f7adb5d7115d663c8b8335d0803d14abe8",
+      "through": 8255904391,
+      "word": "1"
+    }
+  ],
+  "node": "c8eedc7651a438fb7d2ceb36fd70032676c855586a36c950ba5a662f0b7853bd",
+  "physical": "4f92b1d7ab2c533ae4a94cc52ecaa295412132b8",
+  "revision": "64f05f6bbb3894593faee9a40be31272a10bc5ff",
+  "science": "e10f881b682adf3fd03bf69da17210ad4b8ba241",
+  "scope": "archived receipts only"
+}

@@ -1,0 +1,21 @@
+button:disabled{opacity:.55;cursor:default}
+.frame.now{visibility:visible}
+.frame .row:last-child{justify-content:flex-end}
+.show,.tree,.split,.diagram,.strip,.lab,.frame,.frame>*{min-width:0}
+.lab .buttons{margin:10px 0}
+#machine,#events p{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;font:15px/1.6 ui-monospace,Menlo,monospace}
+#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+#events div{padding:14px;background:var(--pale);border-left:3px solid var(--c)}
+#events p{margin:4px 0;font-size:14px}
+@media(min-width:740px){
+main{width:min(94%,1170px)}
+.diagram,.deck{max-width:none}
+.diagram div{padding:17px;font-size:19px}
+.tree svg{max-width:375px}
+.frame{padding:22px 26px;gap:18px}
+.strip{gap:7px}.bit{padding:9px 0;font-size:19px}
+.controls{padding:13px 24px}.controls button:last-child{margin-left:auto}
+.pair{font-size:clamp(16px,1.58vw,22px)}
+table{font-size:18px}
+}
+@media(max-width:425px){.controls button{font-size:14px;padding:8px}.controls button.primary{min-width:77px}#machine{font-size:14px}}

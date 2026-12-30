@@ -1,0 +1,227 @@
+\section*{Appendix E. Progressive output from the right boundary}\phantomsection\label{localproof}\addcontentsline{toc}{section}{Appendix E. Progressive output from the right boundary}
+
+Write \(b(d)\) for the parity of the increment \(d\) steps back, with
+\(b(0)\) the latest. Wait for a full window of \(53\,738\) bits.
+The last eleven bits \(\mathtt{00011101111}\) give the end event.
+For data, require the seventeen-bit suffix
+\[
+  \mathtt{11100111001100110}\quad\hbox{or its complement}.
+\]
+Put \(c=b(0)\). Emit \(c\mathbin{\mathrm{xor}}b(53737)\) precisely when
+\[
+  b(1698)=b(49537)=b(51395)=c .
+\]
+In every other case remain silent. The two suffix conditions are disjoint. The eleven recent positions are already among the seventeen. A shift register of \(53\,737\) previous bits, the incoming bit and a startup validity test suffice. A full window needs no phase, clock or earlier history. This does not give a 21-state implementation or recover missed output.
+
+\textbf{Why the earlier bits have fixed offsets.}
+By \S{}9 the seventeen-letter test detects exactly the long decisions
+up to validation. The first is too early to fill a window. Every later one
+follows one successful ordinary trial. The unsuccessful trials of the next
+sweep begin only after its long probe. The successful exit of \(K\)
+in \S{}3 exposes the writer on an argument
+\(a={\rm ret}(y,\rho(p_*,u))\). Stamps and the split, when present,
+leave the active writer on that same argument. These are actual prefix
+reductions. No bound on a search through memory is being inferred from
+agreement on future requests.
+
+Replace \(a\) by an opaque atom of parity \(e\). By the writer calculation
+in Appendix B the writer reaches \(a\,t(v)\) with \(p(v)=1-e\).
+At that point there are exactly sixteen contractions to expose
+\(p_*\,t(v)\), ten to enter the long probe and seventeen to recognize it.
+For clarity, start the first line at \(p_*\,t(v)\). Substituting \(p(v)=0,1\) into the ten-step line identity and the first seventeen probe steps gives respectively \(\mathtt{11100111001100110}\) and its complement. Thus \(c=p(v)=1-e\). Counting back from the decision, the last writer contraction has offset \(16+10+17=43\).
+All four earlier samples lie inside the writer. For instance, offset \(1698\) selects the bit \(1655\) positions before the last writer bit. In particular nothing
+about the shape of the older memory is needed to choose these positions.
+
+\textbf{Finite check.}
+Use the 47 individual writers of the table, including both alternatives
+of the fork. For each of the two values of \(e\), start each writer with
+only the opaque argument on its stack. Expose the left spine. At head \(S\)
+with arguments \(f,g,z\), record \(1-p(z)\) and continue with \(f\)
+followed by \(z,gz\) and the remaining stack. Stop when the atom is
+exposed. The check fails if a triple is unavailable, the first argument
+at exit is not \(t(v)\) of the stated parity, or a requested position is
+unavailable. The minimum over the 94 lengths is \(56\,534\), exceeding the required \(53\,737-43+1=53\,695\).
+Read position \(d-43\) from the end of the recorded word, counting from
+zero. This gives the following elimination table. The two central columns
+give the surviving row tags after the indicated equalities to \(c\).
+The second writer of row 8 is denoted by \(8'\).
+\[
+\begin{array}{c|c|c|cc}
+ c & 49537,51395 & \text{also }1698 &
+ b(53737)\ (33)&b(53737)\ (63)\\ \hline
+ 1 & 8',33,63 & 33,63 & 1 & 0\\
+ 0 & 33,63,38,43,47 & 33,63 & 0 & 1
+\end{array}
+\]
+The open calculation commutes with substitution, since the atom never
+becomes the active head before the final cut. Copied occurrences keep
+their parities and the unused suffix is preserved. This proves that the
+rule reports exactly successful rows 33 and 63, as zero and one
+respectively. The calculation deliberately allows both incoming parities
+for every writer.
+
+By Appendix B the eleven-bit word occurs only at delay twelve on a
+validated run and never on any other compiled run. The first successful loading writer alone takes at least \(56\,534\) steps, so the window is full before any possible end event. Neither long decision word occurs across
+the final join, as is checked by appending
+\(\mathtt{0000111011111101111111110}\) to the last sixteen letters of
+each possible final short probe. Every later seventeen-bit window lies within the terminal tail starting at offset nine. Its zeros are isolated and separated by at least six ones. Both candidate data words contain adjacent zeros. Hence the rule gives no later data.
+No terminal latch is needed.
+
+\textbf{Producing the events.}
+The table test uses neither the polarity of the marked cell nor the shorter list of physically possible return arguments. The proof of the end event still uses the marked-cell lemma.
+
+The explicit list \(R\) of \S{}6 contains the current cell whenever
+represented, even when it is zero. Rows 32 and 62 remove a represented
+cell. Their defaults 33 and 63 apply precisely on empty \(R\), according
+to the bit to be written. A missing instruction does not enter this phase.
+
+\textbf{A sharp window for the prescribed dates.}
+For a legal deterministic file, after every successful ordinary trial the next long decision identifies precisely the preceding writer by the test above as far as the two transmitting cases are concerned. The first long decision lacks a predecessor and the startup test suppresses it. This proves sufficiency on this entire domain, with silence at non-events and an end report as above.
+
+For necessity take an empty initial tape and one state. On zero write \(b\), move right and return to that state. On one stop. Both choices agree. Each move visits a fresh zero, so the first move must communicate \(b\). Here is a finite collision certificate. Expand the two seeds by \S{}5 with the files of \S{}6 and \(b=0,1\). Begin with the seed on the left and an empty argument stack. Descend left pushing right operands, then pop \(f,g,z\), append \(1-p(z)\) to a circular buffer, push \(gz,z\) in that order and continue at \(f\). Retain exactly the most recent \(53\,738\) letters once available. At the first data decisions the following counts include the last reported increment.
+\[
+\begin{array}{c|r|c|c}
+ b&\text{contractions}&\text{oldest bit}&\text{remaining letters}\\ \hline
+ 0&156\,054\,953&1&u\\
+ 1&167\,101\,666&0&u
+\end{array}
+\]
+The shared word \(u\) has length \(53\,737\). The check is literal equality at every remaining coordinate. The stack invariant of Appendix B proves that each counted step has the required parity. The supplement supplies both buffers, their generation and an independent comparison (see \texttt{Checks/Collision.js}). Every shorter suffix therefore presents identical data to a uniform local rule at two dates requiring distinct answers. This applies even to arbitrary functions of the suffix. It leaves open a single fixed interpreter, a different reporting date and stateful decoding.
+
+\textbf{Qualification within the writer test.}
+Fix the suffix decision and separate the final digit extraction. Normalize each older coordinate by exclusive-or with \(c\). On the 94 open histories, a comparison retaining both target rows in both polarities must test a constant value on those four histories. Store the set of other histories surviving each such test. For offsets \(43\) through \(53\,737\) there are \(42\,889\) candidates, and through \(56\,576\) there are \(44\,638\). To check pairs, one member must eliminate row 20 with incoming parity zero. This leaves respectively 64 and 949 choices for that member. Intersect each of their survivor sets with every candidate set. All intersections are nonempty. The displayed triple succeeds. The 43 later positions cannot help on the open domain: for each fixed pair of parameter parities the return and probe give the same 43 letters for every writer, and either incoming parity is attained in this open calculation. Thus three comparisons are necessary in this conjunction model. No minimality of the entire 21-position Boolean rule follows.
+
+\textbf{The two boundaries.}
+Use the producer and record order of \S{}7. The following tape argument uses no observation law. It proves the simulation lemma there independently of the preceding window calculation.
+
+\textbf{The eight fields of a column.}
+After loading, the tape is \(F_2({\rm Lit}(0^{|v|}1vx))\,011\).
+Keep its first one as origin. Count distance \(d\) positively to the left from it. Column \(i\ge0\) occupies \(8i\) through \(8i+7\), in the order
+\[
+  \begin{array}{c|cccccccc}
+  &0&1&2&3&4&5&6&7\\ \hline
+  &O&C&H&T&U&P&J&V\\
+  &\text{origin}&\text{pair}&\text{head}&\text{tape}&\text{cursor}&
+    \text{program}&\text{present}&\text{digit}
+  \end{array}
+\]
+Let \(q\) be the current state, \(L,a,R\) the left word (nearest first), scanned bit and right tail, and \(w\) the journal of length \(r\). Let \(A(q)\) concatenate the two records of every state before \(q\). At the dispatch cut the control is 96 and the distance is 2. In column \(i\) the eight fields are
+\[
+ [i=0],\quad[i=|A(q)|],\quad[i=|L|],\quad(L^{\rm rev}aR)_i,\quad
+ 0,\quad v_i,\quad[i<r],\quad w_i ,
+\]
+where out-of-range digits are zero. The opposite ray, starting just right of the origin, is exactly \(0^{52|v|+26|x|+78}1\,0^r1\). Its two ones mark the base and guard. Terminal blanks on the work side may be implicit. The right end must be retained literally, since writing there can transmit a digit. The journal lives in \(J,V\). The guard records only its length.
+
+Moving eight places examines the same field in the next column. Thus a search to a mark or first vacancy preserves all other fields and takes finitely many moves by the displayed representation. To return, go to field zero of the current column and follow that field right to its one. Left blanks may become represented. Only the right boundary matters for transmission.
+
+\textbf{Initialization.}
+Erase the next 33 fixed bits (the rest of the paired header and the start of the sentinel). What remains before the base consists of packets
+\((10)^9\,1011111b\), one per bit of \(0^{|v|}1vx\), then \((10)^9\,0\).
+Each packet borrows the preceding cell's tail. Erase it while reading. The cleared interval permits a return to the origin and a search for the next leading one, including the last tail. Count prefix zeros by filling \(J\) from column zero. At the delimiter start \(C\) there. For each program bit write \(P\) at \(C\), retire that unit of \(J\) and advance \(C\) only if another unit remains. Hence exactly \(v\) is copied. Use \(H\) as the next vacancy for copying data bits as successive pairs \(1b\) into \(T\). The final control zero ends copying even for empty data. Clear the vacancy mark and start both marks at zero.
+
+\textbf{Exact initialization time.}
+Put \(n=|v|>0\) and \(m=|x|\). Count binary moves from the original tape to the dispatch at state 96. Erasing the header takes 34 moves. Prefix zero \(j\), numbered from zero, costs
+\((26j+84)+(16j+13)+(26j+59)\) for reading, marking and restarting. The delimiter costs \(26n+84\) and placing the cursor costs three.
+
+With \(i\) cleared positions a packet read and return costs \(2i+51\) and increases \(i\) by 26. For program bit \(j\) use \(i=26n+59+26j\). Travel to and from column \(j\) adds \(16j\) moves. The fixed displacements for reaching the cursor, depositing, advancing, testing and returning add \(1+5+8+6+9=29\), plus four on the final restart. Thus each bit costs \(2i+16j+80\) before the surcharge. Summing through the last restart gives \(120n^2+312n+125\).
+
+For data bit \(j\) use \(i=52n+59+26j\). The cursor now stands at column \(2j\). Search and rewind take \(2+16j\) and \(16j+17\) moves. Storing the pair and renewing the cursor take \(1+8+7+2\). The cost is \(2i+32j+88\). Finally at \(i=52n+59+26m\) the end test takes \(2i+37\) and the return to dispatch \(32m+10\). Adding gives
+\[
+  120n^2+416n+290+42m^2+(104n+248)m .
+\]
+This walk needs no interpretation of the records. At \(n=11,m=0\) it gives the \(19\,386\) moves of \S{}7. The count concerns neither producer instructions nor head contractions.
+
+\textbf{One move.}
+Read \(T\) at \(H\) and remove \(C\). On a one skip one record from that position on \(P\). A skip passes one zero or five fixed bits and the unary field through its zero. Absence at selection initiates closing. Otherwise remember write and direction, marking the output flag position on \(C\). Replace the symbol at \(H\) and move the mark one column, clamping at \(O\). Recover and clear the saved position, read the output fields and mark the first unary position on \(U\).
+
+If sending, fill the first vacant log entry and return to the base. Write \(n\) for the number of earlier emissions. To send \(b\), go from the base to the guard, erase the guard and move
+right. Write \(b\) on the first unrepresented cell and move left. This
+is the sole transmitting transition. Move right over the explicit zero
+just left behind, replace the now represented \(b\) by 1 and move left.
+Return across the zeros to the base. The same invariant holds with
+\(n+1\) zeros. Writing brackets around the scanned cell, the local evolution is
+\[
+  1\,0^n[1]\ \longrightarrow\ 1\,0^{n+1}[\square]\
+  \longrightarrow\ 1\,0^n[0]b\
+  \longrightarrow\ 1\,0^{n+1}[b]\
+  \longrightarrow\ 1\,0^n[0]1 .
+\]
+Here \(\square\) denotes the absent right cell. It reads as zero, but only the transition out of this bracket emits. Returning left to the base completes the walk, including when \(n=0\) or consecutive bits agree.
+
+
+Set \(C\) at zero. Consume the mark on \(U\). At a unary one renew it one column farther on and advance \(C\) by two record skips, removing the old mark first. Repeat. After \(a\) ones the pair is precisely pair \(a\). The terminating zero returns to dispatch with \(U\) empty. Valid destinations keep every skip inside the table.
+
+\textbf{Dispatch induction.}
+A visit to control 96 away from column zero is still a search. At the specified cuts the initial array follows from the loading walk. The guard walk alone extends the right end. It restores the array with one more digit. A silent move preserves both lengths. The passage from 96 to selection at 285 already costs a positive number of moves. Hence a run of finitely many binary moves admits only finitely many completed source moves.
+
+\textbf{Closing by a word identity.}
+Only the log is still needed. Clear fields 1 through 5 in each occupied column and the first vacancy. In each occupied column first save the digit before replacing fields \(7,6,5\) by \(11b\) in order towards the right (copy the old 7 to 5 via the control). Leave the origin. Put a barrier at \(D=8r+7\) and a zero separator at \(D+1\).
+
+Write \(A=F_2(1101\,0^9)\), \(C_b=F_2(B(b))\), extending \(C\) by concatenation. To track the unused storage as well, split the answer as \(uv\), locally reusing \(v\). At control 193, read from the head towards the origin, including the scanned cell, and from its neighbour in the opposite direction. The two words are
+\[
+  0^k \mathcal S(u^{\rm rev}) \qquad\hbox{and}\qquad
+  1\,0\,C(v)^{\rm rev}\,e\,0\,l ,
+ \quad \mathcal S(\epsilon)=10s,\quad \mathcal S(bz)=0\,11b\,0^4 \mathcal S(z).
+\]
+Here \(e\) is any bit and \(l,s\) are residual words, allowing implicit left blanks. Initially \(k=6\) and \(v=\epsilon\). The leading zero of a stack item is the next column's origin field. The bottom \(10\) is the original origin and the first gap zero. On the other side the first two bits are the barrier and separator. Only the zero after \(e\) is required of the unused space. For \(u=u'b\) erase the first triple, return to the barrier and prepend \(C_b\). This increases \(k\) by eight and gives
+\[
+ (u'b,v)\mapsto(u',bv),\qquad
+ (001,\epsilon)\to(00,1)\to(0,01)\to(\epsilon,001).
+\]
+The word is conserved and the first length decreases. On \(10\) erase the origin and prepend \(A C_1\) instead. This includes the empty log.
+
+To prepend, inspect controls at \(D+3,D+5,\ldots\) until zero. The first unused control is kept zero, initially by initialization of the barrier and subsequently by clearing the next pair of places after each digit block. From one place right of this control write the reversed block leftwards. Return along the ones of the control track to the separator and step twice right to resume. No blank beyond the growing frame is assumed. After the header preserve the next neighbour and step right to the sole stopping state, at distance \(D+1+26(r+2)\). The drain reads \(A C_1 C(uv)\,0\) through the separator. Neither the barrier nor the old corridor contributes a letter. No closing move reaches an absent right cell.
+
+\textbf{Dispatch refinement lemma.}
+At the scan label \texttt{head} on field \(H\) of column zero assume the displayed representation, with finite occupied support and an in-range pair. The next source instruction is implemented by a positive finite path to that same cut with the updated representation, or, on absence, to the stopping state with the stated frame. In the first case only an emission extends the represented right end, exactly once.
+
+\emph{Proof.} The searches above end at unique marks, the first free journal position, or fixed delimiters. A record skip ends at a unary zero within the program. To reconstruct destination \(q\), after \(i\) unary ones the pair mark is at pair \(i\) and the cursor is at the next digit. For \(i<q\), two skips exist since \(q\) is in range. The remaining distance \(q-i\) decreases. Clearing the cursor on zero restores the dispatch invariant. An append changes exactly the first unused journal pair. The guard walk alone crosses the represented right end. On absence, each transfer decreases the unconverted length, and the zero after the last block bounds every search for space. The output head distance is \(8r+8+26(r+2)\) to the left of the original origin. In particular with no digits this is 60. The written separator ends the drain irrespective of residual data farther right. The explicit clearing of the next control also permits arbitrary old ones beyond the growing frame. Each branch includes at least the initial read and displacement. The following finite check supplies the implementation of each displacement. \(\square\)
+
+\textbf{From scans to a binary file.}
+A label needs only the phase, a fixed field or packet position and the bits in transit. Search distances and unary destinations live on the tape. For displacement \(d\ne0\), write once, then copy the scanned bit on each of \(|d|-1\) moves in the same direction. Enter the target after the last move. Duplicate both choices as in \S{}6 and leave both absent at a stop. Excluded sides may loop inside the represented region. Expansion visits exactly the specified cells, so only the transmitting walk writes beyond the right end. To verify the smaller file with shared control positions we must justify each restricted read.
+
+\textbf{Preservation of restricted reads (lemma).}
+See \texttt{Extensions/Producer/} (\texttt{Scan.txt}, \texttt{Map.json}, \texttt{Guards.json} and \texttt{Check.js}). These archive files specify and test the listed moves. The phase argument below justifies the masks on actual runs. The scan listing assigns a starting field to each work label and a signed displacement \(d\ne0\) to each moving side. A dash excludes a starting bit. An exclamation mark requires a missing physical instruction. On a scan from the legal encoding of \S{}7, no excluded side is taken and every masked intermediate cell contains zero on arrival.
+
+\emph{Proof.} Work first with the abstract scan, which writes at the departure cell and preserves every intermediate cell. Induct on the number of completed displacements. At each label keep the tape representation of the current phase, including the marks temporarily removed or being installed. For a departure in field \(s\), numbered from zero in \(O,C,H,T,U,P,J,V\) order, the field at distance \(0<j<|d|\) is
+\[
+ (s+j\,\mathrm{sign}(d))\bmod 8 .
+\]
+A mask lists distances modulo eight, writing 8 for residue zero. It never tests the departure itself. The walk is monotone, so none of these intermediate cells is the cell just written. It suffices to show that each masked field is empty at departure.
+
+More explicitly, a successful displacement must preserve the tape assertion for the next label, not just reach the correct state. Write \(I_k\) for the phase assertion at label \(k\), with the scan position included. For a search loop split its range at the current column. The traversed interval contains no sought mark, and the unexamined interval still contains the unique target or the first vacancy. A miss advances the split by one without changing the fields. A hit transfers control to the update, where the old mark is absent until its replacement is installed. For a record scan use the unconsumed suffix of that record instead. The following cases identify the fields available during these intervals.
+
+During counting the only live work fields are \(O,J\). During file copy they are \(O,J,C,P\). Each count unit is cleared just after the program bit is stored, so no count survives into input copy. During input copy the live fields lie in \(O,H,T,P\). The extra restrictions on \(H\) occur before the vacancy is set or after it is erased. In particular \texttt{xFind} removes that mark before writing the two tape positions and \texttt{xNew} sets it only at the next vacancy. The empty input goes through the same removal at the final control zero.
+
+Dispatch starts with \(U\) empty. The search for \(C\) removes it before selection. Where the output position is saved temporarily on \(C\), only \(U\) is needed empty on the return search. The walk from the old head to the new one also uses the absence of \(H\) between removal and installation. Recovering the saved position clears \(C\) before the emission walk. During a jump, \texttt{seekCursor} clears \(U\) before the unary test. A one restores it at the next digit. The two record skips use the interval after the pair mark is removed and before it is reinstalled. Thus even a skip crossing many columns sees zero in every masked \(C\) field. On the terminating zero the cursor stays absent. These updates restore the dispatch conditions. Every masked crossing of \(O\) goes towards larger column indices and hence misses the origin.
+
+For example, consider \texttt{skip0} or \texttt{skip1} at program field \(P_i\). The displacement is 8 for an absent record and 40 for a present record before reading its unary tail. The mask selects distances \(8k+3,8k+4\) strictly inside this displacement. They are exactly \(O_{i+k+1},C_{i+k+1}\). The former is zero since \(i+k+1>0\), the latter since the pair mark has been removed. Every further unary step advances eight with the same mask. Neither skip writes a pair mark, so the argument survives both the unary loop and the intervening change of record. Only after both skips is the mark restored. For two absent records starting at \(P_i\), the two displacements of eight check \(O,C\) in columns \(i+1\) and \(i+2\), respectively. The new pair starts at \(P_{i+2}\).
+
+The following summary also covers the starting reads. The fixed prefix and packet controls follow by expanding \({\rm Lit}\). A fresh mark uses a vacancy or a field just cleared. In closing, the first free control is initialized to zero and the preceding block clears its successor. At the right boundary the absent cell reads as zero and the return crosses the erased guard. These are precisely the starting restrictions grouped in \texttt{Guards.js} as prefix, tail, packet, fresh, marked, control and guard.
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.70\linewidth}@{}}
+\toprule
+Phase & Reason for the restrictions\\ \midrule
+Boot and copying & The paired constants fix the controls. Erased packets leave a zero corridor. The count occupies \(J\), the program replaces it one unit at a time, and the input vacancy is removed before the head is installed.\\
+Dispatch & \(U\) is empty before the jump. Removing \(C\) frees its field through selection. The old \(H\) has been removed on the walk placing its successor. Crossing an origin field towards higher columns sees zero.\\
+Emission and jump & \(C\) is empty during transmission. The erased guard is zero. Each advance removes the cursor before reinstalling it and removes the pair mark before the two skips.\\
+Closing & The vacancy and cleared fields delimit the triples. The first unused control is cleared before each reversed block. The preserved neighbour may be either bit.\\
+\bottomrule
+\end{tabular}
+\end{center}
+These cases exhaust the listing by the field formula above. The finite enumeration uses the phase and starting field of each label, independently of the physical transition table's behaviour on a forbidden bit. The induction therefore supplies the hypotheses for checking the realization. \(\square\)
+
+\textbf{Finite realization.}
+Map the 349 labels to physical states as in the supplement. For example, the displacement \(+10\) from \(O\) towards the new \(H\) restricts distances \(2,4,8\), the removed head, empty cursor and next origin field. The \(+40\) skip from \(P\) restricts residues \(3,4\), the later origin fields and the removed pair marks.
+
+Here is a worklist check independent of the supplied label map. Decode the two records for each state and bit and require equality. Assign boot to state zero. Process each newly assigned label once, on both input bits. Skip excluded sides and require absence on both sides of the stop label. For a move \((w,d,t)\), follow \(|d|\) transitions in direction \({\rm sign}(d)\). At offset zero test the given bit and require write \(w\). At each intermediate offset test zero alone if masked, otherwise both bits. Require each tested bit to be preserved and all tested transitions there to have the same successor. Reject intermediate visits to 96 or 508. Assign the exit state to \(t\), rejecting conflicting assignments. Require all 349 labels to be assigned and reserve 96 and 508 for \texttt{head} and \texttt{erase1}, respectively. This terminates since each label enters the worklist once and \(|d|\le40\).
+
+Of \(2\cdot349\) label sides, 558 move, 138 are excluded and two halt. The table counts the 246 masked visits with multiplicity by phase and crossed field (\texttt{Guards.json}). The other 520 intermediate visits allow both bits. This gives \(558+246+2\cdot520=1\,844\) comparisons.
+
+\input{Figures/VisitCounts}
+
+Induction on distance gives equality of tape, boundary and position at exit. Induction on paths gives the dispatch and closing walks of \S{}7. Each moving path takes positive time. Excluded sides cannot stand for a required stop. By the separate writer calculation a send is recognized before the next dispatch. The first long probe is suppressed during initialization and closing emits no data. \(\square\)
+
+\textbf{Two checks on the masks.} Substitute a one at each restricted visit separately. In 30 cases the instruction preserves one with unchanged direction and successor. In 216 it fails this one-step test. This decides neither reachability of the altered tape nor later agreement.
+
+The 60 examples of \S{}12 visit 242 of the 246 triples (label, incoming bit, distance). For the other four use empty input and a three-state producer with just one instruction. On zero in state zero, write zero, move right and enter state two silently. The jump skips both absent records of state one. These 61 tests cover the list. Only the phase induction justifies the masks for unbounded tapes.

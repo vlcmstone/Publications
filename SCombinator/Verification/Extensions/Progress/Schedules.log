@@ -1,0 +1,2 @@
+'Schedules.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+peak RSS 631.0 MiB, footprint 117.0 MiB, 0.6 s, exit 0

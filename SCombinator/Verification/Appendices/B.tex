@@ -1,0 +1,212 @@
+\section*{Appendix B. Structural consequences}\addcontentsline{toc}{section}{Appendix B. Structural consequences}
+\subsection*{The event problem}
+Theorem~\ref{free} concerns structural answers. Corollary~\ref{parity} uses a particular order. These qualifications also matter for decision problems.
+At a contraction the number of leaves increases by exactly \(L(x)-1\), where x is the argument copied. The S at the head disappears and one extra x remains. Thus a flat step is precisely a copy of the leaf. Its occurrence in the head sequence of encoded trees is undecidable. Otherwise encode a program that returns the empty word just on the domain of a fixed partial recursive function with undecidable domain and use the proposed test. The same reduction works for eventual structural success under unrestricted reachability, and for eventual commit on the actual parity stream. All are semidecidable by simulating the head sequence. None is the normal-form decision problem. For a reachable head redex, factorization in \S{}10 leaves only reductions inside spine fields. An application cannot become a leaf. A third field equal to \(S\) was thus already \(S\) at the corresponding head prefix. This argument concerns head redexes only.
+
+\subsection*{Terminal arithmetic for \S{}8}
+Use \(T=SS,\ F=TS,\ J=FSFF\) as in \S{}8. Locally put
+\[
+ U=SF,\qquad K_0=(TF)F,\qquad K_{i+1}=U K_i,\qquad X_n=U(FF)K_n .
+\]
+Then \(L(K_i)=8+4i\). In the following calculations a displayed reduction of a prefix leaves every old trailing argument in place. We write \(\succ_k\) for reaching the displayed prefix in \(k\) head steps, possibly with new arguments inserted before the old suffix. The basic triple is exact:
+\[
+ U a b\to F b(a b)\to S b(S b)(a b)\to b(a b)((S b)(a b)).
+\]
+It copies \(b,b,ab\) and increases the leaf count by \(L(a)+3L(b)-3\). For even-sized \(a,b\) this gives three ones. Two other exact steps are
+\[
+ F F c\to U U c,\qquad K_0 c\to U(FF)c .
+\]
+Each copies \(F\) and contributes two leaves.
+
+The first two steps from \(J\) give \(U(TF)F\). The triple gives \(F K_0 K_1\) exactly. Two further steps give \(K_0 K_1 ((S K_0)K_1)\), and one more gives the prefix \(X_1\). The eight increments are \(0,2,2,2,7,7,11,2\). Now for \(n\ge1\),
+\[
+\begin{aligned}
+ X_n &\succ_3 U K_{n-1}((FF)K_n)
+       \succ_3 F F K_n\\
+     &\to U U K_n \succ_3 U K_{n-1} K_{n+1}.
+\end{aligned}
+\]
+The two initial triples give six ones, then come a zero and three ones. For \(i=n-1,\ldots,0\) use
+\[
+ U K_i K_{n+1}\succ_3 U K_n(K_i K_{n+1})
+       \succ_3 K_i K_{n+1}.
+\]
+Each pair gives six ones. For \(i>0\) the last prefix is exactly the next starting prefix. For \(i=0\) the step on \(K_0\) gives \(X_{n+1}\) and a zero. Every suppressed field comes after the arguments required for the next displayed contraction. Thus no step reads the old suffix, including the flag. All copied arguments after the initial leaf are compound. This proves the formula. The shape exclusions of \S{}8 are still needed for structural safety.
+
+\textbf{Two growth regimes.} The number of steps through block \(n\) is
+\[
+ h_n=8+\sum_{k=1}^n(6k+11)=3n^2+14n+8,\qquad h_0=8.
+\]
+Write \(k=L(K_n)\) and \(u=L(K_i)\). In the opening ten steps the successive contributions of the two triples, single step and third triple are
+\[
+ (3k+3)+(4k+11)+2+(3k+1)=10k+17.
+\]
+At level \(i\) the triples add \(u+3k+9\) and \(3u+4k+9\). The final step adds two. Thus
+\[
+ \Delta L_n=10k+19+\sum_{i=0}^{n-1}(4L(K_i)+7k+18)
+ =36n^2+138n+99.
+\]
+Including the first eight steps, the exact gain through \(h_n\) is
+\(33+12n^3+87n^2+174n\). This gives the two counts used in \S{}8.
+
+\textbf{Late observation.} Infinitely many zeros with unbounded gaps rule out eventual periodicity. The absolute leaf parity is also not eventually periodic, since its consecutive differences give the displayed trace. It changes infinitely often. No aligned tail of increments can distinguish different output words.
+
+Suppose observation starts at or after \(j\). Ignore any initial incomplete gap. Two consecutive zeros enclosing \(g\ge9\) ones identify \(n=(g-3)/6\). Their offsets are \(h_{n-1}+6\) and \(h_n-1\), counted from zero. Thus a counter recovers the elapsed time. No uniform waiting bound exists since an arbitrarily long initial string of ones can start at different offsets, even of opposite parity.
+
+For phase modulo two it suffices to recognize the threshold nine and count \(g\) modulo 12. The second zero ends at elapsed time \(h_n\equiv n\bmod 2\). Count subsequent steps modulo two. If absolute parities are observed, the parity at the first of these two zeros differs from the parity at validation by \(n\bmod 2\), since the initial eight steps contribute three ones, each preceding block an odd number and the current short run six. A single absolute sample with the intervening differences also suffices. Differences by themselves leave the initial absolute bit undetermined without further information. None of these late tests certifies that validation has occurred.
+
+\subsection*{Finite exclusion for \S{}9}
+First exclude occurrences wholly before the terminal. Use the graph of \S{}9 with the following finite check. At vertex zero start with \(A=\{0\}\). For every reached pair of vertex and set, traverse each outgoing edge. For each successive letter \(b\) replace \(A\) by
+\[
+ \{0\}\cup\{i+1:i\in A,\ i<26,\ \omega_i=b\},
+\]
+indexing from zero. Test for 26 after every letter, and enqueue the destination pair if new. By induction \(A\) records exactly the lengths of matching suffixes, including matches across edges. Closure gives 58 pairs and no hit. Counting repeated edges gives 2,090 traversals and 23,818 letters, or 1,830 and 21,538 after deduplication. This checks every finite prefix on divergence and all letters before \(b_j\) on success.
+
+\subsection*{The length--delay trade-off}
+
+Let \(\mathcal G\) be the labelled graph of \S{}9 and write \(\beta\) for the terminal stream of \S{}8. A nonempty word is \emph{reserved} if it is absent as a contiguous factor of every walk from vertex zero. Read concatenated labels, allowing a match to start or end inside an edge. A detector reports the first completed occurrence of any word in its finite family of reserved words. It must work after every walk ending in a short probe, followed immediately by \(\beta\). The cut \(j\) is at the end of that probe. A match may cross the cut.
+
+\textbf{Theorem.} For integer \(d\ge0\), let \(M(d)\) be the smallest possible maximum word length guaranteeing a report by \(t_{j+d}\), with value \(\infty\) if impossible. Then
+\[
+ M(d)=
+ \begin{cases}
+ \infty & d<2,\\
+ 57 & 2\le d<27,\\
+ 26 & d\ge27 .
+ \end{cases}
+\]
+The only single reserved word of length 26 covering every join is \(\omega\).
+
+\textbf{Proof.} Every short probe ends at vertex 7. A legal outgoing label starts with zero. Thus through the first terminal letter the observation still agrees with a graph walk, excluding deadlines zero and one even for a causal alarm subject to the same silence requirement.
+
+\textit{Testing factors.} Split each nonempty edge into a path of single letters with fresh internal vertices. Keep empty labels as silent edges. Starting from vertex zero, ordinary reachability visits all eleven original vertices, even after deleting the short edges. In either graph every internal vertex of a retained path is therefore reachable. Start a reverse search at all vertices of the chosen expanded graph. For each letter from right to left, take all predecessors on that letter, then close under silent predecessors. Induction shows that the set consists precisely of the possible starting positions of the suffix read so far. The first empty set gives the shortest absent suffix. Longer suffixes are then absent too.
+
+\textit{Deadlines through 27.} Use the full graph. List the four distinct 66-letter short labels \(w_i\) in decreasing lexicographic order. For each \(i\) and \(1\le r\le27\) apply the test to
+\(w_i\beta[0:r]\), where the upper endpoint is excluded. Record the first empty length, or infinity if none. Take the minimum for \(r\le d\) in each column. The following table groups consecutive identical rows.
+\[
+\begin{array}{c|rrrr|r}
+d & w_1&w_2&w_3&w_4&\text{maximum}\\\hline
+2\text{--}7&47&52&57&57&57\\
+8\text{--}15&19&52&57&57&57\\
+16\text{--}26&19&52&22&57&57\\
+27&19&26&22&26&26
+\end{array}
+\]
+Indeed the suffixes of \(w_i00\) of lengths \(47,52,57,57\), respectively, form a working family. This explicit construction bounds the optimum by 57 from date two onwards. Any improvement uses fewer than 66 letters and so cannot reach further back than the last probe. Each join must contain some absent suffix ending by the deadline, giving the column lower bound. Conversely the union of the four witnesses suffices. At date 27 the one word \(\omega\) already suffices by \S{}9.
+
+\textit{All later deadlines.} To list factors of \(\beta\) through length 26, stop after block six. From block four on the long runs have at least 27 ones. A later window is all ones or sees part or all of a single cluster \(0\,1^6\,0\) surrounded by ones. All these cases are already present around the cluster between the long runs of blocks four and five.
+
+Use \(w_2\), whose last 25 letters are \(\mathtt{1111111010000011110001000}\). For length \(n\), prepend its last \(n-1\) letters to the truncation, slide a window of width \(n\) and discard duplicates. Test absence by the same recurrence, now even omitting all short edges from the graph.
+\[
+\begin{array}{c|rrl}
+ n&\text{terminal alone}&\text{including crossings}&\text{absent including crossings}\\\hline
+ 25&60&84&\text{none}\\
+ 26&63&88&\omega\text{ only}
+\end{array}
+\]
+A shorter match extends on the right to length 25 since the terminal continues forever. Presence in the reduced graph implies presence in the full graph. Hence no family of shorter words works at this join, however long one waits. Only \(\omega\) survives at length 26, and its exclusion on the full graph was checked above. This proves both assertions.
+
+The finite searches are reproduced by \texttt{Checks/Minimum.js} and \texttt{Checks/Frontier.js}, using forward and reverse traversal respectively.
+
+The graph contains walks that need not occur in a computation. In particular it allows an ordinary continuation after a third short probe. The synchronized reader uses the sweep invariant to exclude this continuation and commits at \(t_j\). The bound on \(M\) neither limits that reader nor establishes optimality for the smaller language of actual runs.
+
+\subsection*{What changes on actual runs?}
+
+A graph walk may combine parity choices that no sequence of commands can realize. This subsection removes two such choices. It is independent of the graph bound just proved.
+
+\textbf{Proposition.} Consider all legal deterministic files and finite tapes of \S{}6. Require silence through validation and on every divergent head run, and eventual detection on every successful run by a finite family of factors. The least maximum length is eleven. The unique individual optimum is
+\(\mu=\mathtt{00011101111}\).
+It occurs exactly once, starting at \(j+1\) and finishing at \(t_{j+12}\). The eleven-bit word therefore works in particular for the fixed universal file of \S{}7. Our lower bound uses other legal inputs to the compiler and does not establish minimality for that file alone.
+
+\textbf{Proof of exclusion.} Write \(p\) for leaf parity. Commands have even parity by induction from \(A,B,G\), since a put adds the parities of the command and its continuation. A cell of an even command preserves its tail parity, whereas
+\(p({\rm view}(x,r))=1+p(x)\) modulo two. In the graph reconstruction below a parameter of given parity is an opaque atom. No step may take that atom as its head. Every edge records the successive \(1+p(x)\) for copied arguments \(x\), as in \S{}9.
+
+\textbf{Marked-cell lemma.} In an ordinary successful trial the request returning from the cap crosses exactly one \(t\)-view before the fresh bottom \(K=K(h,Y(q,x))\). In fact its parameter is \(u={\rm view}(K,t(y))\) for some \(y\), hence \(p(u)=1+p(K)\).
+
+\emph{Proof.} Write the installed word of the question as \(D B\), where \(D=M_B(i-1)G\) at position \(i\). Installation runs backwards. Its first cell is therefore \({\rm cell}(B,K)\). Distinguish the left occurrence in this cell by a star. Keep the entire right word, even the right copy of this letter. If \(R\) is the old right list, put
+\[
+ X=[B,D,D B R].
+\]
+This omission on the left is a proof device in the list calculus. The actual term has both copies.
+
+At a matching guard let \(a\in\{1,2\}\) be the stock. Apply the port calculation of \S{}4 with empty remaining left tail. Its continuation \([A,[B],A^a]\) takes two steps to \([A,[],A^{a-1}]\). In particular it has a negative outcome. Pull back this \emph{outcome} and use the cut of \S{}2. We obtain actual paths
+\[
+ X\Rightarrow[A,[],A^{a-1}],\qquad
+ [B,D B^\star,D B R]\Rightarrow[A,[B^\star],A^{a-1}].
+\]
+No claim about visiting the intermediate continuation is needed.
+
+To read the star physically, follow the left representation only. Initially its last cell is the one just identified. A put wraps the previous list, a left pop takes its tail, and a right pop or peek retains the old left projection. The first path guarantees that every left pop, including those in forest expansions, has a predecessor of the star to consume. Induction therefore keeps the same final cell with the same tail \(K\). When a contraction copies an operand, follow the copy selected by this projection in the view table. Erasing the decoration commutes with each step since no rule tests it. We require no uniqueness among copies in the whole tree.
+
+At the cut the next \(A\) forwards a \(t(y)\) through the left links unchanged. The cell identity gives exactly \(B\,u\). With stock two the right request finds the remaining \(A\), giving a miss at the empty left side. With stock one, \(B\,u\) gives \(u\,d(u)\). The right links forward this request unchanged to the cap, which gives \(u\,\rho(p_*,u)\). Its first view has kind \(t\) and its underlying operand is literally \(K\). This proves both the count and the parity by the definition of a view. Off phase the gap rejects the question without the positive exit. Neither probe executes this test. The argument uses only the layout invariant, hence covers the initial bank and every restored or extended bank.
+
+\textit{The writer.} At the other end let \(a\) be the incoming return carrier. The writer exits at \(a\,t(v)\) with \(p(v)=1+p(a)\). Here is a finite test of this identity. For every writer in the table, including both alternatives at tag 8, start its application to a fresh atom \(a\) with empty argument stack. Expose the left spine and perform the three-argument replacement of \S{}2 until the atom is exposed. Check that the first argument is \(t(v)\), recording its parity for \(p(a)=0,1\). The respective results are always 1 and 0, since \(p(T)=0\). The writer contract proves termination, and opaque evaluation and suffix extension make the two tests sufficient. A stamp or a split adds only trailing operands to the active call.
+
+\textit{Reconstructing the finite check.} The following instructions specify the refinement of the table of \S{}9. Keep the row and incoming parity at a line. At a request keep its kind \(t,d,e,\rho\), carrier parity and parameter parity. Use \(p(p_*)=0\) from the fixed controller. Enumerate both parities for every other free operand consistent with those fields. Repeated variables share one value. Use the same step counts as in \S{}9, concatenating labels within each of the following transitions.
+\begin{enumerate}
+\item Evaluate the first six steps of the seed with both tape-carrier parities. Keep the opening projection separate for its seven steps. At each line use its actual continuation and action parities. Expand a probe in full. With \(y=Y(q,x)\) and \(u\) the probe argument after its \(F\) applications, the next row receives \(V_0(x,V_0(y,u))\). End the walk at the last probe.
+\item An ordinary question has at least one put and base \(B\). A writer after its stamps has at least one put and base \(A\). Permit any positive number by a loop after the first put, retaining base and parity. Each put emits the six-step label for two even commands and preserves carrier parity. Its base request sees a cell. On a cell emit the three-step label and enter any command with the new view parity. Allow any base and any number of puts here. With zero puts the next request must first traverse a view of the kind just formed.
+\item Use the view projections of \S{}2 with unchanged request parameter. On right requests include the \(K,Y,{\rm ret},V_0\) and opening projections of \S{}9. At the cap use the last-cell restriction above, with both carrier and parameter parity equal to that of \(u\) on entry to the returning view. The two left exits through \(K\) use the row action with its zero, one or two preliminary steps.
+\item At the writer exit allow the return only for the parity pair proved above. Use \eqref{return}, including the \(Y\) projection on failure, to restart or advance the cursor. At shared request vertices allow every compatible row.
+\end{enumerate}
+Each operation of the list simulation thus has a matching path. The two restrictions were proved at the cuts where they are used. Forgetting the row at shared vertices only adds paths. Induction on the simulation, with the suffix property for partial edges, therefore includes every prefix through the cut.
+
+With the put loops shared by base and parity, and a silent edge to the cell case from an unrestricted ordinary request, the construction gives 616 distinct edges. The suffix test above for \(\mu\) visits 207 boundary pairs and 1,270 edges without a match. The four initial zeros exclude crossing matches just as for \(\omega\). The first eleven terminal bits differ from \(\mu\). Starting one step later gives \(\mu\), the eleven-bit prefix of \(\omega\). No later window begins with three zeros.
+
+\textbf{One run forces the lower bound.} A candidate word must do two things on the same successful run. It must occur in a window ending after the cut and it must be absent in every window ending at or before the cut. For a single input these requirements already force the answer.
+
+Take the one-state file with four halt records and the one-letter tape \(1\). Its channel is \(\mathtt{1111111101}\). Contract the head until its third argument is a leaf, stopping before that contraction (\S{}8). The cut is \(j=129{,}304{,}259\). The ten bits just before it are \(\mathtt{1110001000}\).
+
+Let \(H\) be the set of eleven-bit windows fully read by \(t_j\). Let \(C\) be the set of eleven-bit windows ending later. To enumerate \(C\), prepend the ten bits above to the terminal stream through block six. The truncation argument for 26 letters applies here too. The finite calculation gives
+\[
+ |H|=1{,}197,\qquad |C|=31,\qquad C\setminus H=\{\mu\}.
+\]
+In fact all thirty excluded windows occur by step \(32{,}597{,}178\). This proves uniqueness at length eleven using the exclusion proof above.
+
+Now extend any shorter candidate occurrence to the right to length eleven. If the extension belongs to \(H\), its prefix already occurs before the cut. The only other possibility is \(\mu\). But its ten-letter prefix \(\mathtt{0001110111}\) has already been read by step \(57{,}777\). Thus every shorter candidate fails on this same input, even if an alarm may use a family of them.
+
+For reproduction, \texttt{Checks/Witness.js} checks the cut and the positions of the thirty windows listed in \texttt{Evidence/WindowPositions.json}. Every elimination uses an occurrence. The universal exclusion of \(\mu\) rests on the invariant and \texttt{Checks/Physical.js}.
+
+\textbf{Corollary (sharp delay at length eleven).} On the same class of files and tapes the least worst-case delay with maximum length at most eleven is twelve contractions.
+
+Indeed an alarm fires unconditionally at the first completion of any of its nonempty words. On the witness, every first hit after \(t_j\), including a crossing hit, extends to the right if necessary since the stream continues forever. The preceding argument leaves only \(\mu\) itself. Its letters are \(b_{j+1},\ldots,b_{j+11}\), the last available at \(t_{j+12}\). Thus this one input forces a delay of twelve for every admissible family. The singleton attains it on every successful run. This does not bound a synchronized reader or a detector with additional state, nor does the witness establish a lower bound for the single universal file.
+
+\textit{Why the finite replay can discard operands.} In order of use the full spine consists of the retained operands followed by an omitted suffix. Descent prepends operands. Each contraction checks that at least three are retained, takes precisely those three, and prepends the two new operands. Trimming the far end merely transfers a final segment to the front of the omitted suffix. Induction identifies every selected argument and hence its parity and the test for the literal S. An underflow would invalidate this check. There is no prediction beyond the verified prefix.
+
+\subsection*{Observer sizes}
+
+\textbf{A latched alarm.} On arbitrary binary inputs the Moore machine that records whether \(\omega\) has occurred needs exactly 27 states. For two prefixes of lengths \(i<k\), append the missing completion of the longer one. The shorter concatenation has length below 26. This distinguishes all prefixes, including the empty and complete ones. Keeping the longest matching prefix suffix and latching state 26 attains the bound.
+
+Under the graph promise 26 states suffice for an alarm at exactly \(t_{j+27}\). Start from that prefix machine, redirect transitions into 4 to 1, set the successors of 1 on zero and one to 2 and 5, and delete 4. The changed machine accepts even a zero followed by the last 22 letters of \(\omega\), so its unrestricted language differs. Traverse the full product as above with the machine state in place of \(A\). There are 58 reachable boundary pairs, no acceptance within any edge or at its end, and only states 0 and 3 after short probes. From either state the first 27 letters of \(\beta\) first reach 26 on letter 27. This is an upper bound for the restricted task. On actual runs a latched search for \(\mu\) uses only twelve states and reports at \(t_{j+12}\). No restricted state minimum follows. The following devices have different output contracts.
+
+
+The nine states of \S{}8 can be checked for minimality without inspecting any simulation. Start with state zero, close under the displayed binary transition and obtain all nine states. Separate acceptance from rejection. Refine each class by the two lists of current result classes obtained by placing a state on either side of every reachable state. Repeat until unchanged. The result is nine singleton classes. Each split supplies a one-hole distinguishing context by composition. The lower bound therefore concerns total deterministic bottom-up recognition on all finite trees. A distinguishing context might lie outside the compiled trajectories. Restricting the input language can thus invalidate the lower-bound argument without affecting the nine-state upper bound.
+
+For the specified raw online behaviour the checked table uses 106 states. With immediate emission in a data cell the construction uses 2,832 states and with complete cells it uses 4,524. These upper bounds suffice here. These additional finite computations use deterministic letter-to-word machines with output on each transition and no end-of-input output. The equivalence test refines by the pair of output words and the successor classes for inputs zero and one, restricting to accessible states. Equality through r refinements is equality on prefixes up to length r by induction. A stable partition is thus sufficient. Any lower bounds obtained by this test concern all binary words under the specified behaviours. Separate implementation lemmas need not occur in the seven-root export. No lower bound of this size is needed or claimed on the physical language alone. In particular the 49-letter wait does not require the reader to know an absolute date.
+
+For reproducibility, \texttt{Checks/Readers.js} first compares raw events on the restricted graph of \S{}9. Separately it refines the total transition systems on unrestricted bits. The overlapping pattern rule with a silent sink after commitment has 147 reachable classes. The supplied table has 106. Composing that table with the early and complete filters gives 4,134 and 5,088 reachable pairs before refinement, respectively. Their class counts are 2,832 and 4,524. These counts exclude the append-only output tape. Returning its contents takes time proportional to the word length.
+
+\textbf{Which outputs agree?} On the walks of \S{}9 up to the first commit the scanner and the 106-state table agree on every raw event, including silence. Applying the same complete-cell filter therefore preserves even the provisional output on this domain. The 31-bit example in \S{}9 separates their total extensions at the raw level. The 79-step example in \S{}10 separates their validated readings outside the domain.
+
+The early filter instead writes the fourth bit immediately. For any legal table and initial tape, the validated early and complete readings on the head run agree at all dates exactly when every raw result \(w\) for the first column on that tape satisfies
+\[
+ \max(0,|w|-26)\bmod 13<4.
+\]
+Indeed a last partial cell of length four through twelve gives the early filter one extra bit. Shorter fragments contribute nothing to either result. Before commit both values are undefined. On divergence the condition is vacuous. Literal outputs have length \(13(|y|+2)\), so they always qualify, although provisional output dates may differ.
+
+\subsection*{Checking the open calculations of \S{}8}\phantomsection\label{openinventory}
+The following inventory gives a way to audit the finite part of the protection argument in \S{}8. Number the open tests of \texttt{Identities.js} from one in their defining order. The last column counts individual trailing arguments, with multiplicity, at the ends of the indicated calculations.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Tests & Operation & Head steps & Arguments\\\midrule
+1--6 & Installation, commands and cell & 61 & 27\\
+7--21 & Plain and view & 158 & 77\\
+22--31 & Requests and returns & 101 & 48\\
+32--36 & Line, cap and exits & 61 & 26\\
+37--44 & Stamps, bridge and preparation & 23 & 11\\
+45--46 & Probes & 136 & 62\\\midrule
+All & & 540 & 251\\\bottomrule
+\end{tabular}
+\end{center}
+These totals count reductions of open expressions and the trailing arguments to inspect. Admissibility of substitutions is the separate induction in \S{}8.

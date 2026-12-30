@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "freezeA": {
+      "bytes": 58703838,
+      "sha256": "9fa73ad5289c823a75e4b5798e41b122ee0b1c38e140ab401f678495ea1b276b"
+    },
+    "freezeB": {
+      "bytes": 58703838,
+      "sha256": "9fa73ad5289c823a75e4b5798e41b122ee0b1c38e140ab401f678495ea1b276b"
+    },
+    "kernelAdd": {
+      "exit": 0,
+      "message": "Lean default kernel accepts the solution\n",
+      "report": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "sha256": "9fa73ad5289c823a75e4b5798e41b122ee0b1c38e140ab401f678495ea1b276b",
+      "tool": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+    },
+    "nanoAdd": {
+      "exit": 0,
+      "message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 10416 declarations with no errors\n",
+      "report": "726139ec644f35ad09e3a16c447f9877fd9a4de11b46d815d34cdb3b24e5c1db",
+      "sha256": "9fa73ad5289c823a75e4b5798e41b122ee0b1c38e140ab401f678495ea1b276b",
+      "tool": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
+    }
+  },
+  "elaboration": "ee2e5e9ca46faa42b1a54b3d84fc625c32ae7d306ec971d568c0bee896fcc570",
+  "graph": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "byRoot": {
+      "ArticleAgreement.completed": 10415
+    },
+    "declarations": 10416,
+    "expressions": 1067091,
+    "labels": {
+      "ArticleAgreement.completed": 10415
+    },
+    "transitivelyUsed": 10415
+  },
+  "imports": [
+    "ArticleDirect",
+    "ArticleAfter"
+  ],
+  "root": "ArticleAgreement.completed",
+  "source": "2d9dc6acef1342751357b89dfeff8ee8ecfe8ef3d2c699cec9735455ff644f92"
+}

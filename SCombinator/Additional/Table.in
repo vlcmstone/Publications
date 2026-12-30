@@ -1,0 +1,53 @@
+import Std
+
+/- Generated from Compact.hex, Scan.txt and Map.json by finite.py.
+Each 12-bit slot is zero for halt or 1 + 4*destination + 2*write + right.
+Pages contain 32 successive slots including both read choices at every state.
+Masks are indexed by physical distance. Their low bit must be clear. -/
+namespace ArticleTable
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 8192
+
+def page (i : Nat) : Nat :=
+   PAGES
+
+def slot (i : Nat) := page (i / 32) / 4096^(i%32) % 4096
+
+structure PathSpec where
+  start : Nat
+  read : Nat
+  write : Nat
+  right : Nat
+  steps : Nat
+  zeros : Nat
+  target : Nat
+
+def slotMatches (q b w d t : Nat) : Bool :=
+  decide (slot (2*q+b) = 1+4*t+2*w+d)
+
+def travel (d t : Nat) : Nat → Nat → Nat → Bool
+  | 0, q, m => decide (q=t ∧ m=0)
+  | j+1, q, m =>
+    let r := (slot (2*q)-1)/4
+    decide (q≠96 ∧ q≠508 ∧ r<828) && slotMatches q 0 0 d r &&
+    (decide (m%2=1) || slotMatches q 1 1 d r) && travel d t j r (m/2)
+
+def check (e : PathSpec) : Bool :=
+  let q := (slot (2*e.start+e.read)-1)/4
+  decide (e.start<828 ∧ e.read<2 ∧ e.write<2 ∧ e.right<2 ∧
+    0<e.steps ∧ e.steps≤40 ∧ e.zeros%2=0 ∧ q<828) &&
+    slotMatches e.start e.read e.write e.right q &&
+    travel e.right e.target (e.steps-1) q (e.zeros/2)
+
+GROUPS
+
+def paths := LABELS
+theorem allPaths : paths.all check = true := by
+  simp only [paths, List.all_append, PROOFS, Bool.and_self]
+
+theorem conforms : paths.length = 558 ∧
+    (∀ e ∈ paths, check e = true) ∧
+    slot (2*ENDSTATE) = 0 ∧ slot (2*ENDSTATE+1) = 0 := by
+  exact ⟨by decide +kernel, List.all_eq_true.mp allPaths, by decide +kernel, by decide +kernel⟩
+end ArticleTable
+#print axioms ArticleTable.conforms

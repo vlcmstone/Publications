@@ -1,0 +1,49 @@
+{
+  "root": "ArticleDirect.concrete",
+  "conditional": [
+    "ArticleGraph.Works a",
+    "Primrec a",
+    "ArticleFinal.AfterLoad"
+  ],
+  "sha256": "a39f34a89415ea8e488eb1cf2d1c80bd0854f26d7337e97e2f742e223d1213e2",
+  "bytes": 51694793,
+  "compressed": "019e6fab5f738d711d2aef1ba38ef1a89a1d73f6279bf7d43823ff90a3eae694",
+  "compressedBytes": 8532669,
+  "checks": {
+    "directKernel": {
+      "digest": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "report": "Lean default kernel accepts the solution",
+      "limits": {
+        "RSS_MiB": 426.8,
+        "footprint_MiB": 379.8,
+        "samples": 1825,
+        "seconds": 38.92
+      }
+    },
+    "directNanoda": {
+      "digest": "3ef72ac81ed1afb31fc2107cd44e3f09071494149c593eb30f04e6d0d864b9bb",
+      "report": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 9400 declarations with no errors",
+      "limits": {
+        "RSS_MiB": 389.4,
+        "footprint_MiB": 388.6,
+        "samples": 1284,
+        "seconds": 27.71
+      }
+    },
+    "directImports": {
+      "digest": "85c46fb5ed976113acb06daccddcfbac2bbf8a4d7e556499ebd1480e18e75a1b",
+      "report": null,
+      "limits": {
+        "RSS_MiB": 1451.0,
+        "footprint_MiB": 210.0,
+        "samples": 243,
+        "seconds": 5.19
+      }
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

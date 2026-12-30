@@ -1,0 +1,61 @@
+{
+  "version": "15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)",
+  "kernelSHA256": "1a8535af2d598d1ecfb8c72056c9db8d1e2bf8773535431e285ee866924c696e",
+  "revision": "ae24ffbf2603564f41949ec1e268355a692ad363",
+  "physical": "4f92b1d7ab2c533ae4a94cc52ecaa295412132b8",
+  "science": "e10f881b682adf3fd03bf69da17210ad4b8ba241",
+  "jobs": [
+    {
+      "job": "Windows",
+      "at": "2026-12-27T12:58:35.985472+01:00",
+      "admission": {
+        "at": "2026-12-27T12:58:35.985472+01:00",
+        "pressure": 1,
+        "free": 232470069248,
+        "swap": 4322492416,
+        "allocated": 5368709120,
+        "rise": 0,
+        "drop": 623824896,
+        "reasons": [],
+        "hold": null,
+        "stock": null,
+        "floor": 100000000000,
+        "load": 1.6763,
+        "max_load": 20,
+        "percent": 63,
+        "lean_lock": "free",
+        "scratch_lock": "free",
+        "blocked": [],
+        "self_MiB": [
+          25.67,
+          15.66
+        ],
+        "free_inactive": 12458196992,
+        "compressor": 9243049984,
+        "job": "Windows experiment",
+        "ordinary": true,
+        "refused": []
+      },
+      "command": "/usr/bin/sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))(deny network-inbound (local ip \"*:*\")) /Applications/Wolfram Engine.app/Contents/Resources/Wolfram Player.app/Contents/MacOS/WolframKernel -noinit -noprompt -script Windows.wls",
+      "inputs": {
+        "Fixed50.wl": "aea74e8f020bb8f9df9966ad1d7311f7605add51cbb230b1707e98e39ad614d7",
+        "Final/Arcs.json": "7a1f9fbf5674765f6330b4aabebf1378d527f7967023f44cf0a98433c41d2426",
+        "Final/Reader106.json": "bd6408f357dd3a3463ea6ee1e2e8311effa410ff8945c2ce4b126b6addd0c061",
+        "Windows.wls": "a04661ffe85a9376c9d85216895cfd0baa1a5b1b9ab6db1504f007fe4c5019ce"
+      },
+      "metrics": {
+        "peakRSSMiB": 179.2,
+        "footprintMiB": 137.3,
+        "seconds": 2.99,
+        "samples": 133,
+        "maxGapMs": 24.117041,
+        "maxSwapMiB": 4122.2,
+        "minFreeInactiveMiB": 11808,
+        "peakCompressorMiB": 8814
+      },
+      "output": "\"ENGINE \"\"15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)\"\" \"\"MacOSX-ARM64\"\n\"Fixed 50 windows 321 271 246 9574 105762 16 31 OK\"\n",
+      "outputSHA256": "dee4a2164f14f3a84c55264af9c0f3587bd23d0c1d0fd46e9615270e798845b6",
+      "localTraceSHA256": "6a27a857d93a0be22c785c95a7e3d240108ce94b30b51818c64990e12a83fddb"
+    }
+  ]
+}

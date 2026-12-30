@@ -1,0 +1,59 @@
+{
+  "version": "15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)",
+  "kernelSHA256": "1a8535af2d598d1ecfb8c72056c9db8d1e2bf8773535431e285ee866924c696e",
+  "revision": "cd5081c75dc7eb336c8f6abc9fe9923bb56f4cc1",
+  "physical": "4f92b1d7ab2c533ae4a94cc52ecaa295412132b8",
+  "science": "e10f881b682adf3fd03bf69da17210ad4b8ba241",
+  "jobs": [
+    {
+      "job": "CubeEight",
+      "at": "2026-12-27T11:16:04.528400+01:00",
+      "admission": {
+        "at": "2026-12-27T11:16:04.528400+01:00",
+        "pressure": 1,
+        "free": 234491342848,
+        "swap": 4322492416,
+        "allocated": 5368709120,
+        "rise": 0,
+        "drop": 3563520,
+        "reasons": [],
+        "hold": null,
+        "stock": null,
+        "floor": 100000000000,
+        "load": 1.5674,
+        "max_load": 20,
+        "percent": 48,
+        "lean_lock": "free",
+        "scratch_lock": "free",
+        "blocked": [],
+        "self_MiB": [
+          25.66,
+          15.67
+        ],
+        "free_inactive": 9022013440,
+        "compressor": 14400225280,
+        "job": "CubeEight experiment",
+        "ordinary": true,
+        "refused": []
+      },
+      "command": "/usr/bin/sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))(deny network-inbound (local ip \"*:*\")) /Applications/Wolfram Engine.app/Contents/Resources/Wolfram Player.app/Contents/MacOS/WolframKernel -noinit -noprompt -script CubeEight.wls",
+      "inputs": {
+        "Fixed50.wl": "aea74e8f020bb8f9df9966ad1d7311f7605add51cbb230b1707e98e39ad614d7",
+        "CubeEight.wls": "f5ecdc1c1bf4fb31b5b39a88c7835e452f92e253c50bde66303e70d4bd6b9589"
+      },
+      "metrics": {
+        "peakRSSMiB": 326.5,
+        "footprintMiB": 284.4,
+        "seconds": 20.25,
+        "samples": 868,
+        "maxGapMs": 24.046875,
+        "maxSwapMiB": 4122.2,
+        "minFreeInactiveMiB": 8253,
+        "peakCompressorMiB": 13733
+      },
+      "output": "\"ENGINE \"\"15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)\"\" \"\"MacOSX-ARM64\"\n\"Fixed 50 cube 8 66 128 256 1024 1792 6561 OK\"\n",
+      "outputSHA256": "2cf9552411d0d817e042ef1585c92472f5e50d41c7b759d44a9da93cb158dd43",
+      "localTraceSHA256": "fd9708dd8b07e42d7ec6e36df9e1177f1331746e7ca80697ad6113c284922b58"
+    }
+  ]
+}

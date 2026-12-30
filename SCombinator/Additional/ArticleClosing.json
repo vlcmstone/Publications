@@ -1,0 +1,1 @@
+{"axioms": {"ArticleClosing.complete": ["propext"], "ArticleClosing.exactMoves": ["propext", "Quot.sound"], "ArticleClosing.step": ["propext"]}, "direct": {}, "object": "972db9b546c98ac3f03235cf111d567cd108574b81c142a501626d5456266c68", "source": "2853591b973c286650f65221367223377f173c401a51201a71820d2a37a5fed7"}

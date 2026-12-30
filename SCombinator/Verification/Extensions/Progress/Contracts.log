@@ -1,0 +1,4 @@
+'Contracts.finiteDepth' does not depend on any axioms
+'Contracts.output' does not depend on any axioms
+'Contracts.capacity' depends on axioms: [propext, Quot.sound]
+peak RSS 625.7 MiB, footprint 107.8 MiB, 0.5 s, exit 0

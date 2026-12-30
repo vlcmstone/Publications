@@ -1,0 +1,73 @@
+{
+  "name": "empty",
+  "budget": 70000000,
+  "cap": 33554432,
+  "interruption": {
+    "i": 33554432,
+    "bytes": 6373192,
+    "pages": 98,
+    "depth": 14275577,
+    "indexResidues": [
+      2942,
+      1131614085,
+      1311164479
+    ]
+  },
+  "N": 65342898,
+  "growth": 2100464105,
+  "first": 65342770,
+  "sealed": 65342770,
+  "flat": 65342770,
+  "after": 128,
+  "raw": "",
+  "summary": [
+    {
+      "i": 65342770,
+      "depth": 27798372,
+      "word": "",
+      "steps": 32,
+      "thingsPrinted": 0,
+      "mostNested": 27,
+      "flat": 0,
+      "deep": {
+        "rank": 7,
+        "path": "RLRRLRRLRRLRRLRRLRRLRRLRRRR",
+        "flat": false,
+        "before": "",
+        "after": "",
+        "wasFlag": false,
+        "isFlag": false
+      },
+      "notes": [],
+      "addressResidues": [
+        2916,
+        4208621922,
+        3517783752
+      ]
+    },
+    {
+      "i": 65342898,
+      "depth": 27798424,
+      "word": "",
+      "steps": 32,
+      "thingsPrinted": 0,
+      "mostNested": 8,
+      "flat": 0,
+      "deep": {
+        "rank": 6,
+        "path": "LRRRRRRR",
+        "flat": false,
+        "before": "",
+        "after": "",
+        "wasFlag": false,
+        "isFlag": false
+      },
+      "notes": [],
+      "addressResidues": [
+        2946,
+        2817053671,
+        2047435703
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<div class="lab"><small>Live · Computed in this browser</small>
+<h3>Try the rule yourself</h3>
+<p>Choose x above and contract the redex. The trees use only S and application.</p>
+<button type="button" class="primary" id="literal">Contract once</button>
+<samp id="literalOut" aria-live="polite">Ready for one literal step.</samp>
+<h3>How long do the tapes look alike?</h3>
+<p>Build the three seeds and run them side by side. Find the first change in growth, the first different parity and the first different reader state for each pair.</p>
+<div class="buttons"><button type="button" id="race" class="primary">Find first differences</button><button type="button" id="halt" disabled>Stop</button></div>
+<p class="mute" id="progress" aria-live="polite">Up to 316,065 actual head steps per tape. No saved answers enter this calculation.</p>
+<div id="events"></div>
+<details><summary>How can a browser do this?</summary>
+<p>Each step builds one application and keeps the remaining arguments on a stack. Both occurrences of x point to the same immutable tree. To compare growth, subtract the counts of corresponding copies. At a paired application add the two child differences. Equal counts cancel, even when the totals have thousands of digits. If a necessary comparison cannot be justified, the run stops.</p>
+<p>The parity calculation is separate. At each application add the child parities modulo two. The reader receives only the parity of the copied argument minus one. Its state can change long before any digit is emitted.</p></details>
+<h3>Inspect one seed in detail</h3>
+<p>Build a fresh seed for the scanner. Inspect individual steps or advance to a chosen step. All leaf counts are exact integers. Long runs show the most recent 64 bits.</p>
+<div class="buttons"><select aria-label="Live tape" id="pick"><option>110</option><option>111</option><option>100</option></select>
+<button type="button" id="make" class="primary">Build / reset</button><button type="button" id="one" disabled>+1</button><button type="button" id="many" disabled>+16</button></div>
+<div class="buttons"><select aria-label="Target step" id="target"><option>64</option><option>256</option><option>1024</option><option>4096</option><option>16384</option><option>65536</option></select>
+<button type="button" id="reach" disabled>Run to step</button><button type="button" id="cancel" disabled>Stop</button></div>
+<samp id="machine" aria-live="polite">Choose a tape and build its seed.</samp>
+<p class="mute" id="observe">The structural and parity readers work independently. This short run cannot certify a final answer.</p>
+</div>

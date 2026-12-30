@@ -1,0 +1,988 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{iftex}
+\ifPDFTeX
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\fi
+\usepackage[utf8]{inputenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,fancyvrb,longtable,booktabs,hyperref}
+\hypersetup{pdftitle={Universal Computation by Head Reduction of the S Combinator Alone},pdfauthor={Tommy Goguely},hidelinks}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.75pt}\emergencystretch=3em
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1}
+\setlength{\headheight}{14pt}
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newcounter{result}
+\newcommand{\result}[3]{\par\addpenalty{-200}\refstepcounter{result}\label{#2}\textbf{#1 \theresult\ (#3).}\nobreakspace}
+\newcommand{\plate}[1]{\refstepcounter{figure}\label{#1}\textbf{Figure \thefigure.}}
+\newcounter{paperTable}
+\newcommand{\tabname}[2]{\par\refstepcounter{paperTable}\label{#1}\textbf{Table \thepaperTable.} #2\par\nobreak}
+\begin{document}
+\lefthyphenmin=3 \righthyphenmin=3 \hyphenpenalty=1800
+\title{Universal Computation by Head Reduction\\of the S Combinator Alone}
+\author{Tommy Goguely\\\small Independent Researcher, France\\\small goguely.tommy@gmail.com}\date{\small 30 December 2026}\maketitle
+\subsection*{Abstract}
+The S combinator never erases an argument. How can a computation finish if the term keeps reducing forever? We show that ordinary head reduction of S alone computes every partial computable function on binary words. On our terms it coincides with elementary leftmost-outermost reduction.
+
+We represent memory by the answers it gives to future queries. One fixed interpreter takes a program and its input, encoded in constant blocks. A local rule reads successive output bits from the parity of leaf-count increments alone. Each reported bit is irrevocable, yet even a long silence need not mean that the word is complete. The infinite streams obtained by this rule from finite closed terms are exactly the computable binary sequences.
+
+If the program halts, the tree permanently retains the word already sent. Two readers agree at every step. One tests the tree and descends a single path. The other is a finite-state transducer reading only the parities. Both first validate the word just before the unique contraction of zero growth. A signature of eleven parity bits confirms completion twelve steps later.
+
+With alternative instructions the same compiler realizes branching computations. In a persistent view each contraction reveals at most one new address, and independent events form physical hypercubes.
+
+The Lean kernel and Nanoda checked the functional characterization for the specified 828-state interpreter and, in a separate export, principal branching results. The progressive observation law has a separate paper proof.
+
+\subsection*{What counts as a computation?}
+Wolfram's challenge [1] asks whether a single rule on trees can emulate a universal machine. Normalizability for S is decidable [3]. Every seed in our theorem keeps reducing. To compute a partial function we therefore need an event that can be recognized in finite time when the answer exists and that never occurs otherwise.
+
+\textbf{How can a write undo an earlier write?}
+Push a zero onto a stack holding a one, then pop it. The next query must return one again. It need never recover the old tree. A new layer answers some queries itself and passes others to an older layer. Even a failed test may build a tentative update. Which continuation the test returns determines whether a later query reaches that update. The unused structure remains in the term.
+
+\textbf{Who chooses the next instruction?}
+The encoder writes fixed blocks. Reduction follows the left spine. A test and its continuations are themselves S trees, and their interaction directs the next call.
+
+The head redex is first in the conventional leftmost-outermost order used by default in CombinatorStep [2]. The observer never chooses a step. Can a finite reader recover the answer under this order [10, \S{}10.3]? Section 13 checks both the single descent and the prescribed order of the input blocks.
+
+\textbf{When is a word complete?}
+Consider two programs that both send \(001\). One halts and the other runs silently forever. Every digit already sent is correct in both cases. Only the first computation should let us return \(001\) as a finished word. To see the distinction in its simplest form, compare a program that halts without sending a bit with a silent loop. The former returns \(\epsilon\), the latter has no answer.
+
+Our interpreter records each outgoing digit in a journal. At halt it consumes the journal backwards, prepending a block at each step. For \(001\) the successive words are \(1,01,001\). The answer now lies behind an active prefix that can supply its own arguments forever. This separation both protects the word and gives the continuing computation a characteristic rhythm. It lets us ask a more stringent question. Could someone who saw only one bit of growth per step identify the same word at exactly the same instant?
+
+\textbf{Reading the proof.} Sections 2--5 implement memory by its answers to future queries. Sections 6--7 simulate a file and then a producer. The tape proof begins at \emph{The two boundaries} in Appendix E. Sections 8--10 identify the answers on the same run. For output before termination see \S{}9 and the first part of Appendix E. Independent branches and simulation cost are treated in \S{}11 and Appendices C--D.
+
+\section*{1. Statement}\addcontentsline{toc}{section}{1. Statement}
+Let \(\mathrm{Tree}\) be the free algebra on the nullary symbol \(S\) and an ordered binary application. Application associates to the left. The spine of a tree is its unique presentation \(S a_1\cdots a_m\). A head step is defined for \(m\geq3\). It sends
+
+\[S f g x\,\Gamma\longmapsto f x (g x)\,\Gamma .\]
+An unrestricted step uses the same rule in any one hole. Write \(s\to^*t\) for its reflexive transitive closure. Let \(L\) count leaves. The parity trace of the head sequence \(t_0,t_1,\ldots\) is the binary stream \(b_j=(L(t_{j+1})-L(t_j))\bmod 2\).
+
+Throughout, H contracts the saturated prefix even when there are further arguments. LO visits a node before its children, visiting the left subtree first, and contracts the first occurrence of the exact pattern. The larger spine itself is not a redex when it has more than three arguments. Its saturated prefix is the first redex in that traversal. LO can continue elsewhere when H is undefined. For instance \(S(SSSS)\) has no head step, but LO contracts its argument. We prove that this exception is never encountered here.
+
+\par\smallskip
+See p.~\pageref{sampledispatch} for a worked instruction and \S{}12 for experiments and formal scope.
+\input{Figures/Guide}
+\result{Theorem}{main}{Universal computation by head reduction}There are three fixed linear contexts \(C,C_0,C_1\), a closed tree \(Z\), one fixed deterministic interpreter file \(p\), a structural observation \(R\) and a finite letter-to-word transducer \(D\) with the following property. Here linear means that the hole occurs exactly once. For a channel word \(w=u_1\ldots u_m\), put
+
+\begin{equation}\label{seed}E(w)=C[C_{u_1}[\cdots C_{u_m}[Z]\cdots]].\end{equation}
+The channel for the theorem contains the fixed file, a separator and a framed input. A length prefix delimits a producer description \(v\). Each input bit occupies one fixed 26-bit block, followed after the whole input by a constant trailer (\S{}7). An arbitrary channel still defines a tree by \eqref{seed}, but need not encode a machine run. The test for success in \(R\) is a regular tree predicate. A separate scan of the spine reads the marked letters and extracts the data at fixed offsets. Even the empty word requires a successful test.
+
+\textbf{Producers.} For every deterministic binary producer with description \(v\) and every word \(x\), the tree \(E(w(p,v,x))\) has an infinite head sequence. A fixed finite window rule on growth parity reports its successive output bits exactly once, in order. Write \(P_i\) for the word reported in the first \(i\) steps. The structural answer and the committed output of \(D\) are simultaneously undefined until validation. A first validation exists if and only if the producer halts. From that date on both answers equal the entire output, and \(P_i\) no longer changes. A finite prefix followed by infinite silence need never be validated.
+
+\textbf{Functions.} For each partial computable function \(f\) on binary words there is a producer description \(v\), effectively obtained from a program for \(f\), such that for every input \(x\) the tree \(a=E(w(p,v,x))\) has an infinite head sequence. Each of the following relations in \(x,y\) is exactly \(y\in f(x)\).
+
+1. Some term of that sequence has \(R(t)=y\).
+
+2. On some finite prefix of the parity trace, \(D\) has emitted \(y\) followed by the commit symbol.
+
+3. Some \(t\) with \(a\to^*t\) has \(R(t)=y\).
+
+For each fixed legal producer description, as the input varies, these three relations coincide and form the graph of a partial computable function. The first structural success and the first commit coincide. If they first occur at time \(j\), the step \textbf{from} \(t_j\) is the unique head step of zero growth. All unrestricted descendants of an answering tree reachable from \(a\) give the same answer. On divergence there is no such tree and every head step has positive growth. The leftmost outermost sequence agrees term for term with the head sequence.
+
+\result{Corollary}{parity}{Agreement at every step from growth parity alone}One fixed transducer \(D\) works for all the producers in Theorem~\ref{main}. It writes to an append-only output tape which it cannot read. Define \(\widehat D(u)\) to be \(\bot\) until the first commit in the output on \(u\), and thereafter the word preceding that commit. Write \(R(t)=\bot\) when the structural test fails. For every compiled input of that theorem,
+\[
+ R(t_j)=\widehat D(b_0\cdots b_{j-1})\in\{\bot,P_j\}\qquad(j\geq 0).
+\]
+At zero the prefix is empty. If a value first appears at \(j\), it persists and the unique flat step is \(t_j\to_H t_{j+1}\). The reader has not received \(b_j\). On divergence both sides remain \(\bot\).
+
+\textbf{Stream corollary.} The infinite streams of data events are precisely the computable binary sequences, even when the converse ranges over all finite closed trees with infinitely many data events. The search proving this converse in \S{}9 assumes productivity only for the given tree.
+
+The proof has one common hypothesis about the compiled memory. We prove its laws once, then use them for the transcript, the branching simulation and the timing arguments. The same file implements both types of output. This order matters because no timing estimate or observation of a completed run is used to establish a memory law.
+
+The index, the input and the program file play different roles (\S{}7). Of the two completed observations, one reads a single tree and the other a history without trees. Their common value is either unknown or a word, including the empty word. Order these values by placing \(\bot\) below every word and leaving distinct words incomparable. For branching computations the corresponding order is inclusion of partial maps from addresses to labels. In both cases new information must extend what is known. A provisional output bit is not yet a fact in this order.
+
+\section*{2. Two uses of the same argument}\addcontentsline{toc}{section}{2. Two uses of the same argument}
+A direct count gives
+
+\[L(fx(gx))-L(Sfgx)=L(x)-1 .\]
+The same difference holds inside any one hole. In particular a flat step duplicates exactly the leaf \(S\). Also \(H(u\,\Gamma)=H(u)\,\Gamma\) whenever the step on \(u\) exists. Thus a computation can keep a suffix forever without consulting it. All the suffixes in the proof are real parts of the tree.
+
+Here are the basic open identities. They give a short way to check the construction by hand. Put \(O(x)=Sx\), \(D_2=O^2\), \(\delta=O^3\), \(T=SS\), \(F=TS\), \(W_0=\delta(S)\), and set
+
+\begin{Verbatim}[fontsize=\footnotesize]
+t(x) = T x                   s(x) = O(t(x))
+d(x) = O(W0 x)               e(x) = O(S F x)
+rho(p,z) = S (s(p) d(S)) d(z)
+cell(h,x) = delta(h) t(O(x))
+view(x,y) = y (t(O(x)) y)
+\end{Verbatim}
+Write \(u\succ v\) when finitely many head steps yield \(v\) followed by a list of additional arguments. Each derivation keeps the list, even when it is omitted from the notation. It can be followed by the next derivation because of the suffix law. The length in this notation may be zero. For the left interface use requests \(t(z),\rho(p,z)\). For the right interface use \(d(z),e(z)\). Say that \(u\) represents \(v\) on a side if \(u a\succ v a\) for every admissible request \(a\) on that side. The relation is oriented and transitive.
+
+Three head steps give \({\rm cell}(h,x)y\succ h\,{\rm view}(x,y)\). The table gives the representative for each of the four future requests. The number in parentheses is the head length.
+\tabname{projections}{Projection of the new carrier under the four requests.}
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}p{0.3026\linewidth}p{0.1469\linewidth}p{0.1469\linewidth}p{0.1469\linewidth}p{0.1469\linewidth}@{}}\toprule
+New carrier & \(t\) & \(\rho\) & \(d\) & \(e\)\\\midrule\endhead
+\({\rm view}(x,t(y))\) & \(x\) (9) & \(x\) (11) & \(y\) (11) & \(y\) (10)\\
+\({\rm view}(x,d(y))\) & \(y\) (7) & \(y\) (9) & \(x\) (18) & \(x\) (17)\\
+\({\rm view}(x,e(y))\) & \(y\) (6) & \(y\) (8) & \(y\) (15) & \(y\) (13)\\
+\bottomrule\end{longtable}\endgroup
+For example, write \(v=t(O(x))\). The complete cell reduction, with no suffix suppressed, is
+
+\[S(S(S h))v y\to S(S h)y(vy)\to S h(vy)(y(vy))\to h(y(vy))((vy)(y(vy))).\]
+Thus the displayed head call is a prefix. The final extra argument must be retained. In the rest of the proof the prefix relation is used throughout.
+
+Each entry can be verified by the following rule on open spines. Replace the first three arguments \(f,g,x\) of an \(S\)-headed spine by the spine of \(f\) followed by \(x,gx\), and retain the old suffix. Stop after the indicated number of replacements. Compare the prefix with the displayed representative applied to the original request. No step contracts a variable. Substitution therefore preserves the reductions. Later we use separate facts about the arguments in their suffixes.
+
+A carrier represents a list on a given side if it represents the chosen bottom for an empty list or a cell with the correct head and a representative of the remaining list on that side. The two sides of one carrier may have different witnesses.
+
+\result{Lemma}{consult}{Consultation}If a side represents a nonempty list with head \(h\) and remaining carrier \(x\), every request \(a\) for that side leads to the prefix \(h\,{\rm view}(x,a)\). Indeed the definition first supplies \({\rm cell}(h,x)a\), and the three-step identity applies in front of its suffix. In the table take \(y\) to be the \emph{whole} old carrier. A request \(t(y)\) then passes the left tail and the old right side to \(h\). A request \(d(y)\) passes the old left side and the right tail. A request \(e(y)\) passes both old sides. In each case compose the relevant table entry with the old representative on that side. This is a one-way simulation under the listed requests. Arbitrary substitution into an unrelated context is unnecessary.
+
+\textbf{One consultation, two projections.}
+Let the current carrier \(y\) have lists \(l,h::r\), with \(x\) representing the right tail. The next command is \(h\) in both rows.
+\[
+\begin{array}{c|c|c|c}
+\text{request}&\text{carrier passed to }h&\text{left witness}&\text{right witness}\\ \hline
+d(y)&{\rm view}(x,d(y))&y\ (l)&x\ (r)\\
+e(y)&{\rm view}(x,e(y))&y\ (l)&y\ (h::r)
+\end{array}
+\]
+Here parentheses give the list witnessed, not an application. Only the first of these two requests consumes the right entry logically. In either reduction the residual argument displayed above stays in the suffix. Define
+
+\begin{Verbatim}[fontsize=\footnotesize]
+I(k,[]) = k                     I(k,b::v) = D2(I(k,v)) b
+A = S F T                       base = S (S T S) S
+B = I(base,[W0])                G = I(base,[O(F)])
+put(k,h) = I(k,[S,T,delta(h)])      op(k,w) = foldl put k w
+\end{Verbatim}
+The same open-spine check gives \(Au\succ u\,t(u)\), \(Bu\succ u\,d(u)\), \(Gu\succ u\,e(u)\) in 3, 25 and 22 steps respectively, and \({\rm put}(k,h)u\succ k\,{\rm cell}(h,u)\) in six. Applying the table gives the following calculus on a command and two lists, written \([k,l,r]\). A list beginning at the left of a juxtaposition is a prefix.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+[op(k,w),l,r]   ->  [k,w l,w r]
+[A,h::l,r]      ->  [h,l,r]
+[B,l,h::r]      ->  [h,l,r]
+[G,l,h::r]      ->  [h,l,h::r]
+\end{Verbatim}
+Repeated installation places the first command of \(w\) on top. With left bottom \(q\) and right bottom \({\rm cap}(p)=d(S)\,O(s(p)d(S))\), \(A\) on an empty left list returns \(q\,t(u)\), retaining the right list. On two empty lists \(B\) returns \(q\,\rho(p,u)\). Indeed \({\rm cap}(p)d(u)\succ u\,\rho(p,u)\) in fourteen steps. We call these exits negative and positive. Induction on a finite list derivation now realizes it by actual head steps. This proves an implication for finite derivations, with no totality assertion for arbitrary triples.
+
+Write \(X\Rightarrow Y\) for zero or more applications of the four list rules, excluding exits. An installation of a word abbreviates its individual puts in reverse order. We count one list step per put. Neither this count nor the number of arrows is a count of S contractions.
+
+\textbf{Suffix lemma.} Suppose a finite derivation by the four displayed rules takes \([k,l,r]\) to \([k',l',r']\). Then for any lists \(U,V\) the same instructions take
+\[
+ [k,lU,rV]\ \Rightarrow\ [k',l'U,r'V].
+\]
+Indeed installation prepends the same word on both sides. A left pop takes its letter from the displayed left prefix, a right pop or peek from the displayed right prefix. In each case the new prefixes are precisely those in the original derivation. Induct on its length, including length zero. The same proof tracks individual occurrences. Thus two such paths compose by treating the remaining packets as tails, even when the last command of the first law is the next request. That request is pending. Executing it requires a new premise. In particular the empty-left exit for \(A\) requires \(U=[]\), and the two-bottom exit for \(B\) requires both tails empty. Neither exit is a fifth prefix rule.
+
+\textbf{Delivery of a continuation.} Put \(X[U,V]=[k,lU,rV]\) for \(X=[k,l,r]\). Write \(X\Downarrow(-,w)\) if \(X\Rightarrow[A,[],w]\), and \(X\Downarrow(+,[])\) if \(X\Rightarrow[B,[],[]]\). These are the only outcomes we define. Some triples have neither. The output here is a residual right list, distinct from the eventual binary answer. For fixed commands and fixed parameters define
+\[
+ X\Vdash Y\quad\Longleftrightarrow\quad
+ \forall U,V,\sigma,w,\quad
+ Y[U,V]\Downarrow(\sigma,w)\ \Longrightarrow\quad
+ X[U,V]\Downarrow(\sigma,w).
+\]
+Quantification is over finite command lists and the two exit signs. Only terminating continuations are tested. With a representation hypothesis, fix its witnesses first and quantify only over the continuations specified by the interface.
+
+\textbf{Composition and cuts.} Both relations compose and allow common tails. For paths use concatenation and the suffix lemma. For delivery compose the implications and absorb the new tails into \(U,V\) by associativity. A path gives delivery by prefixing the requested derivation. Uniform instances of either proof may be substituted whenever their premises hold. This permits adjoining a suffix, not replacing an arbitrary subterm by a behaviorally equivalent one.
+
+The converse fails. Putting \(X=[{\rm op}(A,[B]),[],[]]\) and \(Y=[B,[],[]]\), installation and two pops give \(X\Rightarrow Y\). They are forced even with tails, so \(Y\Vdash X\) as well. Yet \(Y\) has no internal step. Delivery alone specifies neither an intermediate carrier nor a length or a parity trace.
+
+There is one useful way to recover a literal cut. If \(X\Vdash Y\) and \(Y\Downarrow(-,w)\), then \(X\Rightarrow[A,[],w]\) by definition. Thus
+\[
+ X[U,[]]\Rightarrow[A,U,w]
+\]
+with every occurrence of \(U\) untouched. First derive the exit with that tail absent, then append it to the path. This will isolate a particular cell in Appendix B.
+
+\section*{3. A conditional return without erasure}\addcontentsline{toc}{section}{3. A conditional return without erasure}
+Let \(p_*\) denote the fixed controller tree and \(q\) its suffix after a row. Write
+
+\begin{Verbatim}[fontsize=\footnotesize]
+save(q) = S O(T) D2(I(q,[T]))
+Y(q,x) = save(q) s(x)           K(h,y) = W0 D2(h) s(y)
+line(Q,h,q) = I(Q,[S,save(q),T,S,W0 D2(h)])
+ret(y,r) = s(y) r
+\end{Verbatim}
+In ten steps \({\rm line}(Q,h,q)t(x)\succ Q\,K(h,Y(q,x))\). The left projection is empty with this new bottom. The right projection still represents \(x\). With \(y=Y(q,x)\) the two exits \(r=t(z),\rho(p_*,z)\) give \(K(h,y)r\succ h\,{\rm ret}(y,r)\) in eleven and thirteen steps respectively. The right projection of the returned carrier still represents \(x\). The identity can be checked on the two right requests of \S{}2.
+
+Suppose \(h\) exits negatively on empty lists and returns \(w\). Appending any right suffix \(r_0\) to such a derivation leaves all the operations unchanged and gives \(w r_0\) at exit. Every right pop or peek in this finite derivation already has its operand in the displayed right list. By the suffix lemma the same path reaches the negative exit with the appended suffix untouched. A tentative layer has therefore been built even on a failed question. Denote the tentative new carrier by \(x'\). Direct expansion gives
+
+\begin{equation}\label{return}\begin{aligned}  {\rm ret}(y,t(z))\,t(x')&\succ y\,t(x')\succ q\,t(s(x)t(x')),\\  {\rm ret}(y,\rho(p_*,z))\,t(x')&\succ p_*\,t(x'). \end{aligned}\end{equation}
+\result{Lemma}{update}{Conditional update}The right projection of \(s(x)t(x')\) represents \(x\). In the first line of \eqref{return}, a failed row consults the old memory at the next row. In the second, a successful row consults the new memory at the first row. Both statements concern future answers and allow the physical remains of the unused computation.
+
+Replacing \(h\) by \(S h m\) places \(m u\) after \(h u\) on the call with carrier \(u\). Replacing it by \(S h_0 h_1\) places \(h_1u\) after \(h_0u\). This is the only branching operation. On the unfolded tree the two occurrences have distinct positions. The head sequence follows the first.
+
+\section*{4. Memory without erasure}\addcontentsline{toc}{section}{4. Memory without erasure}
+A memory is characterized by the answers it gives to future queries. Consider again the stack initially holding \(1\). Rather than looking for a distinguished subtree containing the current top, ask what a top test will receive. Its entry point, called a \emph{port}, is a short sequence of commands. Each layer routes the request to an older port and leaves an edit to be performed on the answer.
+
+\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{Figures/Memory.pdf}\par
+\raggedright\small
+\plate{memory} A write changes the answer to a future query. Test for zero on a stack holding one. The test fails. Push zero and it succeeds. Pop once and it fails again.
+Read each panel down to the old stack and back up through the pending edits, oldest first. Brackets give the logical stack, top first. Both earlier layers remain in the term. The arrows summarize sequences of reductions.
+\end{minipage}
+
+In panel B the edit replaces the spare at the front of the answer by a spare and the digit for \(0\). In C it consumes that spare and one digit and restores a spare. The same test now sees \(1\) again. The writer builds a tentative layer in either case. The return in \S{}3 determines whether the next question reaches this layer or the old port. No external choice or erasure is required.
+
+The port promises a result to any admissible continuation. We shall work backwards from that result to obtain a derivation on the stored representation. For example, write \({\rm skip}(v,n)\) for \([A,B^n,v]\Vdash[A,[],[]]\). Adjacent skips add by composition with the unspent requests and the second block as tails. If a cost or a surviving occurrence matters we also give the paths that realize the skips.
+
+\subsection*{Digits and ports}
+To use a stack we need only know what happens when we ask for it. To measure a search we shall also need the route taken by the request. We keep those obligations separate. A port is an implication about future calls. In full, for port word \(P\), physical list \(r\) and logical contents \(w\), the contract for each left continuation \(l\) is
+\[
+ [A,l,w]\Downarrow(\sigma,v)\quad\Longrightarrow\quad
+ [A,P l,r]\Downarrow(\sigma,v).
+\]
+Here \(w\) includes its chosen bottom. We vary the left continuation only. The suffix lemma applies separately to explicit paths with free tails. The logical contents start with a spare A. All positions, lanes and offsets in the following layout start at zero.
+
+The five logical stacks are \(Y,R,L,Q,X\), in this order. A physical port at phase \(p\) and stack \(j\) is the left word \(B^{50+o(p,j)}G\). Here \(o(p,j)\) is the sum of the widths of earlier stacks. In particular \(o(p,5)\) is the total width of all five accesses. A width is seven if some edge entering that phase can push on that stack and two otherwise. The port contract is that any continuation valid on a spare \(A\), the current digits and their bottom can be pulled back along the port. No equality of the old and new storage trees is required.
+
+A digit is the concatenation of the two fragments in its row. In this display \(K[v]\) abbreviates \({\rm op}(K,v)\), brackets denote lists, and powers denote repetition.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}p{0.1869\linewidth}p{0.3471\linewidth}p{0.3560\linewidth}@{}}\toprule
+Digit & First fragment & Second fragment\\\midrule\endhead
+0 & \([B[B[B],G,A]]\,A^3\) & \([A[A[B[B]],G,A]]\,A^5\)\\
+1 & \([A[B[G,B]]]\,A^4\) & \([A[B[B[B]],G,A[A]]]\,A^4\)\\
+\bottomrule\end{longtable}\endgroup
+A fragment with parameters \((n,i,j)\) is skipped with \(n\) letters \(B\). A retained call \(G\) passes to a retained call on the suffix with an extra left word \(v\). Running \(A\) with \(v\) on the left turns a right stock \(A^i\) into \(A^j\). In table order the triples are \((2,1,1),(3,1,1),(2,2,1),(3,1,2)\) and the extra words are \([A],[A],[B],[A[A]]\). These four claims follow by replacing the leading command using the four rules of \S{}2 until the required free tail is met. Thus a whole digit costs five requests. At its beginning the stock is one. Two requests inside it the stock is \(1+b\). At the next digit boundary it is one again. In short, for bit \(b\) the stocks at offsets \(0,2,5\) are \(1,1+b,1\).
+
+For specificity define
+
+\[{\rm tile}(h,s,k)=[B[M_B(h+s+1),G,B,A[A^s]]]\, B^s A^{h+1+k-s}.\]
+The homogeneous lists used here are defined by the recurrence in the next subsection. Inside a bracket a list argument such as \(M_B(n)\) is spliced in. The internal bottom consists of tiles \((1,0,2),(2,1,3),(3,2,3)\), then \(A\), then the shared suffix. The other bottoms have tiles \((1,1,2),(2,0,3),(2+e,2,3)\), followed by \(A\). Use \(e=1\) before the tape and \(e=0\) at its end. These small lists can be checked with the same rules. They give a stock of one on entry. At offsets two and five an empty internal stack gives two at both tests. A tape or file bottom implements an implicit zero where required. The extra letter on the third tile before the tape accounts for the suffix. This implements the empty cases with finite terms.
+
+Here are explicit small checks for the bottoms and digits. They also disambiguate how an empty suffix is handled. For a row with fragment \(w\), extra word \(v\) and integers \(n,i,j\), verify the three segments
+
+\[[A,B^n,w]\Rightarrow[A,[],[]],\quad  [G,[],w]\Rightarrow[G,v,[]],\quad  [A,v,A^i]\Rightarrow[A,[],A^j].\]
+The three counts give the exact number of \textbf{list} steps, charging one step per installed command. For the check, if the active term is \({\rm put}(k,h)\), push \(h\) onto both lists and continue with \(k\). Otherwise use the corresponding one of \(A,B,G\). Never borrow a command from a free tail. This finite check establishes the paths, hence also the corresponding deliveries by induction on the count. Here \(a_m=A[A^m]\).
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}p{0.2581\linewidth}p{0.1691\linewidth}p{0.2136\linewidth}p{0.2492\linewidth}@{}}\toprule
+Fragment & \(n,i,j\) & \(v\) & Counts\\\midrule\endhead
+first of 0 & 2,1,1 & \([A]\) & 23,37,1\\
+second of 0 & 3,1,1 & \([A]\) & 38,63,1\\
+first of 1 & 2,2,1 & \([B]\) & 26,42,2\\
+second of 1 & 3,1,2 & \([a_1]\) & 46,77,3\\
+tile 1,1,2 & 2,1,1 & \([B,a_1]\) & 33,52,5\\
+tile 1,0,2 & 2,2,1 & \([B,A]\) & 24,37,3\\
+tile 2,0,3 & 3,2,1 & \([B,A]\) & 30,45,3\\
+tile 2,1,3 & 3,2,2 & \([B,a_1]\) & 39,60,5\\
+tile 2,2,3 & 3,1,2 & \([B,a_2]\) & 48,75,7\\
+tile 3,2,3 followed by \(A\) & 4,1,2 & \([B,a_2]\) & 54,83,7\\
+\bottomrule\end{longtable}\endgroup
+For example, the last row transforms a suffix of stock one into stock two. Following it backwards through the middle and first internal tiles gives two and then one. For the ordinary bottom the middle tile gives one and the first again gives one. At the final tape bottom \(G\) on the last \([A]\) immediately gives stock one. For a skip ending \textbf{before} the spare, the last tile alone takes three requests in 52 list steps. Thus one may share a suffix without identifying the questions asked at different addresses.
+
+After a retained call, \([A,[B,B],A^i]\) exits positively for \(i=1\) and negatively for \(i=2\). Number the ranks from zero. Rank zero always succeeds. Rank one tests for a zero at the top of the stack, treating an empty \(R\) or \(X\) as zero and failing on the other empty stacks. Rank two tests presence. Rank three, used on nonempty \(R\) during loading, performs the rank-one test after skipping one digit. The rank offsets are \(0,2,5,7\). The last one tests the low value of a second digit in the loading phase. The presence test at five is independent of the value. In a row using it to select a one, the preceding zero test has already failed. Account for the spare by adding one to each offset. Removing one or two digits consumes six or eleven requests and replaces the spare. The new digit for a push is produced by an emitter. In the four ordinary cases, keep and pop use \(A[A]\), while a push uses \(A[v\,{\rm digit}(b)]\) with \(v=[A,A[A,A]]\) for zero and \(v=[A[A,A],B,A]\) for one. The four list rules give exactly a spare followed by the pushed digit, or just a spare when no digit is pushed. Starting with \(A\) and the emitter as sole left command, the segment to \(A\) with empty left list and that new prefix on the right takes 84, 104 or 3 list steps respectively.
+
+\subsection*{A uniform proof for all writers}
+The two lists perform different jobs. The left list drives the construction. The right list must end with the new layer in front of the old memory. The following units are distinct. A physical command occupies one list entry. Its children can encode several requests. A width counts requests needed to pass a block. Forest credit accounts for both copies installed by a command. None of these counts is a number of S contractions or a depth of nested layers.
+The following induction removes the need to check each edge of the table separately. A homogeneous forest of letter \(K\) is a list of commands \(K[v]\) with children of the same form. For a tree with children \(v\) its credit is \(1+2\,{\rm cost}(v)\), summed over siblings. Define \(M_K(0)=[]\), \(M_K(2a+1)=[K[M_K(a)]]\) and \(M_K(2a+2)=M_K(2a+1)[K]\). The credit is exactly the index. The even case appends the one-letter list \([K]\). For example \(M_A(3)=[A[A]]\) stores one outer command with one child. Its credit is three, so the length of the outer list alone does not count the requests.
+
+A homogeneous \(A\)-node with children of credit \(a\) has two different costs. Drawn from the left by \(A\), it leaves a right blank of width \(a\). Drawn from the right, it takes \(a+1\) successive requests to skip, including the one that removes its root. Indeed in either case the children are installed on both lists. Draining the left children leaves their emissions ahead of the installed right children. Each child of child-credit \(c\) contributes \(c+(c+1)=1+2c\) by induction. Summing gives \(a\), including zero for an empty forest. Thus simultaneous installation supplies the whole credit. A blank of width \(m\) has two laws.
+
+\textbullet{} It can be skipped with \(m\) requests.
+
+\textbullet{} At every offset \(j<m\), starting with \(B^j G B\) on the left gives a negative exit, regardless of the right suffix.
+
+For the second law, at offset zero the peek retains the first box. Its expansion exposes either an emitted blank or the same retained box. The next right request calls it with an empty left list. At a positive offset peel one outer letter and either recurse into the emitted blanks or skip all of them and recurse on the rest. The proof uses the order of the physical lists. It does not replace a retained right box by its width.
+
+\textbf{Demand is not list length.} For a homogeneous \(B\)-forest \(v\), write \(c(v)\) for its credit. Let \(d(v)\) be its demand as a block on the left. Let \(e(v)\) be the additional left demand produced by draining it on the right, starting and ending with \(B\) pending. All three quantities add over siblings and vanish on the empty forest. For one node \(B[v]\) the rules of \S{}2 give
+\[
+ e([B[v]])=d(v)+e(v),\qquad d([B[v]])=1+d(v)+e(v).
+\]
+Indeed, taking the node from the right installs its children on both sides. Drain just the new right children, leaving the left children and the contributions of this drain. Taking the node from the left by \(A\) does the same but also presents one external request. These are simultaneous inductions on the forest, with both external tails free. Hence \(d+e=c\). Starting with \(M_B(n)\) on both sides and \(B\) pending, the right drain leaves demand \(n\) on the left \emph{in addition to} the pending \(B\).
+
+For example put \(P=B[B]\), so \(M_B(3)=[P]\). The actual steps are
+\[
+\relax [B,P,P]\to[P,P,[]]\to[B,BP,B]\to[B,BP,[]].
+\]
+The two remaining entries have demands one and two. They are not three separate letters.
+
+\textbf{Continuation rule.} Mark a homogeneous block on the left and expand it on paper to \(d\) literal requests. Any finite derivation with this expansion lifts to the physical representation, with the same right tail at corresponding cuts and the remaining marked demand in place of its expansion. Induct on the remaining literal steps. Only \(A\) draws from the left. If it takes a marked node, the internal drain above ends at the pending \(B\) with the external right list restored and remaining demand decreased by one. Otherwise the same rule applies on both sides of the comparison. In particular installations prepend the same commands, and a pending continuation need not be executed. This argument never expands a right block in front of a peek. Such a peek retains the actual node.
+
+For clarity, a physical cut corresponding to a literal one may still contain compressed requests. Once the marked demand has been exhausted, the two lists at the cut agree literally. To obtain delivery, lift a path to the specified exit. At either exit the left list is empty, so no marked demand remains.
+
+Describe a packet by a gap, a front \(g B^s\), two credits \(a>0,b\), a rear of \(r\) blanks and a tail \(t\). For a guard or an access we use the following contracts. For physical accounting we also require the realization of the first contract given below.
+
+\begin{equation}\label{pack}\relax [g,[],[]]\Vdash[A,B^aG t,[]],\qquad  [G,t B^s,A^b]\Rightarrow[A,[],[]].\end{equation}
+For a guard at offset \(i\) targeting stack \(j\), take \(a=50-i+o(p,j)\), \(s=r=0\), \(l=1+\mathrm{rankOffset}\), \(b=l+1\), \(t=B^l G B\) and \(g=B[M_B(a-1),G,B^l,G,B]\). For an access to the same stack from new phase \(p\) to old phase \(q\), take
+
+\[\begin{aligned}a&=50+o(p,5)-o(p,j)+o(q,j),\quad  b&=1+5\,(\text{number popped}),\\s&=1+5\,(\text{number pushed}),\quad r&=\mathrm{width}(p,j)-1-s .\end{aligned}\]
+Use \(t=B^b h\), \(g=B[M_B(a+s),G,B^b,h]\), where \(h\) is the emitter. The width rule ensures \(r\geq0\). In the first contract the right drain leaves the copied forest's demand on the left. On the right, \(G\) reads the first of a positive number of \(B\)'s without removing it. Those requests run through their own copies. In a guard the last \(G\) peeks at \(B\), which removes that same \(B\) and leaves \(B\) pending. Including the pending request gives demand \(a\). In an access the emitter instead supplies a word of width \(s\). Its skip consumes the first \(s\) units of the left demand \(a+s\), leaving \(a\). In both cases the remaining left suffix is literally \(G t\). Use the continuation rule for the demand. In the guard case the first literal draw has already been made, so start the comparison just after that draw. In the second contract \(G\) retains the first of the \(A\)'s. The \(b\) requests and the emitter pay exactly the stated number of requests, with the last extra \(G B\) in the guard case. This proof includes the double pop and the rank at seven.
+
+\textbf{A guard with both tails free.} Put \(l=1,b=2,s=0,t=BGB\) for rank zero. Here is the second law of \eqref{pack}. In every triple append arbitrary lists \(U,V\) to the displayed left and right words respectively. Stop before taking the next command from \(U\).
+\[
+\begin{aligned}
+\relax [G,BGB,AA]&\to[A,BGB,AA]\to[B,GB,AA]\to[A,GB,A]\\
+&\to[G,B,A]\to[A,B,A]\to[B,[],A]\to[A,[],[]].
+\end{aligned}
+\]
+The two peeks retain their arguments. The two ordinary right requests consume them. This is a calculation of seven list operations, with no test of either tail.
+
+The uncompressed body is \(g B^s A^{a+b+r}\). The actual body replaces its first \(a\) blanks by \([A[M_A(\eta)]]A^{a-1-\eta}\) for an outgoing credit \(0\leq \eta<a\). Here width means the number of logical positions, not the number of physical instructions in the new expression. Peeking \(g\) supplies the continuation \(B^a G t\) against the \textbf{same} body. Skipping the body costs \(s+1+r\) requests. Indeed the first request removes \(g\), the first of its \(a\) requests crosses the \(B^s\) on the right, and the two packet equations pay the remaining charges. This explains why a successful access to an old port can be followed by the edit in \(t\).
+
+\par\medskip\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small\textbf{What crosses a packet boundary?} At entry to each gap keep track of three parts.\par
+\textbf{Left.} The current gap and body, then the remaining gap--body pairs.\par
+\textbf{Right.} The incoming blank credit and the unused supplies. The first request needs a width. The second needs actual letters.\par
+\textbf{Protected suffix.} Behind the supplies lie the entire adjusted layout and the saved right tail. Neither is read during installation.
+\end{minipage}}\par\medskip
+
+\result{Proposition}{packets}{Composition of writers}For the guards and accesses just constructed, suppose the packets satisfy \eqref{pack}, with widths as above. The following construction installs the adjusted bodies, including their gaps, in order before an arbitrary saved right suffix. Each access implements its specified edit.
+
+\emph{How to read the construction.} Follow one packet across two cuts. The first request accepts a total width \(a\), assembled from three sources. The second requires \(b\) actual letters, since a peek can distinguish a compressed command from its expansion. Only the newly emitted credit passes to the next packet. This is why the two contracts have different hypotheses.
+
+For a gap of width \(d\) and incoming credit \(i\le a\), let
+\[
+ e=\min\{\max(d-1,0),a-i\},\qquad \eta=\min\{a-1,a_{\rm next}\},
+\]
+using \(a_{\rm next}=0\) at the end and \(i=0\) initially. If \(e>0\), the gap is \(A[M_A(e)] A^{d-e-1}\), otherwise it is \(A^d\). Its skip width is \(d\) and it rejects every guard query within it. Supply \(a-i-e\) blanks followed by \(b\) literal \(A\)'s. Only in the first supply use \(M_A(a-i-e)\) in place of its initial blanks. In particular the \(b\) letters remain literal. Concatenate all supplies, then all gap--body pairs, and apply \({\rm op}(A,\cdot)\) to the resulting list.
+
+\emph{Induction invariant.} Before a gap, the left list begins with that gap and its body, followed by all remaining pairs. The right list has the incoming blank credit, then the unspent supplies, then the \emph{entire} adjusted layout and the untouched old suffix. Installation and draining the left supplies establish this at the first gap by the homogeneous forest laws. Thereafter the incoming credit is precisely the emission of the previous body.
+
+Drawing the gap on the left puts its emission in front of the incoming blank. Together with the first part of the current supply the width is
+\(e+i+(a-i-e)=a\).
+Use the realization of the first packet law to cross this blank. The literal skip consumes all the marked demand. The continuation rule therefore gives an actual cut with the same lists, before the next peek. The second uses just the \(b\) literal letters, with the remaining left \(B^s\) included as in \eqref{pack}. No request borrows from the next supply. The remaining left blank block emits \(\eta\) from its first command and nothing from the literals. This is the next invariant since \(\eta\le a_{\rm next}\). At the last exit no credit or supply remains. The right layout and saved suffix have never been read.
+
+\emph{Boundary cases.} If \(d=0\) the gap is empty. If \(i=a\), both \(e\) and the additional supply \(a-i-e\) vanish. More generally, whenever the supply vanishes, the next \(b\) literal letters are still present for the second law. At the final packet \(a_{\rm next}=0\) forces \(\eta=0\). A double pop uses \(b=11\), and the guard with offset seven uses \(l=8\) and \(b=9\). Neither changes the cut between the two laws.
+\par The access part of the claim now follows by tracing the offsets.
+
+Finally, lay out the 50 guard positions followed by the five accesses. Irrelevant phases occupy gaps. A question at non-probe position \(i>0\) is \(B[M_B(i-1),G,B]\). By the continuation rule its pending request and remaining demand total \(i\). It requests offset \(i\) with one spare \(B\) behind the peek. The first position is a probe. At a matching guard the \(50-i\) part of its request crosses the remaining guards, including the retained one. The rest reaches the indicated access, with the rank test behind it. At a retained access its own suffix costs \(o(p,5)-o(p,j)\), leaving exactly \(50+o(q,j)\), the old port followed by the edit. These equalities prove the five port contracts and all the guard answers by induction on the list of positions. The initial raw packets satisfy the same contracts with outgoing credit zero. This argument works with every admissible continuation. It proves all layers at once. In particular the last external \(B\) of an ordinary question is a free left tail throughout this calculation. With that tail omitted on the left only, a matching question delivers \([A,[B],A^a]\) for stock \(a=1,2\). The single request here is the final \(B\) supplied by the guard. The two requests of the usual test arise when we restore the external tail.
+
+\subsection*{Following one write through the controller}
+Consider a loading configuration with \(Y=1\) and \(R=10v\), top first. This example uses the general two-choice format of \S{}6. The first record halts and the second specifies a move, so the file starts with \(10\). After loading its first bit, the next pair on \(R\) is \(10\). Write \(\Delta_b\) for the two fragments of digit \(b\). The old ports give the logical lists \(A\Delta_1 V\) and \(A\Delta_1\Delta_0 V'\), where the tails include the appropriate bottoms. These are specifications of answers, not contiguous storage requirements.
+
+After the initial probe, position 1 (tag 64 in Table~\ref{control}) tests the first digit of \(R\) for zero. Its stock is two, so the trial fails. By \eqref{return} the next question still reaches the old memory. Position 2 (tag 66) uses rank three. The offset seven skips the first digit and enters the second at offset two, after the spare has been removed. The stock is one. The final two requests give the positive exit. This row drops both digits from \(R\) and pushes zero on \(Y\).
+
+Here are the exact packet parameters for that push. Both phases are load. The widths are \(7,2,2,2,2\). The last guard, at position 3, has \(a=50-3+7=54\), so it passes 53 to the first access. For this access \(a=65,b=1,s=6,r=0\). The gap of 46 provides \(e=12\) with 33 literal blanks after its first command. Thus \(53+12=65\), with no further supply beyond the single literal for \(b\).
+
+Let \(h=A[A,A[A,A],\Delta_0]\), splicing the digit into the list. The second packet equation on the left of the writer reduces as follows, again with both tails free.
+\[
+ [G,BhB^6,A]\to[A,BhB^6,A]\to[B,hB^6,A]\to[A,hB^6,[]]
+ \Rightarrow [A,B^6,A\Delta_0]\Rightarrow[A,[],[]].
+\]
+The emitter costs 84 list operations. The six requests cost 63 more, two for the spare and \(23+38\) for the digit. With the three displayed steps this gives 150. When the packet is later \emph{queried}, its first law instead reaches the old port with \(Bh\) pending. For any continuation \(U\) the edit itself is
+\[
+ [A,BhU,A\Delta_1 V]\Rightarrow[A,U,A\Delta_0\Delta_1 V].
+\]
+The two operations removing the spare and the 84 of the emitter leave \(V\) intact. The positive return restarts at the first row with this new layer accessible. A rank-one query to \(Y\) now sees stock one at offset two and reports zero. The pop edit \(B^6 A[A]\) removes the spare and that digit, then restores a spare in three operations. The next such test sees stock two and therefore rejects zero. This last edit illustrates the port law of Figure~\ref{memory}, not a claim that the next scheduled row must pop.
+ The push edit therefore costs 86 and the pop costs \(63+3=66\) list operations. The latter count is independent of the tag number.
+\textbf{What to retain from the example.}
+The spare is present both before and after the edit. The displaced digit survives in the old expression. What changes is the first stock reached through the new port. Thus a test of the memory must follow a request, not search the tree for a digit. In the next section the five accesses use this same convention.
+
+\section*{5. The fixed controller and the input context}\addcontentsline{toc}{section}{5. The fixed controller and the input context}
+Read the table as a sequence of questions. A row's position determines when it is tried, its tag identifies the action, and its phase tells us when that action can apply. In the loading phase the question at position one (tag 64) tests the separator. If it is absent, 66 tests the second bit of a pair and 67 handles the remaining case. Reversing the last two tests would let the unconditional one win too early. Success restarts the search at the top.
+
+Follow the phase names to read the program. Loading and restoration prepare the file. Scan and fork select a record, decrement and skip locate it, and the write and direction phases change the tape. A missing instruction leads to output. Probes always fail. Their positions delimit the groups of output actions for the reader of \S{}9.
+
+The first column gives the action tag. The remaining fields after the tag are phase, stack and rank, next phase, five simultaneous edits in \(Y,R,L,Q,X\) order, then any raw emission. The edit letters are dot for keep, minus for pop, double minus in parentheses for double pop, and a digit for push. The two alternatives at 8 use two writers. At tag 8 first combine them as \(S h_0 h_1\) and only then put the marker on this combined writer. For any other tag with an edit, h is the one writer for the specified destination and edits. The final phase stop has no successful row.
+
+Put \(\lambda(u)=O(S(SuS)S)\). The bit labels are \(\lambda(S)\) and \(\lambda(O(T))\). The flag is the former. Marker \(j\) is \(\lambda(O^{25+j}(S))\). Stamp the action of tags 8, 37–40, 47, 48, 50 with their markers by the rule of \S{}3. Stamp outputs with the bit labels. A probe uses \(A\) in place of its writer. Its question is the right fold starting at \(A\) of 001101111 for a short probe, with one more 1 for the long probe. The folds for zero and one are \(k\mapsto SkT\) and \(k\mapsto D_2(k)F\). These four questions take the negative return. Ordinary questions use the position in this list, starting at zero, even when the tag is numerically different. The fixed controller \(p_*\) is the right fold of line over these rows, ending at \(J\,{\rm flag}\), where \(J=F S F F\).
+
+Write \([v;r]\) for the right fold of cell over a list \(v\) with bottom \(r\). The initial right list consists of the raw load guards and blanks up to width 50, then five uncompressed keep packets. More precisely, for each matching position of the load phase concatenate the preceding gap of literal blanks and the uncompressed guard body. Add 46 blanks after position three. In this initial layout use no supplies and no compressed gap or rear. The final gap has already been counted. More explicitly, a keep packet of parameter u is the list
+
+\[[B[M_B(u+2),G,B,A[A]]]\,B\,A^{u+2}.\]
+Here \(u=a-1\) in the access formula of \S{}4. In order take \(u=14,25,5,3,10\). Only the first packet has a rear of width five. Append its five \(A\)'s exactly once, after the displayed \(A^{u+2}\). Complete this prefix by \(A\), the internal tiles, \(A\), the tiles preceding the tape, \(A\). The final bottom is the three tiles of \S{}4 with \(e=0\) followed by A. Call the resulting 355 front instructions \(h\) and the 20-command tape bottom list \(k\). Then
+
+\[Z=[k;{\rm cap}(p_*)],\quad C_b[u]=[{\rm digit}(b);u],\quad  C[u]=S\,I(A,[t(O(p_*))])\,{\rm marker}(0)\,t([h;u]).\]
+These are abbreviations for trees over \(S\). The variable argument occurs once at the rightmost leaf. The first step duplicates the folded input into an active and a marked occurrence. Open expansion takes \(1+2+3+7=13\) steps to the first cursor. The initial port checks reduce to five skips of lengths 13,24,4,2,9 after the retained accesses. Each bare keep packet costs two, each additional spare one. This gives \((\epsilon,w,\epsilon,\epsilon,\epsilon)\) on a nonempty channel \(w\).
+
+Concatenation of lists corresponds to composition of the folds. A cell of command \(u\) adds \(L(u)+6\) leaves. The ten commands of either digit sum to 264 leaves. The bottom has 325416 leaves, the filled context \(C[S]\) has 332100. Counting the shared hole once gives
+
+\[\#E(w)=1\,315\,029+648|w|,\qquad   {\rm height}(E(w))=4317+30|w|.\]
+Here \(\#\) counts all nodes of the unfolded binary tree and height counts edges. For the height calculation, along the hole each cell adds three edges. Compare the height of each fixed off-path subtree with the remaining path through the bottom. The maximum stays on that path after adding either digit. The constructor can emit prefix notation by writing a fixed prefix, one fixed block per letter and a fixed suffix.
+
+\begin{table}[!ht]\begin{minipage}{\linewidth}\tabname{control}{Controller in execution order. Positions start at zero and include probes. Edits are in \(Y,R,L,Q,X\) order.}
+\begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.90,xleftmargin=0.21\linewidth]
+Tag Phase   Test Next     Edits   Output
+ 0  long probe
+64  load    R1  restore  .-...
+66  load    R3  load     0(--)...
+67  load    R0  load     1(--)...
+
+51  restore Y1  restore  -...0
+52  restore Y2  restore  -...1
+
+11  dec     Q1  dec      0..-.
+12  dec     Q2  clear    ...-.
+13  clear   X0  undo     ...0.
+14  undo    Y1  undo     -..1.
+15  undo    Y0  skip     .....
+20  skip    X1  sb       0...-
+21  skip    X0  dec      1...-
+28  sb      X1  skip     0...-
+29  sb      X0  skip     1...-
+10  dec     Q0  flush    .....
+17  flush   Y1  flush    -....
+18  flush   Y0  choose   .....
+
+ 6  scan    R1  fork     ...0.
+ 7  scan    X0  fork     ...1.
+ 8  fork    X0  dec      ...0. or ...1.
+
+30  choose  X1  write    0...-
+31  choose  X0  more     1...-
+32  drop0   R2  dir0     0-..-
+62  drop1   R2  dir1     0-..-
+33  drop0   R0  dir0     0...-
+63  drop1   R0  dir1     0...-
+35  write   X1  drop0    0...-
+36  write   X0  drop1    1...-
+37  dir0    X1  prev     00..-
+38  dir0    X0  pairs    1.0.-
+39  dir1    X1  prev     01..-
+40  dir1    X0  pairs    1.1.-
+43  prev    L1  pairs    .0-..
+44  prev    L2  pairs    .1-..
+42  prev    L0  pairs    .0...
+45  pairs   X1  bit      0...-
+
+46  pairs   X0  restore  1...-
+47  bit     X1  pairs    0..0-
+48  bit     X0  pairs    1..1-
+50  restore Y0  scan     .....
+
+53  more    R1  stop     .....
+54  more    X0  emit     .-...
+55  emit    R2  present  .....
+56  short probe
+57  emit    R0  stop     .....  0
+58  present R1  more     .-...  0
+59  short probe
+60  present X0  more     .-...  1
+61  short probe
+\end{Verbatim}
+\end{minipage}\end{table}
+
+\section*{6. A finite file interpreted inside the tree}\addcontentsline{toc}{section}{6. A finite file interpreted inside the tree}
+Use a binary tape with a finite left word \(L\) in reverse order, a current and right word \(R\), and implicit zero outside. A state \(q\), bit \(b\) and choice \(i\) select record \(4q+2b+i\) of a nonempty table. Permute the specified initial state to zero, including the destinations. A halt is 1. A move writing \(c\), moving in direction \(d\) (right is 1), to state \(v\), is \(0c\,0d\) followed by \(0a\) for each bit of \(v\), most significant first, and a final 1. Zero has no digits. Write \(p\) for the concatenation. Let \(F_2\) replace each bit \(b\) by \(1b\). The channel is \(F_2(p)0z\).
+
+A configuration is a state together with the two finite words just described. The head of the empty word is zero and its tail is empty. A right move replaces \((L,R)\) by \((cL,\mathrm{tail}(R))\). A left move replaces it by \((\mathrm{tail}(L),\mathrm{head}(L)c\,\mathrm{tail}(R))\). One may separate the current symbol from R, retaining its tail, as in the formal machine. These conventions give the same current symbol and the same future tape, including on an empty side. For the functional theorem both columns coincide. The partial result is undefined exactly when the selected execution never encounters a missing instruction.
+
+\result{Proposition}{simulation}{Simulation of a finite table}On a well-formed file and initial tape, the controller implements each selected move and reaches its terminal sweep exactly on a missing instruction. The proof uses Lemmas~\ref{consult} and~\ref{update} and Proposition~\ref{packets}.
+
+During load, if \(p=uv\), then \(Y={\rm rev}(u)\), \(R=F_2(v)0z\) and the other stacks are empty. Row 64 wins on the separator. Otherwise two bits are available. Row 66 tests the second for zero and 67 handles the other case. They consume the pair and push the correct digit. During restore, \(p=ab\) with \(Y={\rm rev}(a)\) and \(X=b\). Rows 51 and 52 move one bit at a time until 50 returns to scan. These are \(2|p|+2\) successful instructions. The only positive marker in this prefix is 50. It belongs to initialization, with no preceding fork. This count excludes unsuccessful trials and physical contractions.
+
+At scan, \(Y\) is empty, the head of \(R\) is the current cell, \(Q\) is the state in little-endian order and \(X=p\). Scan and fork push \(b\) and \(i\) on \(Q\), giving the record index above. The following three invariants suffice to verify the rest of the table.
+
+\textbullet{} Rows 11–15 subtract one if the value is positive. They save the low zeros on \(Y\), replace the first one by zero, and turn the saved zeros into ones. If the word runs out, 10 and 17–18 remove the temporary zeros. The old portion of \(Y\) is empty or begins with the terminal one of the last skipped record. Thus neither loop consumes an old digit.
+
+\textbullet{} Skip and sb transfer pairs and their final one from \(X\) to \(Y\). Each successful decrement skips one entire record. The index is in range. After the zero case, \(Q\) is empty and the next record is the one requested. Every iteration either reduces the remaining number of records or consumes a digit of one fixed finite record.
+
+\textbullet{} A move transfers the read prefix to \(Y\). It drops the old head when present. To go right it pushes the written bit on \(L\). To go left it pushes the written bit and then the left neighbour, defaulting to zero, on \(R\). It pops the neighbour only if present. Pairs and bit push the destination digits onto \(Q\) in the order read. Restoration gives the exact file again. The resulting words represent the new tape even if they contain explicit end zeros.
+
+A halt reads pairs \(1b\) of \(R\) until a control zero, with the same implicit-zero convention. These are precisely the raw output letters at 57, 58 and 60. The phase stop has no winning row. All auxiliary loops terminate by the measures just given. Hence infinitely many simulated transitions produce an infinite trace without a successful stop. A finite source halt reaches the terminal cursor. These arguments use a well-formed file and the stated initialization. A memory answering all current questions can still have an invalid control state if it was initialized from a truncated file.
+
+\section*{7. One interpreter for binary producers}\addcontentsline{toc}{section}{7. One interpreter for binary producers}
+A producer has a finite control and a one-ended binary tape, initially \(F_2(x)\) followed by zeros. State and head start at zero. For each state and scanned bit there is either no instruction, meaning halt, or one instruction to write, move left or right, optionally emit one bit and enter another state. A left move at zero stays there. The output cannot be read back.
+
+Encode the two alternatives of each state in scanned-bit order. Absence is \(0\). A present instruction is \(1wdfb1^q0\), with write bit \(w\), right bit \(d\), emission flag \(f\), digit \(b\) (zero if silent) and destination \(q\). Append a high one to the nonempty list of complete pairs, with destinations in range, to obtain \(v\). Parsing and checking the finite bounds are effective. An invalid external description can be replaced by a fixed silent loop. These are data for the interpreter. The two choices of each interpreter instruction in \S{}6 are identical.
+
+Put \(B(b)=011b0^9\) and
+\[
+ {\rm Lit}(x)=1101\,0^9\,B(1)B(x_1)\cdots B(x_m).
+\]
+Fix the file \(p\) of Appendix~\hyperref[localproof]{E} once for all. Use only
+\[
+ w(p,v,x)=F_2(p)\,0\,z(v,x),\qquad
+ z(v,x)=F_2({\rm Lit}(0^{|v|}1vx))\,011 .
+\]
+The three trailing bits provide an initial stop control, a base and a guard. Closing writes a fresh separator. A digit zero has its own control one. Neither a trailing zero nor the empty input is lost.
+
+\textbf{Simulation lemma.}
+After \(n\) successful producer moves let the configuration and output be \(C_n,y_n\). There are strictly increasing head times \(\tau_n\), including \(\tau_0\) after initialization, for exactly these dispatches. At \(\tau_n\) the simulated fields represent \(C_n\) and the journal spells \(y_n\). Between successive cuts there is exactly one write on an absent right cell, of the emitted digit, if the move emits, and none otherwise. No such write occurs during initialization or closing. On a missing producer instruction the interpreter reaches its own halt with inclusive right tape beginning
+\(F_2({\rm Lit}(y_n))\,0\). The raw result is exactly \({\rm Lit}(y_n)\). An infinite computation has cofinal cuts and never enters the drain.
+
+\emph{Proof.} Use the dispatch invariant of Appendix E. At each cut, eight fields per column store the source configuration, its continuation and the journal. Initialization establishes the invariant. An enabled instruction restores it after a finite, nonempty walk. Only the guard excursion of a send writes beyond the represented right end. On absence, reading the journal backwards and prepending blocks produces the claimed prefix in forward order. Section 6 lifts these walks to head steps.
+
+This also reflects halting. If the file halts \(h\) binary moves beyond a cut, determinism forces every enabled instruction to spend a positive part of that budget. Induction on \(h\) therefore reaches an absent instruction with the same final output. On an infinite source run the strictly increasing cuts are cofinal and there is no drain. This argument uses no reader. \(\square\)
+
+\phantomsection\label{sampledispatch}\textbf{Following one instruction.}
+On empty input let a two-state producer have just one instruction. In state zero on zero it writes one, moves right, sends one and enters state one. Its code is \(1111110\). Three absent records and the final one give \(v=\mathtt{11111100001}\). The new head scans a blank and the producer halts. Here is the same computation in the fixed file. Count binary moves from the start of its tape, with the origin at zero and positions increasing to the right.
+\[
+\begin{array}{r|l}
+19\,386 & \text{First dispatch. The represented right end is at }652.\\
+20\,222 & \text{Write one at the absent cell }653\text{ and move left.}\\
+21\,226 & \text{Second dispatch. The journal contains the single digit }1.\\
+21\,604 & \text{File halt at }-94\text{ with prefix } F_2({\rm Lit}(1))0 .
+\end{array}
+\]
+For the transmitting move the file state is \(586\). The absent cell reads as zero, so column zero selects record \(4\cdot586=2344\). It writes one, goes left and enters state \(229\). In Table~\ref{control}, after selection, tags \(30,36,63,39\) begin this move. Tag \(63\) handles the absent cell before the left neighbour is fetched. It is the writer that \S{}9 and Appendix E identify as a send of one. No binary move count enters that identification. The later drain returns 39 raw letters, of which only the last complete data cell contributes a digit. The counts above can be checked by iterating the binary file (\texttt{Checks/Dispatch.py}). They are not head times.
+
+\textbf{The functional case.}
+Wait until the entire answer is known, then send it in order and halt. The simulation lemma requires no bound on this delay.
+
+\textbf{One producer for all codes.}
+Use ordinary partial recursive program codes \(c\). On a primitive recursively encoded word run \(c\) and apply the partial inverse of the encoding to its result. An undecodable result is undefined. Denote the resulting partial word function by \(f_c\). Every partial computable word function occurs this way. For the low-bit-first numeral \(u\) of a program index \(c\), put \(I(c)=0^{|u|}1u\). Fix the partial interpreter \(I(c)x\mapsto f_c(x)\) before choosing \(c\) or \(x\). We first realize it by a single producer. Specializing the producer will change \(v\), never the file \(p\).
+
+By the partial recursive machine theorem [7], choose a two-sided binary machine for this interpreter. We use the following input and output convention. On \(F_2({\rm Lit}(z))\), a halt with rightward readout \({\rm Lit}(y)\) is equivalent to the interpreter returning \(y\) on \(z\), and every halt has this form. To arrange this, decode pairs from the head until a zero tag, run the interpreter on the decoded word and, only on success, write \(F_2({\rm Lit}(y))0\) in an unused interval and return to its start. The readout drops the tags and ends at the zero after the last pair. A missing last datum counts as zero. These finite scans preserve trailing zeros. In the stack formulation of [7], \texttt{PartrecToTM2.tr\_eval} and the domain and value clauses of \texttt{TM2to1.tr\_eval} supply the computation. Restrict to the finite supporting control and represent its finite alphabet by fixed binary blocks. At exit copy the finite result out of the blocks into consecutive binary cells before halting. The transition table is fixed independently of the input.
+
+\textbf{One insertion, two uses.}
+On the producer tape store each virtual bit \(b\) as \(1b\). To insert before a nonempty string of pairs, clear its first tag, write the new datum and carry the displaced datum to the next pair. At the first vacant tag complete a new pair. Return along tags to the cleared tag and restore it. No data zero can be mistaken for this mark. For an empty string simply write one pair and return. The outward pass consumes old pairs. The return pass crosses strictly fewer occupied tags at each step. The prefix to the left is untouched.
+
+First insert a pair and turn it into the left boundary \(00\). For each input pair \(1b\), replace its datum by the last bit of \(F_2(B(b))\), insert the preceding 25 bits in reverse insertion order and advance 52 physical places from the start of the expanded block. At the first vacancy return to the boundary and insert the 52 bits of \(F_2(1101\,0^9 B(1))\) in the same way. This gives exactly the paired representation of the virtual input, even on the empty word.
+
+Now simulate the two-sided machine. At a virtual cell make the tag one, taking an absent datum as zero. Write the new datum and move to the next or preceding pair. A left move encountering the boundary uses the same insertion to create a blank cell immediately after it. Thus the represented cells on either side, nearest first, give the two tape rays after each move. No simulation step emits. At a source halt read the virtual pairs from the current cell, decoding the inner tags until the first zero tag. Emit just the decoded digits at zero-based positions \(29+13i\), since the header has length 26 and the digit has offset 3 in each block. This finite scan emits nothing for the empty result.
+
+Every source move takes a positive finite number of producer moves. Induction on the source run gives every genuine answer. Conversely, from a producer halt, induct on the remaining producer moves at a simulation cut. An enabled source move strictly reduces that number, and only a missing instruction initiates readout. Hence divergence cannot give a false answer.
+
+\textbf{Specialization.}
+Prepend a finite sequence of insertions so the fixed producer receives \(F_2(I(c)x)\) on input \(F_2(x)\). Our eleven insertion states handle entry, the first datum, two carry states, two final writes, return tag, two displaced writes, return datum and the empty case. Shift the old destinations by eleven and leave absent records absent. Number the entry state zero. Folding this operation over the reversed prefix and serializing both alternatives of each state with the final sentinel gives a primitive recursive map \(c\mapsto a(c)\). The encoder never evaluates \(f_c(x)\).
+
+For \(f=f_c\) and \(v=a(c)\) the raw halting graph consists exactly of \({\rm Lit}(y)\) for \(y\in f(x)\). The digits at offsets \(29+13i\) recover \(y\), including final zeros. For any fixed legal \(v\), simulation until halt computes its partial output even if some runs send infinitely many digits. Sections 8--10 identify this single graph, after decoding, with all three relations of Theorem~\ref{main}.
+
+\textbf{A converse without a producer.} For any computable family of initial trees, the word at the first commit of any fixed finite parity reader is partial computable. Simulate head steps and feed their growth parities to the reader. If the path ends before commitment, leave the value undefined. This applies to each filter separately, without assuming agreement outside the compiled family.
+
+\section*{8. Structural answer and the only flat step}\addcontentsline{toc}{section}{8. Structural answer and the only flat step}
+The test for validation is the presence of the flag at position three or later in the spine, positions starting at one. Here is a bottom-up implementation on all finite trees. Give a leaf state 0. For a node with left and right states \(i,j\), use the first applicable rule.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+i = 0                     1 if j=0, 3 if j=2, 5 if j=4, else 6
+i = 8                     8
+(i,j) = (1,0)             2
+(i,j) = (3,0)             4
+j = 5 and i in {2,4,7}    8
+otherwise                 7
+\end{Verbatim}
+Accept 8. Induction identifies states 1 through 5 with \(T,F,SF,SFS,\mathrm{flag}\). State 6 covers the other one-argument spines, and 7 the other unvalidated spines with at least two arguments. This proves the test, including the arity restriction.
+
+On acceptance read the spine arguments \textbf{from the outside in}. A note \(\lambda(u)\,r\) contributes its bit just when \(r=a\,((S(c\,d))e)\) for some trees \(a,c,d,e\). Ignore other arguments and the long markers. Apply the complete-cell filter of \S{}9 to the block encoding of \S{}7. Here is why the test follows the control decision. For \(r={\rm ret}(y,t(z))\) the left child of its right child is \(SS\). For \(r={\rm ret}(y,\rho(p_*,z))\) it is \(S(s(p_*)d(S))\). In the second case the child after the \(S\) is an application. Every reduct of an application is an application. The surrounding constructors are underapplied. Thus internal contractions leave the distinction intact. The newest note is placed nearer the head, so the outside-in order is chronological.
+
+\subsection*{Local protection before the terminal}
+We first check substitutions and detached fields. These checks use the shapes of the constructors and the operational identities alone. Then we follow the active spine up to the terminal. Only in \S{}10 will we move an arbitrary reduction back to that spine.
+
+\textbf{Protection of the log.} For \(u\) among the two bit parameters and the marker parameters of \S{}5, put \(K_u=S(SuS)S\). Neither \(K_u\) nor \(S K_u\) has a proper ancestor by one contraction. At their roots one child is a leaf, whereas both children of a contractum are applications. The same test applies recursively to the chosen parameters and their subterms. All these terms are normal. Hence an internal development can neither forge nor erase one of these shapes in a fixed position.
+
+For the administrative arguments use the following local conditions at each node. A node \(aS\) has \(a\) of arity less than two or \(a=F\). A node \(aK_u\) has \(a=S\). For a contracted \(Sfgx\) the second condition excludes \(x=K_u\). The first forces \(f=g=S\) if \(x=S\). If \(x\) is compound neither \(fx\) nor \(gx\) has acquired a forbidden right argument, and \(gx\) cannot be \(K_u\) since the latter ends in \(S\). At an enclosing node, a right argument cannot become a leaf or a key by a contraction. On the left, a spine of arity below three only admits steps inside its arguments, and the exceptional \(F\) is normal. These facts give the induction. An argument which does not start as a label applied to a response cannot become such a note. Creation by a root step would require \(fx=S K_u\), hence \(x=K_u\). Creation in the left subtree would forge the rigid label.
+
+Appendix~\hyperref[openinventory]{B} groups the open identities by operation. For each identity, contract on the left spine with the variables treated as distinct inert holes. Strip the indicated extra arguments from right to left. Check the residual prefix against the stated return and each stripped argument against the local conditions. Substitution preserves a displayed contraction because its redex is already present outside the holes. The next request must still be justified by the caller.
+
+To apply this test, retain the suffix in each open identity, inspecting the added arguments at the instant they are detached. For each of the two child conditions it suffices to check the new application and then its two operands. The base commands, both digit words and the tiles have the conditions by expansion. A list installation preserves them by induction on its word. Both homogeneous forests use this same induction. The front and rear of each packet, the gaps, the five accesses and their supplies are concatenations of these words. The saved return and controller use the rigid labels only at the specified stamps. For a stamp keep its note separately and apply the positive or negative envelope test in \S{}8. The two branch arguments are separate occurrences. This is a local check on the fields left by the identities, with the flag test of \S{}8 made on the active path. It does not assert rigidity of the whole computation.
+
+\textbf{Admissible substitutions.}
+There are two different checks. In an open reduction no head step inspects a hole. To prove positive growth, inspect the third argument before each step. It is an application or a carrier variable. To prove that an administrative field is silent we must inspect its left child as well. A key itself is compound, so the first check cannot imply the second.
+
+Call a term safe if it satisfies both child conditions above for every short and long key. Write \(O(v)=Sv\). A carrier in the following table is safe and has form \(a b\) with both \(a,b\) compound. It is neither a key (last child \(S\)) nor a bare label (first child \(S\)).
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.34\linewidth}p{.36\linewidth}@{}}
+\toprule
+Role & Required shape & Reason it persists\\\midrule
+Carriers \(x,y,z\) & Both children compound at entry & Check the constructors below. Exclude keys and labels at entry, then use their rigidity.\\
+Program, continuation, question and command & Safe nonleaf, distinct from keys, in ordinary rules & Literal commands and installation preserve safety. No reduction creates a leaf.\\
+Stamp or second writer & Specified label or specified writer & Treat the detachment separately. Test the returned argument, not the label alone.\\
+External suffix & Already classified fields & No prefix step takes an argument from this list. Each retained field may develop separately.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details for checking the table. The bottom \({\rm cap}(p)\), a folded cell and \(t(O(p))t(x)\) have two compound children. In a view the request is compound and the other child is an application. The same inspection of the outer two children works for \(Y,K,{\rm ret},s(x)t(z)\) and \(Fu\) with \(u\) a carrier. Projection returns a previous representative or one of these forms. These are assertions at the canonical calls. We do not assume that a root contraction preserves the two-child description. Instead safety is reduction closed, and no reduct can first become a rigid key or label. A developed hole therefore retains the exclusions needed for matching. A saved program tail can contain the final flag. It need not be a carrier.
+
+For a reproducible finite check, expand the open calls of \S\S{}2--5 by the spine replacement of \S{}2. Strip just the arguments following the promised prefix, from right to left. Use the following sufficient tests on each stripped expression. A leaf or a parameter passes the recursive safety test. At \(a b\) check both children. If \(b\) is the literal leaf, require \(a=S\) or \(a=O(v)\) where \(v\) is \(S\), \(O(w)\), or \(S(SS)S\). None of these three shapes is the inner \(S u S\) of an allowed key. In particular \(SS\) is neither short parameter nor a long tower. Thus \(a b\) is safe and is not a key. At a nonliteral right child use the nonleaf hypothesis and exclude a key in that child. For command parameters this last exclusion follows directly for \(A,B,G\), the questions and the saved controller lines, and inductively for \({\rm put}\), whose last installation wraps the remaining term in two unary constructors before applying it to \(S\). In detail, \(D_2(v)S\) could be a key only if \(Sv=SuS\), impossible by arity. An installation with compound final argument ends in that argument and cannot be a key either. The terminal continuation \(J\,{\rm flag}\) ends in a compound as well.
+
+For silence, a stripped field must be a leaf or an application whose left child cannot be a label. For the latter exclusion a carrier hole suffices. For a displayed application \(a b\), either \(a\ne S\) or \(b\) must be excluded as a key. A carrier hole or a leaf passes this key exclusion. For a pair it suffices that its right child be compound or its left child have shape \(S\) or \(S(Sv)\). Indeed the left child of a key is \(S(SuS)\). These syntax tests require no assignment of a value to a program hole. They apply to the discarded fields, not to the intentional notes. Counting the two probes also as whole templates gives 46 checks, 540 head positions and 251 stripped fields. A separate match against complete marker trees is a useful diagnostic. In particular one may not reject \(S(xS)\) simply because the interior of a key is not displayed.
+
+\textbf{Field closure lemma.}
+At each canonical call before the terminal, the residual list consists of intentional notes with their return status and silent administrative fields. Each silent field remains silent under arbitrary internal development.
+
+\emph{Proof.} Start with the installed seed. Its digit folds and packet lists use the safe constructors above, and the opening contributes only the prescribed initial envelope and the stripped fields of its template. Induct on the decomposition into calls of the simulation of \S\S{}2--6. A call has a designated active prefix and an inherited list. By suffix extension no step of its open identity inspects the latter. At exit every argument in excess of the next designated prefix is therefore either inherited or one of the arguments stripped in the check above. The only other introductions are the explicit stamps, assigned to the note case by the two exits below. Iteration of a list or forest repeats a constructor case, and the two arms of a fork instantiate the same rule separately. This exhausts the cases because the simulation factors each trial into the listed calls, including both probes. Within a call use the corresponding intermediate prefix, without treating its live operands as discarded fields. Substituting a carrier satisfies the child exclusions just established. After detachment use reduction closure and inverse rigidity, which require no persistence of the carrier's original outer shape. Thus a developed silent field cannot first acquire a label as left child. The terminal suffix is treated separately below. \(\square\)
+
+\textbf{Both exits with all residual fields.}
+In the notation of \S{}3 put
+\[
+ a=D_2(h)s(y),\quad b=a r,\quad u=s(y)r,\quad
+ c=(y r)b,\quad e=(a(s(y)a))r .
+\]
+For an arbitrary external argument list \(L\), write \(\langle f\,;\,L\rangle\) for successive application. Repeated spine replacement gives
+\[
+\begin{aligned}
+ \langle K(h,y)t(z)\,;\,L\rangle
+ &\to_H^{11}\langle h u\,;\,[r u,c,(z b)c,e]\,L\rangle,\\
+ \langle K(h,y)\rho(p,z)\,;\,L\rangle
+ &\to_H^{13}\langle h u\,;\,[r u,d(S)b,(p b)(d(S)b),d(z)b,c,e]\,L\rangle .
+\end{aligned}
+\]
+Here \(r\) is the displayed request on the corresponding left side. For instance the common suffix field \(c\) has left child \(yr\), with \(y\) compound, so that child cannot be \(S K_v\). No operation in the derivation reads \(L\). For \(h=S h' m\) the next step places \(m u\) before these fields. The negative and positive shapes are distinguished by \S{}8. With \(h'=S w_0 w_1\) and \(m\) the fork marker the next two steps are
+\[
+ (S(S w_0 w_1)m)u\ \to_H\ (S w_0 w_1)u(m u)\
+ \to_H\ w_0 u(w_1 u)(m u).
+\]
+The same suffix remains in both steps. A negative stamp does not open a logical branch. At a positive stamp, mark the application to \(u\) before contracting. The first step marks the gate, its joint with the note and the note itself. The second marks both new calls and their joint. This is the precise interface with the transport argument in Appendix C.
+
+\subsection*{The first signal and its continuation}
+
+Two safety checks on the open reductions are necessary.
+
+1. Before the final cursor each copied argument is a compound. This is checked on the third spine argument at every replacement of \S{}2, declaring a variable compound only at sites where its actual substitution has this property. In particular every carrier supplied by a cell, view, return or bottom is compound. The parameters allowed to be \(S\) inside a label or an installation remain under the indicated constructors. To check for a premature flag, examine each node with right child the bare flag. At each such node its left child either has fewer than two arguments or is \(J\). This property holds at construction. To see the inductive step, suppose a head step on \(Sfgx\) copies a compound. Here \(x\) cannot be the flag, since \(Sfg\) has arity two and differs from \(J\). Nor can \(gx\) be the flag, since that would require \(x\) to be its key, excluded by the second child condition above. In the unchanged suffix an enclosing application to the flag would have had an active left child of arity at least three. Its only permitted value would be \(J\), which forces a copy of the leaf. The assertion follows by induction until the first such copy. Thus the controller can contain its own terminal without validating on a failed row.
+
+2. On entering the terminal the inert suffix contains exactly the successful output notes in the specified order, interspersed with negative notes, markers and administrative fields. Protection of the last kind under internal reduction is needed as well as a calculation of the active spine. Apply the two exit identities above at each return, starting with the empty output log.
+
+After the final failed sweep the controller presents \(J\,{\rm flag}\) with that suffix. Keep the suffix aside. The first two head steps on \(J\) give \(S\,S\,T\,F\,F\) and \(S\,F\,(TF)\,F\). Only the first is flat. Appendix~B computes every subsequent increment from the active prefix. We retain the following shape argument because numerical growth alone does not exclude spurious output notes.
+
+Here is an elementary proof that the suffix remains available forever. Call \(F\) good and close the class under \(ab\) when \(b\) is good and \(a\) is good, \(S\) or \(T\). By induction a good tree has at most two initial \(S\)'s as arguments, then only good arguments. With no initial \(S\) there is at least one argument. With exactly one initial \(S\) at least one more argument follows. In particular \(T\) is excluded.
+
+Start with at least three good arguments. Replace the first three \(f,g,x\) by the arguments of \(f\), then \(x,gx\). If none of these arguments is an initial \(S\), their count has not decreased. Otherwise make one more step \(S\,S\,a\,b\,\Gamma\mapsto S\,b\,(ab)\,\Gamma\). Here \(b\) is good and \(a\) is \(S\) or good. The original \(f\) had at least two arguments, so again the count has not decreased. This induction never touches the suffix and copies only compounds. Within a good tree a subterm applied to the leaf \(S\) can be only \(T\) or \(F\). The shapes of the flag and of notes exclude them. This proves continuing physical activity, persistence along the head sequence and the unique position of the flat step. Since any available head redex precedes every other redex in leftmost outermost order, the two strategies agree throughout.
+
+\subsection*{What keeps growing after the answer?}
+
+At the first success the active prefix is always \(J\). The flag and the computed word follow it. The prefix can supply its own arguments forever, so it never needs to inspect what it has computed. This gives a quantitative description of the same separation that protects the answer.
+
+\textbf{Proposition (terminal evolution).} Let \(j\) be the first structural success and set \(a_r=(L(t_{j+r+1})-L(t_{j+r}))\bmod 2\). Then
+\[
+ a_0a_1\cdots=00001110\prod_{n\ge1}\bigl(1^6\,0\,1^{6n+3}\,0\bigr),
+ \qquad
+ L(t_{j+r})-L(t_j)=\frac{4}{\sqrt3}\,r^{3/2}+O(r).
+\]
+The product means concatenation. The first letter records the flat step out of \(t_j\). Even the integer increments are independent of the answer.
+
+\textbf{Proof.} The repeating unit is a three-step call \(Uab\) with \(U=SF\). It copies \(b,b,ab\), hence gives three ones for even-sized arguments. Appendix B computes the first eight steps and the subsequent blocks. Block \(n\) uses \(2n+3\) triples of this kind and two isolated copies of \(F\). The first two triples precede the first such copy. The last copy ends the block. This gives the displayed word. Through the end of block \(n\) the elapsed time and gain are
+\[
+ h_n=3n^2+14n+8,\qquad L(t_{j+h_n})-L(t_j)=33+12n^3+87n^2+174n .
+\]
+For \(h_n\le r<h_{n+1}\) the next block adds at most \(O(n^2)\) and \(n=\sqrt{r/3}+O(1)\). Substitution gives the stated estimate.
+
+During simulation the old record is copied repeatedly. At the restart dates of Appendix D, \(\log_2 L(t_{H_s})=\Theta(H_s)\). After validation the gain above the stored answer grows only as \(r^{3/2}\). Both estimates concern unfolded trees. Can one recognize the change using just one bit per step?
+
+\section*{9. Reading only growth}\addcontentsline{toc}{section}{9. Reading only growth}
+The total node count of a full binary tree is \(2L-1\), so its increments would always be even. Leaves behave differently. Write \(p(u)=L(u)\bmod 2\). The open step \(S h k x\to h x(k x)\) emits \(1\mathbin{\rm xor}p(x)\). If \(x=zz\), the two copies of \(p(z)\) cancel and the bit is one for every substitution. The finite reader of Corollary~\ref{parity} uses only the resulting bits. Its state space does not depend on the machine, index or input.
+Recall that a step copies \(x\). For any open template its increment modulo two is
+
+\[1+(\text{number of fixed leaves of }x)+   \sum_z (\text{occurrences of }z\text{ in }x)\, L(z)\pmod 2.\]
+Induction on the template proves substitution, including repeated variables. An untouched suffix contributes nothing. Apply the formula at each spine replacement. Keep the two probe reductions as whole segments of lengths 66 and 70, short and long. All other segments are ordinary. Tracks for branches, stamps, empty tests and the initial cursor are included. In particular a failed write contributes its full word of parities.
+
+\textbf{From local steps to a stream.} At each junction it suffices to retain the kind of request that can follow. The arc table specifies these possibilities. A vertex specifies which return or request can come next. At each open identity, substituting all parities of the exposed variables gives a list of possible words with their two end vertices. Include repetitions. There are 11 vertices. The enumerated certificate has 321 entries including repetitions and 271 distinct edges with source, target, type and word specified. The latter set is the object of the test. Inclusion of the actual walk follows by carrying this list of edges through the proof of \S{}\S{}2–6. An elementary identity contributes the edge calculated by the formula, composition concatenates the walks, and suffix extension preserves them. For the two projections one keeps both possible next requests. There is no assumption that arbitrary sequences of edges can be realized.
+
+Here is a compact specification of the graph, so that one can redo the finite check without a file of bit strings. In addition to the terms in \S{}\S{}2–3 put
+
+\[P(x,y)=t(O(x))\,t(y),\qquad V_0(x,z)=s(x)\,t(z).\]
+In each row place the displayed arguments on the indicated term, take the indicated number of open spine steps and record the parity of the increment at every step. Use both Boolean values for each \textbf{distinct} variable in that row. Within each template and endpoint pair retain one copy per parity word before combining templates. Repeated edges from different templates may be kept. Repeated occurrences of the same variable have the same value. Suppress duplicate edges if desired. All edges are ordinary except the last two probes. The four request types \(t,d,e,\rho\) have vertices \(2,3,4,5\) respectively. The letter \(r\) in the table denotes the entire request, with fresh parameters. The entries grouped by slashes correspond in order.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}p{0.1513\linewidth}p{0.1424\linewidth}p{0.4272\linewidth}p{0.1691\linewidth}@{}}\toprule
+From & To & Starting term & Steps\\\midrule\endhead
+0 & 1 & \(S h k x\) & 1\\
+1 & 10 & \(I(A,[t(O(p))])\,t(x)\) & 2\\
+10 & 2 & \(A x\) & 3\\
+2 & 2 or 7 & \(P(x,y)\,t(z)\) & 7\\
+3 / 4 & same & \(P(x,y)\,r\) & 9 / 8\\
+2 / 3 / 4 / 5 & same & any view of \S{}2 on its request & the corresponding entry of \S{}2\\
+2 & 2 & \({\rm ret}(y,t(x))\,t(z)\) & 9\\
+2 & 2 or 7 & \({\rm ret}(y,\rho(p,x))\,t(z)\) & 16\\
+2 & 6 & \(K(h,y)\,t(z)\) & 11\\
+2 & 7 & \(Y(q,x)\,t(z)\) & 13\\
+3 / 4 & same & \(Y(q,x)\,r\) or \(K(h,y)\,r\) & 12 / 11\\
+3 / 4 & same & \({\rm ret}(y,t(x))\,r\), \({\rm ret}(y,\rho(p,x))\,r\) or \(V_0(x,z)\,r\) & 8 / 7\\
+3 & 5 & \({\rm cap}(p)\,d(x)\) & 14\\
+5 & 6 & \(K(h,y)\,\rho(p,z)\) & 13\\
+2, 3 or 4 & 9 & \({\rm cell}(h,x)y\) & 3\\
+6 & 9 & \(h x\), \(S h k x\) or \(S(S h k)u x\) & 0, 1 or 2\\
+7 & 8 & \({\rm line}(Q,h,q)\,t(x)\) & 10\\
+8 or 9 & 9 & \({\rm put}(k,h)x\) & 6\\
+8 or 9 & 2 / 3 / 4 & \(Ax\) / \(Bx\) / \(Gx\) & 3 / 25 / 22\\
+8 & 7 & short / long probe of \S{}5 on \(K(A,Y(q,x))\) & 66 / 70\\
+\bottomrule\end{longtable}\endgroup
+To see why these boundaries suffice, follow a carrier through a single request. A view forwards the same request, leaving its vertex unchanged. So do the stored continuations for the two right requests. A cell enters the instruction vertex 9. An installation stays there until the command picks its next request. The empty right exit changes 3 into 5. Either left exit can then enter the writer at 6. The zero-length edge here allows an unstamped writer. A double stamp copies the same argument twice. Thus the two bits on that edge agree. These cases prove the walk property by induction on the list derivation. At the top level, \(P(p,x)\) forwards \(t\) to \(p\) and either right request to \(x\). The return to a cursor may enter vertex 7 directly. For a probe, start with \(u=K(A,Y(q,x))\) and replace \(u\) by \(Fu\) once for each 1 of the probe word. Open expansion gives the prefix \(q\,t(V_0(x,V_0(Y(q,x),u)))\) with 30 or 32 further arguments. Its right projection is again the one at \(x\). This checks the two long edges without assuming any property of the data. In particular the \(e\)-view must also forward \(\rho\) at vertex 5, and the opening must pass through vertex 10.
+
+\subsection*{Recovering the complete answer}
+
+Take the pattern \(V=1110011100110011\) and its bitwise complement. Every probe begins with one of these two words. At the next bit a repetition of the last bit means short and a change means long. Here is a reproducible finite certificate excluding any competing occurrence, even across a junction. For each of the two patterns keep a set of lengths, initially \(\{0\}\). Before shifting, use membership of 16 for the decision on the current letter. On reading \(b\) replace each set by
+
+\[\{0\}\cup\{i+1\mid i<16,\ i\text{ in the set and pattern}[i]=b\}.\]
+It records exactly the prefixes which occur as suffixes of the stream read so far. The two updates preserve both inclusion and nonempty unions.
+
+For vertices 0 through 10 use the following upper bounds in compressed form.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+1   6   100862   81654   144358   480   34798   2558   6240   3080190   126
+\end{Verbatim}
+Number bits from zero, starting at the least significant bit. Expand an integer by starting at the empty stream. For each set bit \(2j-1\) or \(2j\) with \(j\geq1\), add the pair of length sets obtained by reading the first \(j\) letters of \(V\) or its complement respectively from the initial pair. Take componentwise union. The complete finite check is as follows.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+for each (source, target, word, kind) in the arc list
+    run both the initial pair and the upper pair at source on word
+    check that the latter ends within the upper pair at target
+    check that the decisions on the two runs coincide at every letter
+    check that the former has no decision except at position 17
+        of a probe, where its decision equals kind
+\end{Verbatim}
+\textbf{Why the finite test covers an unbounded run.}
+At each edge boundary the actual match sets contain the initial pair and lie inside the certified upper pair. Indeed, the empty prefix always matches and a nonempty match extends one shorter by one letter. Monotonicity therefore sandwiches the actual run throughout the next edge. Silence above forces silence throughout. A match below forces the same decision throughout, since a suffix cannot equal both complementary patterns. The final inclusion restores the bounds. No upper pair need be realizable. Empty edges do nothing. The covered walks reach the signal or cover arbitrarily long prefixes on divergence. Commitment makes every continuation silent.
+
+Start with zero short probes. Count short probes since the last long one. On recognition of a long probe, emit nothing, 0, or 1 for counts 0, 1, or 2, then reset. On recognition of the third short probe count 49 further letters, commit on the last one and enter a silent state. This is a fixed finite computation. Its clock receives one parity at a time. The count may be capped at three since that value changes the mode of the transducer.
+
+\textbf{Which binary streams?} The preceding argument uses only walks from the initial vertex. Here is a separate finite check for replacing this reader by the 106-state table in the supplement. Keep the longest suffix that is a prefix of either pattern. Its suffixes recover every shorter match. Start at vertex zero with empty suffix, count zero and table state one. For each outgoing edge run both readers letter by letter, comparing silence, either output bit and commit at each position. On commit stop that path. Otherwise enqueue the endpoint with both updated controls unless already visited. Induction on the number of whole edges covers every walk, and the inner comparison covers every partial last edge. The search visits 246 boundary tuples and processes 9,574 edges with multiplicity (105,762 letters). All 16 committing traversals end at the last letter of a short edge.
+
+This restriction matters. On \texttt{0001100011001100011000110011001} the pattern rule sees a short probe at 17 and a long one at 31. It emits zero at 31 while the table is silent. Thus agreement up to the first commit on the specified walks does not identify the two total binary machines. No equivalence after that stopping time is needed.
+
+\textbf{At most one pending letter.} Let \(D_0\) be the raw word committed by successful rows and \(T_0\) the word transmitted by the reader. At returns
+
+\begin{equation}\label{pending}D_0=T_0\,d,\qquad |d|\leq1 .\end{equation}
+The long probe at the start of the next sweep releases the pending letter of \eqref{pending}, if any. Success before the first short probe leaves none pending. Success between the first and second leaves 0 pending, between the second and third 1. Success immediately restarts the sweep. Failures add no pending letter even if a note is attached. Only a sweep with no success reaches the third short probe, by which time all earlier letters have been emitted. At its end, \(17+49=66\) letters after its beginning, the reader commits at exactly the first structural validation. The step which copies the leaf comes \textbf{next}. Its parity alone could never identify zero growth. In \(SSSx\), both \(x=S\) and \(x=SSS\) give bit zero, with increments zero and two respectively. The reader needs neither an absolute step number nor access to its past output. On a divergent run of a legal file the controller never enters the terminal scan (\S{}6). Thus it never reaches the third short probe in a sweep. The completed-word reader releases no raw letters and never commits. The progressive reader below can still report infinitely many bits.
+
+\textbf{One decoder for both observations.} Use the same filter as for the structural log. Skip the first 26 raw letters. In each subsequent block of 13, save the fourth letter, release it on the thirteenth and discard any unfinished block at commit. Call the resulting word \(F_{\rm out}(w)\) on a raw word \(w\). This requires only a bounded position and one saved bit.
+
+Compose the scanner, counter and final wait with this filter to obtain \(D\). Advance the filter only on a raw letter. Pass the commit through and stop. All controls are finite and none reads the output tape.
+
+\textbf{Proof of Corollary~\ref{parity}.} Both readings are undefined before the signal. At the signal \(d=\epsilon\) in \eqref{pending}. The filter thus sees precisely the structural word, including its last complete cell if any. From then on protection fixes the log and commitment fixes the output. If the signal never occurs the first case holds throughout. The input bit of the flat step is never needed. The identification with \(P_j\) follows from the send rule below.
+
+\subsection*{A single word detects termination}
+
+Following the probes recovers the answer. A simpler question asks only whether an answer ever appears. For this it suffices to look for one short word, without knowing the alignment of the probes.
+
+\textbf{Corollary.} On the runs of Theorem~\ref{main} under head or elementary leftmost-outermost reduction, each of the words
+\[
+ \mu=\mathtt{00011101111},\qquad
+ \omega=\mathtt{00011101111110111111111011}
+\]
+occurs exactly once on success and never on divergence. Occurrence of either given word is undecidable from the compiled seed. Both matches start at \(b_{j+1}\), where \(j\) is the first validation time.
+
+Why give two words when the first is a prefix of the second? The longer one follows from the graph already used to decode the answer. The shorter one requires two additional facts about the machine.
+
+\textbf{Proof.} The graph above excludes \(\omega\) even across edge boundaries. Appendix B gives the finite suffix calculation. This settles divergence and excludes all occurrences ending before the first terminal letter \(b_j\). A crossing occurrence cannot end in the first four terminal letters since these are zeros and \(\omega\) ends in one. If it ended later it would contain four consecutive zeros. The formula of \S{}8 gives
+\[
+ b_j\cdots b_{j+26}=0\,\underbrace{000\,111\,0\,1^6\,0\,1^9\,0\,11}_{\omega}.
+\]
+Only offsets zero and one can begin three consecutive zeros. Offset zero fails on the fourth letter. Thus the unique match starts at \(j+1\).
+
+For \(\mu\), the same argument applies from the cut onwards. To exclude earlier matches we must remember which parity choices can occur together. On a successful trial the last cell lies directly above the fresh bottom, so the return traverses just one view. At the writer exit the two relevant parities are complementary. Appendix B proves both restrictions and checks that the refined graph excludes \(\mu\). Finally, deciding occurrence of either word would decide the domain of a fixed partial computable function with undecidable domain.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+State & Observation & What the observer knows\\\midrule
+\(t_j\) & Probe protocol complete & Both readers have the answer\\
+\(t_{j+1}\) & \(b_j=0\) & The flat step has occurred\\
+\(t_{j+2}\) & Probe suffix followed by \(00\) & One of four patterns confirms success\\
+\(t_{j+12}\) & \(b_{j+1}\cdots b_{j+11}=\mu\) & The eleven-bit test confirms success\\
+\(t_{j+27}\) & \(b_{j+1}\cdots b_{j+26}=\omega\) & The longer test confirms success\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table follows a successful run. A zero bit alone cannot distinguish the flat step from positive even growth. At \(j+2\) the preceding probe suffix matters too. Each later test confirms success without recovering the answer.
+
+Appendix B distinguishes two optimality statements. On the full graph, \(\omega\) is the unique shortest individual reserved word covering all four joins. On actual runs over all legal deterministic files and tapes of \S{}6, \(\mu\) is the unique shortest individual alarm word. With words of at most eleven bits, even a family cannot improve its worst-case delay of twelve contractions. The eleven-bit test works for the fixed universal file in particular. Its minimality for that file alone remains open.
+
+\subsection*{Keeping the word as it is sent}
+Can the same dynamics reveal a computation that keeps producing information without ever reaching a final answer? In the table of \S{}5 two rows distinguish writing beyond the represented tape from changing a cell already present. Reserve the former operation for output.
+
+\textbf{Theorem~\ref{main}, producer clause (one run, three observations).}
+Consider the execution of \(E(w(p,v,x))\) in \S{}7 with its dispatch cuts \(\tau_n\).
+A fixed local rule samples 21 positions in the last \(53\,738\) increment parities once this window is full. It reports every output bit exactly once and in order. Let \(P_i\) concatenate its data events through the first \(i\) contractions. At every date
+\[
+ R(t_i)=\widehat D(b_0\cdots b_{i-1})\in\{\bot,P_i\}.
+\]
+The common answer becomes defined if and only if the producer halts. A finite stream alone does not determine whether this happens. At its first defined date \(j\) all data events are strictly past. For every \(i\ge j\) both answers equal \(P_i=P_j\). The structural answer survives in every descendant. The unique flat step leaves \(t_j\), and the rule reports the end exactly once at \(j+12\). On divergence neither event occurs.
+
+\input{Figures/Observations}
+
+\textbf{Sharp local horizon.} On the wider class of legal deterministic files of \S{}6, report each write to an absent right cell at the specified long decision. With no clock, file identity or earlier state, exactly \(53\,738\) consecutive increment parities suffice and are necessary in the worst case (Appendix E). This statement concerns the span of a window, independently of how many positions are sampled.
+
+\textbf{Event lemma (between dispatches).}
+From \(\tau_n\) to \(\tau_{n+1}\) the new data events spell exactly the suffix appended to \(y_n\). Initialization and closing contribute none.
+
+\emph{Proof.} Only a send writes beyond the represented end, once, after logging the bit (Appendix E). Writing there uses row 33 for zero or 63 for one. Revisiting even a written zero uses neither: that cell is now explicit. The window test selects exactly these rows at the following long decision, before the next dispatch. The first unpaired decision lacks a full window. Each subsequent long decision follows a writer of at least \(56\,534>53\,738\) steps. No silent move, initialization or closing writes beyond the end, and the terminal tail produces no data match. \(\square\)
+
+\emph{Proof of the producer clause.} Induction gives \(P_{\tau_n}=y_n\), starting with the empty journal. Between cuts the journal may lead the observation by one bit. Infinite runs have cofinal cuts even when emissions cease. On halt the drain supplies exactly the literal of the last journal. Both completed readers recover its digits by \eqref{pending}. Section 8 gives the flat step, Appendix B the delayed alarm and \S{}10 persistence. \(\square\)
+
+A late observer can read events whose windows it receives. Neither the window nor the transducer state stores the output history.
+
+\textbf{Agreement before commitment.}
+On these same head runs let \(Q_i\) be the bits written by the complete-cell filter of \(D\) through step \(i\), ignoring the commit symbol. This is the accumulated output, including letters not yet validated. With \(\preceq\) denoting the prefix order,
+\[
+  Q_i\preceq P_i\quad(i\ge0),\qquad
+  Q_i=P_i=P_j\quad(i\ge j\text{ if validation occurs at }j).
+\]
+Indeed, before the drain \(Q_i=\epsilon\). By the time the drain starts, even the last send has been observed, since it precedes the next dispatch. Write \(y\) for that final journal. The raw letters arrive in the order of \({\rm Lit}(y)\). After \(k\) raw letters the filter has copied exactly the first
+\(\lfloor\max(0,k-26)/13\rfloor\) digits of \(y\). For \(001\) the lengths \(26,39,52,65\) give \(\epsilon,0,00,001\), respectively. At commitment every cell is complete and no further digit can appear. If the producer runs forever the first case applies throughout. Equality alone cannot signal completion, as two empty prefixes already show.
+
+On the framed inputs of \S{}7 even the first raw letter certifies that the producer has halted. The framing supplies a header even for an empty answer. This early inference uses the synchronized protocol. It neither validates a completed word nor gives an earlier reserved pattern in~the~sense~of~Appendix~B.
+
+\textbf{Corollary.} The infinite binary streams obtainable from finite closed \(S\)-terms by this fixed observation are precisely the computable binary sequences.
+
+\emph{Proof.} Emit the successive values of a total computable bit function. Conversely, for a given finite term, simulate head steps and apply the rule until the requested data event. On arbitrary terms ignore end events for this enumeration. A finite head path cannot qualify. Infinitely many data events guarantee termination of the search for each index. \(\square\)
+
+Both the completed-word reader and the progressive rule use the head order. What survives when contractions take place inside the term before the head step?
+
+\section*{10. Why internal steps cannot invent an answer}\addcontentsline{toc}{section}{10. Why internal steps cannot invent an answer}
+\textbf{Spine factorization.} Every finite unrestricted reduction \(a\to^*v\) factors into a head prefix followed by independent reductions in the arguments of the resulting spine. Induct lexicographically on the number of leaves of \(v\) and on the length of the given path. Remove the last step. Its source is no larger, so the shorter path factors. If the last step lies inside an argument, append it to the corresponding development. Otherwise the factorization ends by developing \(Sfgx\,\Gamma\) to \(Sf'g'x'\,\Gamma'\) componentwise and then contracting it. Perform the head step first. It remains to go from \(fx(gx)\,\Gamma\) to \(f'x'(g'x')\,\Gamma'\). Factor the development of \(f\) itself, using \(L(f')<L(v)\). Lift its head prefix in front of \(x,gx,\Gamma\). The remaining developments, including those of the two occurrences of \(x\), are in separate arguments. The induction includes flat steps, and does not require finite normalization.
+
+\result{Theorem}{free}{Safety and persistence under unrestricted reduction}On all producer inputs of Theorem~\ref{main}, every structural answer occurs on the head sequence and survives in every descendant of the answering tree.
+
+By factorization, in a reachable tree the spine has the same number of arguments as at a head-step index and each argument is a reduct of its counterpart. A whole flag in a given position and a leaf in the third position are invariant under these developments. Therefore a successful free observation comes from a successful head-step index, with the same word by protection. Conversely the head path is itself free. Persistence also holds starting at a free success. An internal step preserves the tests. A head step after internal development projects to the next terminal step and developments of its fields, including both copies of the third argument. Apply the factorization argument to the active prefix if it exposes more head steps. The good prefix of \S{}8 never reaches the protected suffix. This proves persistence under one step and hence under every finite continuation. On divergence the same argument excludes both validation and a flat \textbf{head} redex in every reachable tree.
+
+Factorization preserves a target, not its sequence of increments. The 106-state implementation illustrates the distinction. On the divergent example 100, take 30 head steps and then 49 internal contractions at the occurrences recorded in \texttt{Reserve.json}. The table commits the empty word at step 79 without a structural signal. On these very bits the pattern scanner recognizes just one short probe, at bit 40, and does not commit. The example refutes unrestricted use of the table. It says nothing about impossibility for every reader. See \texttt{NativeDetour.json} and \texttt{Checks/Readers.js}.
+
+\textbf{One simulation for three observations.} A source halt supplies a raw structural answer by \S\S{}6--8. Conversely any free success projects to a head success, which by the same simulation can only be the raw result of a halt. The head path itself is free. Section 9 identifies the parity commit with this very signal. There cannot be two candidate dates, since each first validation precedes the unique flat step. Applying \(F_{\rm out}\) once to the common raw graph gives the three relations of Theorem~\ref{main}. This proves existence along some free path. A schedule can instead stay inside a field forever.
+
+\section*{11. Independent computation in the reduction graph}\addcontentsline{toc}{section}{11. Independent computation in the reduction graph}
+Allow the two records for each state and scanned bit to differ. Fix a positive state count, a start state, a two-choice binary machine and a finite tape. Exchange the start state and zero throughout the machine and its labels. The target is a partial map on finite binary addresses. The root is the initial configuration with no answer. At an active address each choice gives a child. A move labels it by the new configuration without an answer. A missing instruction labels it by the present configuration with a raw answer, possibly empty. This last child has no children. Equal labels at two addresses remain distinct events.
+
+Read \(01\) as taking choice zero at the root and choice one at its child, whenever those edges exist. The direct view \(V\) reads events already exposed. At each site \(W\) may look ahead by head steps to the first inspection that finds a fork or a terminal flag. It uses that boundary only if the pair is already open there. It never steps past a closed pair to open it. Otherwise it keeps the direct reading. Appendix C.1 specifies the recursive tests. An event here means the first appearance of a labelled address in the specified view. Many physical contractions can intervene between events. Revealing both children represents alternatives simultaneously, without choosing a source trajectory.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.34\linewidth}p{.37\linewidth}@{}}
+\toprule
+Observation & Input and operation & Guarantee on the stated domain\\\midrule
+Signal & Nine-state tree test & Boolean on every finite tree. Read the log separately on acceptance.\\
+Temporal & One increment parity per head step & A word at validation, or successive events with the progressive rule.\\
+\(V\) & Inspect exposed fields recursively & Recover labelled addresses, including configuration data.\\
+\(W\) & Inspect sites with local head look-ahead & Atomic new addresses on reachable steps. No finite bound on the size of the returned map is assumed.\\
+C.7 & Fixed state count, address automaton and predicate & One existential Boolean by a finite tree automaton on the promised inputs.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two branching views use one direct inspection. On reachable terms Appendix C.3 constructs a reduction \(x\to^*M(x)\) with
+\[
+ V(x)\subseteq W(x)=V(M(x)),\qquad M(M(x))=M(x).
+\]
+Thus the extra operation acts on the term, where the operands of a pending fork are still available. The look-ahead of \(W\) belongs to the observation algorithm. It supplies no choice to the reduction relation. Neither it nor the reconstruction of configurations is needed for the deterministic theorem.
+
+\result{Theorem}{branch}{Branching emulation and atomicity}From every reduct of the corresponding seed, the two views of Appendix C satisfy \(V\subseteq W\subseteq\) the target as graphs of labelled addresses. They are monotone. One can reach a tree where both equal the current W. Every finite prefix-closed part of the target containing the current W can then be realized exactly in both views. Each individual contraction adds at most one address to W. For any reachable \(x\) and finite family \(B\) of pairwise disjoint redex occurrences in the unfolded tree, write \(x[B]\) for contracting them once each. Then
+
+\begin{equation}\label{union}W(x[B])=W(x)\cup\bigcup_{p\in B} W(x[\{p\}]).\end{equation}
+By \eqref{union}, each new address already appears when some one member acts alone. No uniqueness of the witnessing occurrence is assumed. At a shared address all labels agree because both views lie in the same target. These conclusions concern physical occurrences. Sharing two equal branches in storage cannot justify changing both by contracting one. As a basic example suppose that two active children are ready to report. After preparation without a change of W, contract the left reporting occurrence and then the right one. Contracting them in reverse order gives literally the same tree. Neither of the two intermediate terms can reach the other, since each lacks an address permanently present in the other.
+
+\begin{minipage}{\linewidth}\begin{center}\includegraphics[width=.94\linewidth,height=.53\textheight,keepaspectratio]{Figures/Square.pdf}\end{center}
+\plate{square} Each edge adds one address, which may carry an active configuration. The two middle terms are incomparable. The four physical terms are distinct even when labels coincide. Edge lengths count contractions after silent preparation.\end{minipage}\par
+
+\result{Corollary}{cube}{Physical hypercubes}For \(d\) distinct missing addresses whose parents are active and present, all subsets are realized by a cube of dimension \(d\). The directed distance for comparable subsets in increasing order equals the difference of their sizes. There is also an order-preserving and order-reflecting choice of representatives for all finite extensions above a given reduct. It depends on that reduct. Its edges can include reorganization. The cube distance statement is local. Figure~\ref{square} illustrates the case \(d=2\).
+
+\textbf{Prescribing a publication order.}
+Fix a reachable \(x\). The sets obtainable as the common union of the two views along an infinite reduction from \(x\) are exactly the prefix-closed parts of the target containing \(W(x)\). Moreover one may prescribe any finite or countably infinite listing of the missing addresses of that part, without repetition and with each missing parent listed before its children. Indeed start with \(W(x)\), add one listed address at a time and repeat the final set forever for a finite list. Apply the strictly increasing checkpoint construction of C.3. Between successive checkpoints both views stay between the two adjacent sets, so neither can insert a different address or reverse two publications. Every such part admits a listing by increasing depth. Necessity follows from soundness, prefix closure and monotonicity of \(W\). This is an existence assertion about reductions. It gives no fairness guarantee for an independently chosen schedule.
+
+\textbf{Equal choices recover the functional answer.} Use the very file and tape of Theorem~\ref{main} in the branching interpretation. Both records of each pair agree. Induction on depth shows that every address of a given depth in the target has the same label. The root is fixed, each move gives the same successor at both children, and a missing instruction gives two terminal children carrying the same raw word. Addresses remain distinct. Project a visible map to \(\bot\) if it has no terminal label, and otherwise apply \(F_{\rm out}\) to any terminal word. This is well defined and monotone. By soundness every such value is the functional answer. Conversely, on success a finite path to a terminal child can be adjoined to the current map from any reduct and realized by Theorem~\ref{branch}. Thus the attainable answers agree. This argument identifies neither the dates of exposure nor the physical paths. The structural reader of \S{}8 requires no search through addresses. In particular, if this reader is already successful, the projected answer is obtainable by further reduction, without any requirement that it be visible at that instant.
+
+\textbf{What parity cannot locate.} In a prepared cube of dimension three (Corollary~\ref{cube}), two of the three reporting steps have equal increment parity. Perform just those two in opposite orders after the same preparation. Each copies an argument untouched by the other, so the two-bit traces coincide. The intermediate views \(W\) differ by the identity of the address added, yet both paths end at the same physical term and admit the same continuations. Consequently even an observer with unlimited memory, given the seed and the entire parity record, cannot reconstruct \(W\) at every intermediate date of all free paths. This concerns exact address histories, not the recovery of a final word along the head sequence.
+
+The semantics is asynchronous exposure of a computation tree. A path can reveal mutually exclusive choices of a source run at different addresses. This gives access to the branching relation, without identifying a single arbitrary reduction path with one nondeterministic run. Even a maximal family of simultaneous contractions can leave a necessary outer redex waiting indefinitely. For each fixed seed and finite depth, a bounded number of parallel outermost rounds suffices, even with arbitrary finite reductions interspersed. Local fairness also suffices for eventual exposure if a protected step continuously due at one address eventually leads a transition followed by a finite free path. This time the bound can depend on the path. By contrast, Appendix C.6 gives endpoints of arbitrarily many inclusion-maximal disjoint rounds with neither first address exposed. This last assertion concerns possible endpoints at each count and leaves deterministic head reduction unaffected.
+
+\section*{12. Checks and experiments}\addcontentsline{toc}{section}{12. Checks and experiments}
+\textbf{What was actually run?}
+For a completed word, start with \texttt{move0} and \texttt{move1} below. The same small machine yields different one-bit answers after the cell filter. For the distinction between a raw bit and a word, start with Figure~\ref{growth}. These runs execute elementary S contractions on particular files of \S{}6. We test the larger fixed file of \S{}7 separately at the level of binary moves.
+
+\textbf{Checking the common interpreter.} A single binary interpreter with 828 states and a \(66\,552\)-bit description implements both uses under the same fifty-row controller. Appendix E checks its scan paths. On 60 terminating producer instances an independent simulation checked the output at each send, the final head position and the entire suffix through the guard in \(35\,810\,404\) binary moves. These are interpreter moves. No complete head replay of this file is claimed.
+
+\textbf{Dispatch checks.}
+A separate decoder checks both copies of each file record. At each dispatch it compares the full support of the binary tape with the eight fields reconstructed from the source and the expected base and guard. Besides the 60 tests above, use all \(13^2\) one-state producers on \(\epsilon,0,1\), stopping at the fifteenth return if still running. For each scanned bit there are \(1+2\cdot2\cdot3\) choices (absence, or a write bit, a direction and an output action). The 567 tests cover 7,396 dispatches and 4,552 sends in 58,840,330 binary moves, with 120 halts. Truncated runs certify no divergence.
+
+\textbf{An elementary head replay.} The small machine used below has initial state zero. In either column state zero stops on 0 and on 1 writes 0, moves left and enters state one. State one stops on 1 and on 0 writes 0 and moves right in state one. Starting with 1bc, two moves take the head back to the erased first square. The third move places the head on \(b\). If b is 1, the leading pair 1c gives the single raw bit c. With b and c both zero the head moves right over zeros forever. This is the divergence proof for 100. No inference about divergence is made from the length of a trace.
+
+\textbf{Two output conventions.} The three runs in Figure~\ref{growth} report the raw word of \S{}6. In particular 110 and 111 give the one-letter words 0 and 1. Neither is a literal frame. Applying \(F_{\rm out}\) to either would give \(\epsilon\), since the first 26 letters are skipped. To see the distinction, a literal answer \(y=0\) instead has the 39 raw letters
+\[
+ \underbrace{1101\,0^9}_{\text{header}}\quad
+ \underbrace{0111\,0^9}_{\text{sentinel}}\quad
+ \underbrace{0110\,0^9}_{\text{data}} .
+\]
+The filter saves the zero at index 29 (counting from zero) and emits it on receipt of letter 39. This is a decoding example. The runs below use small specified files, not the universal interpreter of \S{}7.
+
+\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.94\linewidth]{Figures/Growth.pdf}\par
+\raggedright\small\plate{growth} Three tapes, one file, 68 channel bits and 679,547 leaves initially. The two distinct raw words both decode to \(\epsilon\).
+\end{minipage}\par
+
+\textbf{Reading Figure~\ref{growth}.} Substitution confirms the first 13 increments. The 80 samples through step 65,536 agree. Comparing every increment, tape 100 first differs from both others at step \(311\,996\) by \(-24\). Tapes 111 and 110 first differ at step \(316\,056\), with 111 larger by \(24\). In each comparison the parities and the states of the 106-state reader first differ nine steps later. Here step \(k\) consumes \(b_{k-1}\). These are prefix observations, well before any answer. The terminal increments come from the common active prefix of \S{}8. The parity windows end at validation or at the end of the recorded divergent prefix. The two successful 64-bit windows coincide. The reader has already emitted the two different raw bits. For \(110\) the gap from emission to validation is 39,987,531 contractions. These windows alone therefore cannot distinguish the raw words. Persistence is a theorem about descendants. Panel C shows \(L(t_{j+r+1})-L(t_{j+r})\). Panel E sums those increments from offset zero up to, but excluding, offset \(r\).
+
+For a comparison of the two clocks, count only winning rows of \S{}5 in this example. The file has 32 bits. Both \(110\) and \(111\) use 66 loading successes and 257 further successes, including the transition to stop. The winning tags agree except at success 322 (counting from one), where 58 emits zero or 60 emits one. The latter sweep passes an extra short probe. Equal counts of successes therefore need not mean equal numbers of trials or equal access costs. The two measured head-step indices differ by 33,133,972 contractions. The count of 323 is a list-level calculation for this table, separate from the physical runs and from the universal file of \S{}7.
+
+\begin{minipage}{\linewidth}
+\tabname{experiments}{Specialized tables. Steps count head contractions before the first signal. The raw words precede the literal filter. For 100 the proof of divergence is independent of the recorded prefix.}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{0.2581\linewidth}p{0.1691\linewidth}p{0.2136\linewidth}p{0.2492\linewidth}@{}}\toprule
+Tape or test & Steps to validation & Raw word & Complete runs\\\midrule
+empty & 65,342,770 & empty & Node and Wolfram\\
+id & 140,685,902 & 0 & Node and Wolfram\\
+right & 599,310,622 & 1 & Node and Wolfram\\
+not0 & 3,761,487,184 & 1 & Node\\
+not1 & 4,668,613,628 & 0 & Node\\
+110 & 8,222,770,291 & 0 & Node and Wolfram\\
+111 & 8,255,904,263 & 1 & Node and Wolfram\\
+100 & no validation & undefined & prefix only\\
+\bottomrule\end{tabular}\endgroup
+\end{minipage}
+
+Node and Wolfram Language both completed five runs (\texttt{empty}, \texttt{id}, \texttt{right}, 110 and 111). The native Wolfram Language replay of 110 covers 547 consecutive segments. The recorded reader index, growth check and stack depth agree with Node at 90 checkpoints. The first of the 128 contractions following validation is the flat one. The word and flag are still present at step 8,222,770,419. For 111 the native replay spans 582 consecutive segments with 105 matching Node checkpoints. The provisional 1 appears at 8,215,916,325. Validation follows at 8,255,904,263 and the record continues through 8,255,904,391. These recorded indices are observations, not predictions of a running-time theorem. For 100 a recorded prefix spans 16,777,216 steps. These experiments use concrete witness machines. They do not execute the fixed 828-state interpreter of \S{}7. The Wolfram Language implementation uses a shared seed and an immutable stack for head steps. Occurrence operations on small trees are available separately. Agreement on examples gives a check on the implementation. A general refinement proof for this software would require an additional argument.
+
+\subsection*{From raw bits to nonempty words}
+The distinction in Figure~\ref{growth} raises a practical question. Can the parity reader deliver two different \emph{complete} answers? In a first pair of tests the machine halts immediately. It reads a framed zero or one. In a second pair the same one-state machine writes a one and moves right on zero, and halts on one. Number tape squares from zero. The two tapes differ only at square 2. A zero there sends the head on to square 4, whereas a one stops it at square 2. The data bit at raw index 29 therefore comes from square 63 or 61 respectively. Both bits are already present. The computation chooses which one to read.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & Moves & Raw length & Filtered word & Head steps to commit \\
+\midrule
+\texttt{read0} & 0 & 39 & 0 & 1,774,632,704 \\
+\texttt{read1} & 0 & 39 & 1 & 1,784,385,088 \\
+\texttt{move0} & 4 & 39 & 0 & 5,472,356,088 \\
+\texttt{move1} & 2 & 40 & 1 & 4,090,275,671 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last raw bit of \texttt{move1} starts an incomplete cell and contributes no output. A separate C++ head reducer runs the seeds of \S{}6, feeds growth parities to the 106-state reader and filters complete cells at commitment. In all four traces the first flat step leaves the committing term. The eleven-bit alarm first fires twelve steps later, measured from commitment. Each run continues to step \(j+128\). The reducer checks the retained spine (Appendix B) but does not evaluate the structural reader or run the universal file of \S{}7.
+
+\textbf{What distinguishes a zero from silence?}
+Consider a single state that writes zero and moves left on zero. With an empty tape the first write is to an absent cell. With one explicit zero it simply replaces that cell. All subsequent left moves find represented zeros in both runs. The rule of Appendix~E therefore reports one zero in the first run and nothing in the second. In the first \(180\,000\,000\) head steps of each run we observed just this difference, with the sole emission at step \(149\,079\,906\).
+
+On an empty tape, moving right instead gives a fresh cell on every move. Writing zero produced its first event at step \(156\,054\,953\). Writing one produced its first two events at steps \(167\,101\,666\) and \(350\,393\,848\). These are literal reductions of small compiled examples. Their recorded windows check the local reader. Infinite production follows from the tape invariant.
+
+\subsection*{Formal verification}
+\textbf{Scope.} The original export covers seven roots for the fixed fifty-row controller. See \texttt{Claims.md} for their Lean names. Universality gives an existential witness for \texttt{Index.frame} and \texttt{Standard.input}. AllTables concerns branching networks. LiteralBoundary gives agreement at every date for the complete-cell reader on arbitrary machine inputs. SourceRestriction specifies the domain of service. WindowProof.direct concerns completed readers on an existential file. Replay.direct and Eight.showcase concern examples.
+
+\textbf{The specified interpreter.} The original existential result does not identify the file in \S{}7. The theorem \texttt{ArticleCentral.main} identifies it. For this table, \texttt{ArticleShort.effective} supplies one primitive recursive translation giving legal programs with the required graph. For every legal source program and input, \texttt{ArticleAfter.complete} gives the initial cut, positive simulation of each enabled move and the final frame on absence. These results discharge all three premises of \texttt{ArticleDirect.concrete}. The same translated input gives the structural answer and both completed parity readings at the same validation time. This does not certify the dates of individual progressive emissions.
+
+\textbf{Independent checks.} The original export has 16,815 declarations in 123,376,593 bytes. The intermediate conditional result has 9,400 in 51,694,793 bytes. The unconditional result for the specified interpreter has 14,123 in 83,875,617 bytes. The verification records report acceptance of all three exports by the Lean kernel and Nanoda. The streams overlap. The reported axioms are propositional extensionality, classical choice and quotient soundness. These checks rely on the definitions, export procedure and checkers and do not rebuild all Mathlib imports.
+
+\textbf{Other results.} Progressive output, the local window lower bound, the restricted comparison minimum, the eleven-bit alarm and sharp delay, terminal growth, the additional asymptotic arguments and the extensions in C.3 and C.6 remain paper results. Separate lemmas verify finite samples, factor a complete development and compose positive paths under hypotheses. See \texttt{Claims.md} for the boundaries.
+\textbf{Supplementary materials.}
+For later work see the \href{https://github.com/vlcmstone/Publications/tree/main/SCombinator}{project page}. For this paper use \href{https://github.com/vlcmstone/Publications/tree/s-combinator-v1.0.0/SCombinator}{\texttt{s-combinator-v1.0.0}}. Check the project manifest before extracting \texttt{S-Combinator-Verification.zip}. The three proof streams are separate downloads under \texttt{Certificates/}. See \texttt{FormalCoverage.md} for their scope.
+
+\section*{13. Scope and related work}\addcontentsline{toc}{section}{13. Scope and related work}
+Universal computation, termination and completeness as a basis of combinatory logic are different questions. Our construction answers the first in the emulation sense of [1]. Every seed of the deterministic theorem continues to contract. The terminal event is logical. No general abstraction algorithm using S alone is implied. For structural background see also [6].
+
+For parallel computation see [4], for innermost reduction with a fixed subtree pattern see [11], and for serial and branching computation see [9]. Our outermost guarantee does not cover arbitrary maximal disjoint rounds with intervening finite reductions as in [4]. Theorem 3(c) of [10] realizes increasing sequences of parts, including repetitions, along a suitable reduction with at most one new vertex per step. See \S{}11 and Appendix C.3 for our conventions.
+
+\textbf{Elementary leftmost-outermost reduction.} We answer the question of [10, \S{}10.3] using the reader of [10, \S{}2.2] and the block order of [10, equation (2.1)].
+
+Take the product of the nine-state signal test and the finite tests for both kinds of positive note. A fixed tree pattern with independent holes is recognized by recording matches of its finitely many subpatterns. At an application also record whether the right child is a zero note, a one note or neither. The nine states detect the signal only. Reject at the root if it is absent. Otherwise read the local note class on each move to the left child. On \(S a_1\cdots a_m\) these moves process \(a_m,\ldots,a_1\), in chronological order since each new note is placed nearer the head. Ignore non-notes. The complete-cell filter of \S{}9 writes at most one bit per move. At the leaf stop without further output. Success with no emitted bits returns \(\epsilon\). The walk terminates on every finite tree. This reader uses neither parity history nor branch inspection.
+
+\textbf{Putting the index last.} Write \(u\) for the low-first binary numeral of an ordinary program number \(c\), empty for zero. Let \(f_c\) denote its partially decoded word function. Fix a producer description \(v_*\) by applying \S{}7 once to the partial computable map
+\[
+ x\,u\,1\,0^{|u|}\ \longmapsto\ f_c(x).
+\]
+Count the trailing zeros, remove the preceding one and take that many preceding bits as \(u\). The rest is \(x\). Missing delimiters, noncanonical numerals or insufficient bits may lead to silent divergence. This parsing is effective and unique, also when \(u\) is empty (remove just the final one), when \(x\) is empty, or both. The producer parses this suffix. The interpreter is unchanged, but the compiled input and run may differ. Apply Theorem~\ref{main} with \(v_*\) and the extended data on the left.
+
+Write \(\sigma(S)=0\), \(\sigma(uv)=1\sigma(u)\sigma(v)\). By \S{}5 each context has its single hole at the last leaf. Consequently \(\sigma(C[t])=a_C\sigma(t)\) for a fixed word \(a_C\), by induction down the right edge. This property composes. The fixed file, the frame of \(v_*\) and the initial literal fields give a constant prefix. Each original data bit contributes one of two fixed blocks of 26 channel contexts. The remaining data \(u1\,0^{|u|}\), the fixed trailer \(011\) and the bottom give a suffix depending only on the chosen function. Thus the code is exactly
+\[
+ a\,d(x_1)\cdots d(x_m)\,b_f .
+\]
+Conversely, given fixed blocks and suffix, building the tree and testing the finite reader at successive elementary leftmost-outermost steps is a partial computation. Remain undefined if the sequence ends without acceptance. This establishes the functional characterization. No simulation-time estimate for the new program or progress guarantee for arbitrary maximal rounds is inferred.
+
+Our exploratory work used the protected pairs described as protected applications in [10, \S{}3.2]. The separation argument in Appendix C uses the two applications produced by a single S contraction and the persistence of their marked boundary. The finite controller in [5] restarts at the root.
+
+Theorem~\ref{branch} concerns every contraction from a reachable term, for the view \(W\). From any reachable reduct, an exact extension selects what to expose subject to retaining the current \(W\). Even repeated requests for the same part can be met at strictly later steps (C.3). Progress asks a different question. Every cofinal chain eventually displays each fixed finite depth. Segments ending at descendants of the parallel outermost result give a uniform bound for that depth. Arbitrary maximal rounds can fail (C.6).
+
+Measuring leaf growth is a separate physical operation. The reader receives one bit per contraction and has a write-only output. Under unrestricted reduction the structural and branching observations retain their stated guarantees, whereas the temporal argument requires its specified order. The parity stream is tied to the sequence of head contractions. The fixed observer plays no role in selecting them.
+
+\subsection*{Conclusion}
+A write changes which part of the term will answer a later query. At the end of the computation the active prefix stops asking questions of the stored data. This is how a rule that never erases an argument can finish a computation without reaching a normal form. The interpreter of \S{}7 gives each outgoing bit two roles. It is an event in the growth trace and a digit in a record. The events may continue forever. If the producer halts, a reverse scan of the record builds the answer in forward order.
+
+The same memory that lets the computation revise a cell without erasing its past thus lets it retain exactly what it has communicated. The computation can continue forever while its answer remains fixed. From validation onward even the successive leaf increments are independent of that answer.
+
+With alternative transitions the question becomes which events can coexist. Independent publications give a cube of reachable terms in which each edge records one decision.
+
+\begin{samepage}\subsection*{Contributions and use of artificial intelligence}
+Tommy Goguely conceived and directed the project, shaped the research methodology, proposed and evaluated research directions, coordinated parallel investigations, and guided the development, unification and critical assessment of the final construction. AI systems contributed to the mathematical research, proof development, computational experiments, formal verification and writing.
+
+\end{samepage}\subsection*{References}
+[1] S. Wolfram. \href{https://writings.stephenwolfram.com/2021/06/1920-2020-and-a-20000-prize-announcing-the-s-combinator-challenge/}{1920--2020 and a \$20,000 Prize, Announcing the S Combinator Challenge} (8 June 2021). See also \href{https://writings.stephenwolfram.com/2020/12/combinators-a-centennial-view/}{Combinators, A Centennial View} and the \href{https://www.combinatorprize.org/}{challenge rules}.
+
+[2] Wolfram Research. \href{https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorStep/}{CombinatorStep}, Wolfram Function Repository.
+
+[3] J. Waldmann. The Combinator S. \emph{Information and Computation} 159(1--2) (2000), \href{https://doi.org/10.1006/inco.2000.2874}{2--21}.
+
+[4] M. Baumann. \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/7eb82fca169b6c06e197c0520b92e16ab88be578/recursive-emulation/referee/main.pdf}{Pure S computation under standard parallel reduction}. Preprint, 20~December~2026.
+
+[5] Cinematic Strawberry (A. Filin, project coordinator). \href{https://github.com/cstrawberry/predictive-universe/tree/c616812414b8b8d473c67e37949b8306d2228e99/docs/paper/related/pure_s_universality}{Pure S Is Computationally Universal Under a Fixed Root-Restarted Finite Controller}. 14 September 2026.
+
+[6] H. Barendregt, J. Endrullis, J. W. Klop and J. Waldmann. \href{https://doi.org/10.1007/978-3-319-68732-2_5}{Dance of the Starlings}. In \emph{Raymond Smullyan on Self Reference}, Outstanding Contributions to Logic 14 (2018), pp.~67--111. \href{https://ir.cwi.nl/pub/28749}{CWI record 28749}.
+
+[7] The Mathlib Community. \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/ToPartrec.html}{ToPartrec} and \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/StackTuringMachine.html}{StackTuringMachine}, Mathlib Computability (see \texttt{Lean/versions.tsv}).
+
+[8] C. Okasaki. \emph{Purely Functional Data Structures}. Cambridge University Press, 1998. Chapter 7, \href{https://doi.org/10.1017/CBO9780511530104.008}{Eliminating Amortization}, pp.~83--98, especially \S{}7.2.
+
+[9] M. Baumann. \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/7eb82fca169b6c06e197c0520b92e16ab88be578/recursive-emulation/depth-paper/main.pdf}{Serial universality and branching computation in the pure S calculus}. Revised 20 December 2026. See also the \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/7eb82fca169b6c06e197c0520b92e16ab88be578/recursive-emulation/Branching.md}{branching proof guide}.
+
+[10] M. Baumann. \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/be12eafcd62b2cc4e75709c44c0a66d2e0a92feb/universality/S_combinator_universal.pdf}{The S combinator is computation universal}. 22 December 2026, \S\S{}2.2 and 10.3, Theorem 3(c). Revision \texttt{be12eafc}.
+
+[11] B. Tumarkin. \href{https://github.com/Boris-Tumarkin/s-combinator-tape/blob/24bcb4f53bde3962c546753b59c52fff3576e247/Emulation.md}{Computing with pure S by a fixed subtree observation}. Version 2.0, 13 December 2026.
+
+\input{Appendices/A}
+\input{Appendices/B}
+\input{Appendices/C}
+\input{Appendices/D}
+\input{Appendices/E}
+\end{document}

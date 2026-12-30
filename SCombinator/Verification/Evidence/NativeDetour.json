@@ -1,0 +1,60 @@
+{
+  "version": "15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)",
+  "kernelSHA256": "1a8535af2d598d1ecfb8c72056c9db8d1e2bf8773535431e285ee866924c696e",
+  "revision": "7e637c54bbf83e4f6d7a178d3c8e7dd2b02f3d0c",
+  "physical": "4f92b1d7ab2c533ae4a94cc52ecaa295412132b8",
+  "science": "e10f881b682adf3fd03bf69da17210ad4b8ba241",
+  "jobs": [
+    {
+      "job": "Detour",
+      "at": "2026-12-27T13:11:41.130996+01:00",
+      "admission": {
+        "at": "2026-12-27T13:11:41.130996+01:00",
+        "pressure": 1,
+        "free": 232619380736,
+        "swap": 4322492416,
+        "allocated": 5368709120,
+        "rise": 0,
+        "drop": 47808512,
+        "reasons": [],
+        "hold": null,
+        "stock": null,
+        "floor": 100000000000,
+        "load": 1.8564,
+        "max_load": 20,
+        "percent": 63,
+        "lean_lock": "free",
+        "scratch_lock": "free",
+        "blocked": [],
+        "self_MiB": [
+          25.7,
+          15.7
+        ],
+        "free_inactive": 12622692352,
+        "compressor": 9145270272,
+        "job": "Detour experiment",
+        "ordinary": true,
+        "refused": []
+      },
+      "command": "/usr/bin/sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))(deny network-inbound (local ip \"*:*\")) /Applications/Wolfram Engine.app/Contents/Resources/Wolfram Player.app/Contents/MacOS/WolframKernel -noinit -noprompt -script Detour.wls",
+      "inputs": {
+        "Fixed50.wl": "aea74e8f020bb8f9df9966ad1d7311f7605add51cbb230b1707e98e39ad614d7",
+        "Evidence/Reserve.json": "3d2b8baa977f450ffa0ec3bc830c3e0331469d5f130cb58cdec326de5058a364",
+        "Detour.wls": "153dcee8843a7269348cda6b957f91091a4363afe6c9d99c2e5c17de99189ff1"
+      },
+      "metrics": {
+        "peakRSSMiB": 303.1,
+        "footprintMiB": 260.9,
+        "seconds": 7.63,
+        "samples": 328,
+        "maxGapMs": 24.030583,
+        "maxSwapMiB": 4122.2,
+        "minFreeInactiveMiB": 11820,
+        "peakCompressorMiB": 8721
+      },
+      "output": "\"ENGINE \"\"15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)\"\" \"\"MacOSX-ARM64\"\n\"Fixed 50 detour 2 30 49 79 128 OK\"\n",
+      "outputSHA256": "b9ceeb11c6c3c5cf4f4f72158037d72b7dd26178eb81079b6aaf5c522ee4514f",
+      "localTraceSHA256": "767f98a392890bfc611b7e2bac259fd50f813968c7dff0ba440ef7642cf90791"
+    }
+  ]
+}

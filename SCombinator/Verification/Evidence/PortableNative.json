@@ -1,0 +1,209 @@
+{
+  "admissions": 69,
+  "empty": {
+    "end": 65342898,
+    "first": 65342770,
+    "job": "VMEmpty",
+    "points": [
+      65536,
+      16777216,
+      33554432,
+      50331648
+    ],
+    "reference": "aec7a2ba33f4d96bb29c064ad1541704bdc67d36eff73fd13af22bc81711034e",
+    "word": ""
+  },
+  "intervals": [
+    {
+      "end": 140686030,
+      "first": 140685902,
+      "job": "ThinId",
+      "overlaps": 8,
+      "reference": "587a0230d6a21a83df8c9926425ef32dcdc2be327dd7f191044ed049193f5c30",
+      "segments": 12,
+      "stamp": "3b1916fb2f6e060d73f3c2a4edc0787092e441d572f9b8e07b83e2d6fbd73b9d",
+      "traces": [
+        "f18a8b55654c4700931543c2157668c8dbeb9588a1d4492b87577dc7e71d0c8f",
+        "752e072046ac6a205575d578fe723f8a73419d303f728dad4403d98c0c8d9263",
+        "600e2dcc91098c925183822ce4f7f88dbcda2fcc45d0121d41f29d7612599a31",
+        "6bce0af61f76069d95efe82234450ff376320fcf9479db69fb779c0ddf952e60",
+        "3c72e6e87afbd7d340f4fd7a5420ba40b23e4312e941bd8dc3b0075edc63a31f",
+        "194f2276de4582e2bbcc0178db501043f1f962d25e8152edff91bf5540438c94",
+        "e63b5d9fb1a37e3f03034fea77276fdfc78dbffe25998656d9c6e83ce0251c1e",
+        "f80c1272ce72aeaf4f90617b492361bae3fdc84b372ee0b28ca932b436c32715",
+        "10b966fee0223e6276db4a08d5c1521a0d96fb32724f78a7d01e51c64952361a",
+        "c11e487d2914bf063462cd4ac6f23f27b678a19002e3b9c0410ac311fea68e6c",
+        "a1bcb0147178875312044ac652618896c293a0ddd0649766a6324e78d5608224",
+        "7537798112dbbd6fa0e8c6474fb2ed7f71e7f98b2696543e10bc480e92a99f3a"
+      ],
+      "word": "0"
+    },
+    {
+      "end": 599310750,
+      "first": 599310622,
+      "job": "ThinRight",
+      "overlaps": 21,
+      "reference": "0837f2e7f79089c6c4499eb3e0216538d55b5ec4b9d4d78392b484d2f5b54c7d",
+      "segments": 39,
+      "stamp": "7a759d431a1af331db2dcfdb81ad1a4568de6193277b086556d55f8421826ca0",
+      "traces": [
+        "6f6edfdb1496ded43702e584157e86ab638f4dbf597345433723cfc66c20a247",
+        "3025be8556da5f2e9a595c9aeba1e1e196c2e2378c91dcb189c29e321aeaecd1",
+        "4c841391ca900981ff98255f654e58d9496b938c6ecea24c5fdd8d98d399edc9",
+        "1a3f9c7354814e7a96ea73116e9887bf0df534b9037f6c6f24c480b9cb7e32b4",
+        "4694e1b84bd6ca46ed7e38785bb1114a6598a1d4a3f8820ed7a9fc57476aaa7b",
+        "4378b03203c2a4d77cd42f0e47c1f5019cda6e344e3741f5cb892f85b72ac4ff",
+        "ffe0c4cfb4c808907b85d2cfe142895921152e1392dfbe9c7466d93982fb8589",
+        "a324407d11bc3ac76a08ff0700fb3836d4d5c67110bc2a93ad1814847f6f88c9",
+        "5196ff40cb4a1f47be8b6b6a3394d9af0d638969d6f4a1975c6b2ce46d51dbe9",
+        "649c15f2182531ecb3b1b0a48b87edc6fa6d9e91c733fbad2ef4757562036f28",
+        "88571c3372d8139eed07c533ddf7995ab7ab090782d8a7162b3a9640de0c2561",
+        "4e9764b9847623a238572d42548307ad5cd31e9bc1531563ef990da09e20bcc4",
+        "a005d115c6ed9d88e765d38449daf9024dd6db14733a1dcd12b5b7d0e10383cd",
+        "404e9997cb334fbc0d8371eee128b1cbc4c27ca3a9e8e635b32e43872b800040",
+        "0e32851f81e7c435a0bae9d4520f8ad7c70a7ea288b2f833f13131e602a8abfc",
+        "c7ac386033f0cf4afe756bc30390b14b8f1a77beab146eff1c8dc661bdf17b13",
+        "3e056594f2e2fed3fde89da28d3e713763b00b9abbb8673edf36924d1faa2e3a",
+        "ebd96c1136d0702c0ef8e60aa1f3d44e5c348efe9d49a0ba92bf926d56e3c3b9",
+        "1395354dadd88a3b4b6f6caf2d738ddfd428eb9a736587419ffd680d333ac55c",
+        "16474143099a3ef78f679c7bae23be1a490c14c3231776a07e70fc9ddb5ca2c9",
+        "9673a32e0aefe5064c02ab9eaa90c6de042dbbcd06e60183545d0abeaeca778a",
+        "fcc1f2d5dfb791890922f0f833f5b4be57e9f6ca8e2e3da3183017895cf1af84",
+        "fabd60d5aa3dd94eddbcc01ffbdb4659cd8092f366c048b5b6454466d1d275e4",
+        "9fe93f09212bd25ad831cb4f55c3070b629236d7ae405ee3517d96613d528823",
+        "9bd8373a709e0adb0953f8962105c6b46e53693920feb1e8e830f3c3103a2fae",
+        "153a04c78e579d0f9c266e7af089812998a15cbf15f8439bd190f43a49f952aa",
+        "8fcaf9ebee812553d7e832c38e7533af3be364b0e9616319631686dca75b560d",
+        "765490b423561d26d81462cdfa4114d13cbbe60f619bf7990e636b46eaeae346",
+        "9bb569e0b16194f67a53ec2a06ad2eb1f34f8c3b1562189d8983a250e45a40d1",
+        "5ec8c873ac59335efc4e453c9fb207074102b65c94d3e364fbc53c6902050404",
+        "671e631267d1fc5ed209c82394b344273a8e003d7b03b8826d253fc596705f5d",
+        "99bbaf7f0f3713880bd15172b815efb64a70381fac40d9844c48ebbc0f0a0657",
+        "ca6a661e5483682ad937c2c707e93d972eb7216a3c5ae00f2f9b584013257dbe",
+        "09f290a2871f2fa0a6af83a7c4305c9a0e95856a7462f32838214005defec8ed",
+        "3764f02f9d02ccc6f3d0990b513a786cf2a63f5b890915e65f1a45303e92c994",
+        "5d62179a68b59633414bfdb55fb25e2c99170f68ef159d3910e849bae1e396ec",
+        "7040631d67bac6d07f7e3646883d683edda75e4d734af5f041737b4402946bae",
+        "f17a237c9d88fb160b6291d2d81f9020601467f9839c6358803f82383735b678",
+        "da57c21ab5ed85745efffe074cc63ea147b8c14ce6e0e21bc5f004d026cceb8d"
+      ],
+      "word": "1"
+    }
+  ],
+  "kernel": "1a8535af2d598d1ecfb8c72056c9db8d1e2bf8773535431e285ee866924c696e",
+  "physical": "4f92b1d7ab2c533ae4a94cc52ecaa295412132b8",
+  "revision": "64f05f6bbb3894593faee9a40be31272a10bc5ff",
+  "science": "e10f881b682adf3fd03bf69da17210ad4b8ba241",
+  "scope": "archived receipts only",
+  "single": [
+    {
+      "job": "Core",
+      "output": "2d382b903335144c38556c608732879cd90da8d536f9a3352ec6b553ab313708",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "a56755faa1cec57d3b3a4f6ff4047ce84fee24c31c37e555d95ef938bf684355"
+    },
+    {
+      "job": "Compiler",
+      "output": "9edf45e95067792122b490f60b8b8463405912834125ceefd50724bd3c743308",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "c9b1c93af4140817128f7fffcb17a85939d2f5db66750e5203ff7e0b57eb62ea"
+    },
+    {
+      "job": "Occurrence",
+      "output": "cb0a3e4c3dfa094db146a6b656ca3895cbb2cc5a5466722b8eba8863faad9437",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "4f3709209b8347dc3d98879e2f7aa0bf5d644db61df74657ac1a07d3171776e6"
+    },
+    {
+      "job": "Cells",
+      "output": "d0e060bee693f70e5b2a8a78a07ff8e14587b082001d4e06d5b1dbde8efb8ce9",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "910cb39cd3f5cef4e0589385ede8b76beade0b170c3452b1f525bd4f26b38514"
+    },
+    {
+      "job": "Decoders",
+      "output": "f9b71f8dc3eeb5b574f999634053ee42828a14b9eaa9882298c0bea0bb33220f",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "3e721626a1116b36d601c145b2bc71c96984210b45ec8e1728028106fa18c45b"
+    },
+    {
+      "job": "Wolfram",
+      "output": "55f358ffb36adeccd5c250ba4e165b514d9fe34c07c5e11184278a217a0a4353",
+      "revision": "65667b29baa6b3cb1f7dda5477605ef63538fd85",
+      "trace": "22ff497ed1b26e66073f39cab4fab8b49dd412e42ebe611215a15a185b41abe3"
+    },
+    {
+      "job": "Nine",
+      "output": "464c0021f51c53b84ce9c29b1b4a6b2ec9e8f7a774f4cda21e81189b91f686e8",
+      "revision": "763e7c040d3a0965f703ae4dbcba0fa7d6123e70",
+      "trace": "d409f3b97beed5a0e8547c2631db54e56eb35784463375796a2c9d427be343df"
+    },
+    {
+      "job": "ClassTable",
+      "output": "a97148b8da6f50ac6e3ad4471b2d6dcca525543c6abcfb58a81791a547fae982",
+      "revision": "1e709ad1c3f9aae349583fc636a157c25928a922",
+      "trace": "a1d18e8d4705044ab9869461b96bd0d0c47f2a3ea07285ddee0a470f90eb1b6e"
+    },
+    {
+      "job": "VMPrefix",
+      "output": "331fa49355911820d5553e9b13dd07dc9545b7b4819abfaff8ae450a4975ceda",
+      "revision": "638200655b91b6fcfe41f15a7bf6ed3433d213b1",
+      "trace": "1f27c1e2ed3aff61e2c25b11cb138e9c2e83b7166e75b9d503e6595b04dc9d4c"
+    },
+    {
+      "job": "VMEmpty",
+      "output": "0f48632498834d5903f2317dc93d2add923438af10d5d913744e0eedc9b9c370",
+      "revision": "638200655b91b6fcfe41f15a7bf6ed3433d213b1",
+      "trace": "2a9983b3d1e9562de29fa5281b8199f522ef21b8c1d744e64787d4c83b0c00a4"
+    },
+    {
+      "job": "VMSamples",
+      "output": "b4c1f9cc893e5c13960e77a106e15a35cba2cd221394a8d9cf59d8de02c9b02b",
+      "revision": "b868885e42b68c1b369881f95c4edc533b3c6b35",
+      "trace": "9af5a19dada62400e9de7f4e76b3156614c115621082026193d7871e314b6118"
+    },
+    {
+      "job": "Loading",
+      "output": "4f562c49263fe87c1356d6e2d0068fb5d1501a7ca831a4af3b7a767929ef74de",
+      "revision": "afcbeb4a2569f0b76767351490b5017e39bb1cd5",
+      "trace": "ce8c58b560db1048145d26b4b181021f2d682ae1bf7a6750953548a186e9f164"
+    },
+    {
+      "job": "SharedGraph",
+      "output": "a22554e576ca8dddeb0b667bd9ca7c4fe3021b245eb3c672f847c4e824ebce9b",
+      "revision": "b1c51f714c2333bd921025082f2b67abf6779a35",
+      "trace": "a2d2af0870060c2b1a3b71f498fdfe089f872a7116a5ba2deb0e511227d2face"
+    },
+    {
+      "job": "CubeEight",
+      "output": "2cf9552411d0d817e042ef1585c92472f5e50d41c7b759d44a9da93cb158dd43",
+      "revision": "cd5081c75dc7eb336c8f6abc9fe9923bb56f4cc1",
+      "trace": "fd9708dd8b07e42d7ec6e36df9e1177f1331746e7ca80697ad6113c284922b58"
+    },
+    {
+      "job": "Windows",
+      "output": "dee4a2164f14f3a84c55264af9c0f3587bd23d0c1d0fd46e9615270e798845b6",
+      "revision": "ae24ffbf2603564f41949ec1e268355a692ad363",
+      "trace": "6a27a857d93a0be22c785c95a7e3d240108ce94b30b51818c64990e12a83fddb"
+    },
+    {
+      "job": "Detour",
+      "output": "b9ceeb11c6c3c5cf4f4f72158037d72b7dd26178eb81079b6aaf5c522ee4514f",
+      "revision": "7e637c54bbf83e4f6d7a178d3c8e7dd2b02f3d0c",
+      "trace": "767f98a392890bfc611b7e2bac259fd50f813968c7dff0ba440ef7642cf90791"
+    },
+    {
+      "job": "Threshold",
+      "output": "a730bf16423abe73a87ef47443251748d1c3eac018a98b34a1970c37956d5361",
+      "revision": "4c7c4d1432c8ffff390422a920f886ea3bf988ed",
+      "trace": "a86dcee9006efd0886aa88521df63e6954be29992a6edb50c3805633b73f460c"
+    },
+    {
+      "job": "ReadBounds",
+      "output": "ac493bdc05ba4a33d8224ee9d4294c17773490080bc317a1dad7e0ab5e57722a",
+      "revision": "1b12aa0c9400e5587e1b70986184b232c6ed3acf",
+      "trace": "e17a92933cbc612471b6156c6ffcd3cb236ca290a26c842cf7cc38dc2c3b82dc"
+    }
+  ],
+  "version": "15.0.0 for Mac OS X ARM (64-bit) (May 26, 2026)"
+}

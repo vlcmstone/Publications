@@ -1,0 +1,6 @@
+'Activation.speculative' does not depend on any axioms
+'Activation.five' does not depend on any axioms
+'Activation.cold' depends on axioms: [propext]
+'Activation.activate' does not depend on any axioms
+'Activation.distinguish' depends on axioms: [propext]
+peak RSS 627.0 MiB, footprint 105.6 MiB, 0.5 s, exit 0
